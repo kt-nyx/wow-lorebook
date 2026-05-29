@@ -1,0 +1,536 @@
+{
+  "$defs": {
+    "Faction": {
+      "enum": [
+        "alliance",
+        "horde",
+        "shared"
+      ],
+      "title": "Faction",
+      "type": "string"
+    },
+    "FactionCard": {
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "wiki_url": {
+          "minLength": 1,
+          "title": "Wiki Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "summary",
+        "wiki_url"
+      ],
+      "title": "FactionCard",
+      "type": "object"
+    },
+    "GlossaryLink": {
+      "properties": {
+        "term_id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Term Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "term_id"
+      ],
+      "title": "GlossaryLink",
+      "type": "object"
+    },
+    "HistorySection": {
+      "properties": {
+        "body": {
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        },
+        "heading": {
+          "minLength": 1,
+          "title": "Heading",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourcePointer"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "heading",
+        "body"
+      ],
+      "title": "HistorySection",
+      "type": "object"
+    },
+    "IncludeDecision": {
+      "enum": [
+        "include",
+        "exclude",
+        "defer"
+      ],
+      "title": "IncludeDecision",
+      "type": "string"
+    },
+    "InstanceLinkCard": {
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "thumbnail_asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thumbnail Asset Id"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "summary"
+      ],
+      "title": "InstanceLinkCard",
+      "type": "object"
+    },
+    "LocationCard": {
+      "properties": {
+        "decision_reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Decision Reason Codes",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location_type": {
+          "$ref": "#/$defs/LocationType"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/SourcePointer"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "significance": {
+          "minLength": 1,
+          "title": "Significance",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "ui_hints": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Ui Hints",
+          "type": "object"
+        },
+        "wiki_url": {
+          "minLength": 1,
+          "title": "Wiki Url",
+          "type": "string"
+        },
+        "zone_id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Zone Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "location_type",
+        "zone_id",
+        "wiki_url",
+        "summary",
+        "significance"
+      ],
+      "title": "LocationCard",
+      "type": "object"
+    },
+    "LocationType": {
+      "enum": [
+        "city",
+        "starter_area",
+        "major_location"
+      ],
+      "title": "LocationType",
+      "type": "string"
+    },
+    "QuestlineCardV2": {
+      "properties": {
+        "chain_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Chain Refs",
+          "type": "array"
+        },
+        "cta_hook": {
+          "minLength": 1,
+          "title": "Cta Hook",
+          "type": "string"
+        },
+        "faction": {
+          "$ref": "#/$defs/Faction"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "include_decision": {
+          "$ref": "#/$defs/IncludeDecision"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "start_anchor": {
+          "minLength": 1,
+          "title": "Start Anchor",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "wiki_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Wiki Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "faction",
+        "cta_hook",
+        "start_anchor",
+        "include_decision"
+      ],
+      "title": "QuestlineCardV2",
+      "type": "object"
+    },
+    "SourceManifestEntry": {
+      "properties": {
+        "revision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Id"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "url": {
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "url"
+      ],
+      "title": "SourceManifestEntry",
+      "type": "object"
+    },
+    "SourcePointer": {
+      "description": "Strict-four source pointer required for provenance.",
+      "properties": {
+        "excerpt_hash": {
+          "minLength": 1,
+          "title": "Excerpt Hash",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "revision_id": {
+          "minLength": 1,
+          "title": "Revision Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "locator",
+        "revision_id",
+        "excerpt_hash"
+      ],
+      "title": "SourcePointer",
+      "type": "object"
+    },
+    "ZoneProvenance": {
+      "properties": {
+        "at_a_glance": {
+          "items": {
+            "$ref": "#/$defs/SourcePointer"
+          },
+          "title": "At A Glance",
+          "type": "array"
+        },
+        "currently": {
+          "items": {
+            "$ref": "#/$defs/SourcePointer"
+          },
+          "title": "Currently",
+          "type": "array"
+        },
+        "glossary": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/SourcePointer"
+            },
+            "type": "array"
+          },
+          "title": "Glossary",
+          "type": "object"
+        },
+        "history": {
+          "items": {
+            "$ref": "#/$defs/SourcePointer"
+          },
+          "title": "History",
+          "type": "array"
+        },
+        "instances": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/SourcePointer"
+            },
+            "type": "array"
+          },
+          "title": "Instances",
+          "type": "object"
+        },
+        "major_characters": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/SourcePointer"
+            },
+            "type": "array"
+          },
+          "title": "Major Characters",
+          "type": "object"
+        },
+        "major_landmarks": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/SourcePointer"
+            },
+            "type": "array"
+          },
+          "title": "Major Landmarks",
+          "type": "object"
+        },
+        "major_questlines_alliance": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/SourcePointer"
+            },
+            "type": "array"
+          },
+          "title": "Major Questlines Alliance",
+          "type": "object"
+        },
+        "major_questlines_horde": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/SourcePointer"
+            },
+            "type": "array"
+          },
+          "title": "Major Questlines Horde",
+          "type": "object"
+        },
+        "major_questlines_shared": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/SourcePointer"
+            },
+            "type": "array"
+          },
+          "title": "Major Questlines Shared",
+          "type": "object"
+        }
+      },
+      "title": "ZoneProvenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "at_a_glance": {
+      "minLength": 1,
+      "title": "At A Glance",
+      "type": "string"
+    },
+    "currently": {
+      "minLength": 1,
+      "title": "Currently",
+      "type": "string"
+    },
+    "expansion_context": {
+      "minLength": 1,
+      "title": "Expansion Context",
+      "type": "string"
+    },
+    "glossary_refs": {
+      "items": {
+        "$ref": "#/$defs/GlossaryLink"
+      },
+      "title": "Glossary Refs",
+      "type": "array"
+    },
+    "history_sections": {
+      "items": {
+        "$ref": "#/$defs/HistorySection"
+      },
+      "title": "History Sections",
+      "type": "array"
+    },
+    "instance_links": {
+      "items": {
+        "$ref": "#/$defs/InstanceLinkCard"
+      },
+      "title": "Instance Links",
+      "type": "array"
+    },
+    "location_cards": {
+      "items": {
+        "$ref": "#/$defs/LocationCard"
+      },
+      "title": "Location Cards",
+      "type": "array"
+    },
+    "major_factions": {
+      "items": {
+        "$ref": "#/$defs/FactionCard"
+      },
+      "title": "Major Factions",
+      "type": "array"
+    },
+    "major_questlines": {
+      "items": {
+        "$ref": "#/$defs/QuestlineCardV2"
+      },
+      "title": "Major Questlines",
+      "type": "array"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "parent_continent": {
+      "minLength": 1,
+      "title": "Parent Continent",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ZoneProvenance"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceManifestEntry"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "wiki_url": {
+      "minLength": 1,
+      "title": "Wiki Url",
+      "type": "string"
+    },
+    "zone_id": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Zone Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "zone_id",
+    "name",
+    "wiki_url",
+    "parent_continent",
+    "expansion_context",
+    "at_a_glance",
+    "currently",
+    "provenance"
+  ],
+  "title": "ZonePage",
+  "type": "object"
+}
