@@ -1,6 +1,6 @@
-# Archivum
+# Lorebook
 
-Archivum is a work-in-progress lore companion for retail World of Warcraft. It aims to give players quick, spoiler-light context for a zone or dungeon while they play. The authoring tools gather evidence from Warcraft Wiki, write and check lore pages, and export data for the addon.
+Lorebook is a work-in-progress lore companion for retail World of Warcraft. It aims to give players quick, spoiler-light context for a zone or dungeon while they play. The authoring tools gather evidence from Warcraft Wiki, write and check lore pages, and export data for the addon.
 
 - [Project status](docs/status.md) covers what shipped to Git, what the saved runs showed, and where development stopped.
 - [Product and MVP](docs/product.md) records the experience, design decisions, and recommended next steps.
@@ -13,7 +13,7 @@ Archivum is a work-in-progress lore companion for retail World of Warcraft. It a
 
 ```sh
 uv sync --group dev --frozen
-uv run archivum-pipeline --help
+uv run lorebook-pipeline --help
 uv run python -m pytest
 ```
 

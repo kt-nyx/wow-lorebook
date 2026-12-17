@@ -1,8 +1,8 @@
 ## Interface: 110200
-## Title: Archivum
+## Title: Lorebook
 ## Notes: Retail wiki-first lore reference
 ## Author: kt-nyx
 ## Version: 0.1.0
-## SavedVariables: ArchivumDB
+## SavedVariables: LorebookDB
 
 Core.lua
