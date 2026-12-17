@@ -10,10 +10,10 @@ Use Python 3.12 or later and `uv`. Install the locked dependencies with `uv sync
 uv run ruff check pipeline scripts tests .vscode/run-incrementing-pipeline.py
 uv run mypy pipeline
 uv run python -m pytest
-uv run archivum-pipeline --help
+uv run lorebook-pipeline --help
 ```
 
-For a live run, copy [the environment template](../.env.example) to `.env` and configure the authoring provider. Shell variables take precedence. `uv run archivum-pipeline health` reports configuration readiness without printing credentials. The command checks local settings. Use a live run to verify service access.
+For a live run, copy [the environment template](../.env.example) to `.env` and configure the authoring provider. Shell variables take precedence. `uv run lorebook-pipeline health` reports configuration readiness without printing credentials. The command checks local settings. Use a live run to verify service access.
 
 - `OPENAI_MODEL` controls the authoring model. The fact-check model has its own CLI option, `--fact-check-llm-model`.
 - `OPENAI_REASONING_EFFORT`, `OPENAI_VERBOSITY`, and their draft overrides adjust the calls. Leave `OPENAI_TEMPERATURE` unset unless the model supports it. `OPENAI_TIMEOUT_SECONDS` controls the request read timeout.

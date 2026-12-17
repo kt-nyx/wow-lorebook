@@ -1,1 +1,1 @@
-"""Pipeline package root for Archivum."""
+"""Pipeline package root for Lorebook."""

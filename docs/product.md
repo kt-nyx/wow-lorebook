@@ -1,6 +1,6 @@
 # Product and MVP
 
-Archivum is an in-game guide to the place a player is exploring. A page should explain what the place is, why it matters at the start of the playable story, what happened there, and which related content the player can explore next.
+Lorebook is an in-game guide to the place a player is exploring. A page should explain what the place is, why it matters at the start of the playable story, what happened there, and which related content the player can explore next.
 
 ## Product decisions
 

@@ -2864,7 +2864,7 @@ wheels = [
 ]
 
 [[package]]
-name = "archivum"
+name = "lorebook"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

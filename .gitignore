@@ -8,8 +8,8 @@
 !/.github/workflows/pr-fast.yml
 Reference/
 
-# Local-only companion repository. Keep both names ignored so the private
-# workflow can never be staged during or after the Archivum rename.
+# Keep the private workflow out of this repository under all checkout names.
+/lorebook-workflow/
 /archivum-workflow/
 /lore-workflow/
 

@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "archivum"
+name = "lorebook"
 version = "0.1.0"
-description = "Foundational toolchain and scaffolding for Archivum"
+description = "Foundational toolchain and scaffolding for Lorebook"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -40,7 +40,7 @@ dev = [
 ]
 
 [project.scripts]
-archivum-pipeline = "pipeline.cli:main"
+lorebook-pipeline = "pipeline.cli:main"
 
 [tool.pytest.ini_options]
 minversion = "8.0"
