@@ -1,25 +1,25 @@
 local ADDON_NAME = ...
-local Archivum = {}
-_G.Archivum = Archivum
+local Lorebook = {}
+_G.Lorebook = Lorebook
 
-Archivum.state = {
+Lorebook.state = {
   currentPageType = "zone",
   currentPageId = nil,
   history = {},
 }
 
 local function ensureFrame()
-  if Archivum.frame then
-    return Archivum.frame
+  if Lorebook.frame then
+    return Lorebook.frame
   end
-  local frame = CreateFrame("Frame", "ArchivumFrame", UIParent, "BasicFrameTemplateWithInset")
+  local frame = CreateFrame("Frame", "LorebookFrame", UIParent, "BasicFrameTemplateWithInset")
   frame:SetSize(760, 520)
   frame:SetPoint("CENTER")
   frame:Hide()
   frame.title = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
   frame.title:SetPoint("LEFT", frame.TitleBg, "LEFT", 8, 0)
-  frame.title:SetText("Archivum")
-  Archivum.frame = frame
+  frame.title:SetText("Lorebook")
+  Lorebook.frame = frame
   return frame
 end
 
@@ -37,9 +37,9 @@ local function ensureBodyWidgets(frame)
   frame.back:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 12, 12)
   frame.back:SetText("Back")
   frame.back:SetScript("OnClick", function()
-    local prev = table.remove(Archivum.state.history)
+    local prev = table.remove(Lorebook.state.history)
     if prev then
-      Archivum:OpenPage(prev.pageType, prev.pageId, false)
+      Lorebook:OpenPage(prev.pageType, prev.pageId, false)
     end
   end)
 
@@ -48,15 +48,15 @@ local function ensureBodyWidgets(frame)
   frame.wiki:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -12, 12)
   frame.wiki:SetText("Wiki Link")
   frame.wiki:SetScript("OnClick", function()
-    if Archivum.state.currentWikiUrl then
-      Archivum:ShowWikiCopyModal(Archivum.state.currentWikiUrl)
+    if Lorebook.state.currentWikiUrl then
+      Lorebook:ShowWikiCopyModal(Lorebook.state.currentWikiUrl)
     end
   end)
 end
 
-function Archivum:ShowWikiCopyModal(url)
+function Lorebook:ShowWikiCopyModal(url)
   if not self.copyFrame then
-    local copyFrame = CreateFrame("Frame", "ArchivumCopyModal", UIParent, "BasicFrameTemplateWithInset")
+    local copyFrame = CreateFrame("Frame", "LorebookCopyModal", UIParent, "BasicFrameTemplateWithInset")
     copyFrame:SetSize(560, 140)
     copyFrame:SetPoint("CENTER")
     copyFrame:Hide()
@@ -84,7 +84,7 @@ function Archivum:ShowWikiCopyModal(url)
   self.copyFrame.edit:HighlightText()
 end
 
-function Archivum:OpenPage(pageType, pageId, pushHistory)
+function Lorebook:OpenPage(pageType, pageId, pushHistory)
   local frame = ensureFrame()
   ensureBodyWidgets(frame)
   if pushHistory ~= false and self.state.currentPageId then
@@ -96,24 +96,24 @@ function Archivum:OpenPage(pageType, pageId, pushHistory)
   self.state.currentPageType = pageType
   self.state.currentPageId = pageId
   self.state.currentWikiUrl = "https://warcraft.wiki.gg/wiki/" .. (pageId or "")
-  frame.title:SetText("Archivum - " .. (pageType or "page"))
+  frame.title:SetText("Lorebook - " .. (pageType or "page"))
   frame.body:SetText("Page: " .. (pageId or "unknown") .. "\n\nData integration hook point.")
   frame:Show()
 end
 
-SLASH_ARCHIVUM1 = "/archivum"
-SLASH_ARCHIVUM2 = "/lore"
-SlashCmdList["ARCHIVUM"] = function(msg)
+SLASH_LOREBOOK1 = "/lorebook"
+SLASH_LOREBOOK2 = "/lore"
+SlashCmdList["LOREBOOK"] = function(msg)
   local pageId = msg and msg:match("^%s*(.-)%s*$") or ""
   if pageId == "" then
     local frame = ensureFrame()
     ensureBodyWidgets(frame)
-    Archivum.state.currentPageId = nil
-    Archivum.state.currentWikiUrl = nil
-    frame.title:SetText("Archivum")
-    frame.body:SetText("Use /archivum <zone-or-instance-id> to open a page.")
+    Lorebook.state.currentPageId = nil
+    Lorebook.state.currentWikiUrl = nil
+    frame.title:SetText("Lorebook")
+    frame.body:SetText("Use /lorebook <zone-or-instance-id> to open a page.")
     frame:Show()
     return
   end
-  Archivum:OpenPage("zone", pageId, false)
+  Lorebook:OpenPage("zone", pageId, false)
 end
