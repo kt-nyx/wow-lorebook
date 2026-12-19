@@ -34,8 +34,8 @@ def test_questline_cards_are_derived_from_clusters_not_zone_overrides() -> None:
     assert all(row["start_anchor_ref"] in row["chain_refs"] for row in metadata)
 
 
-def test_selected_cluster_with_missing_quest_record_fails_before_metadata_write() -> None:
-    with pytest.raises(ValueError, match="references missing quest records"):
+def test_selected_cluster_without_verified_start_fails_before_metadata_write() -> None:
+    with pytest.raises(ValueError, match="no resolvable start anchor record"):
         build_zone_questline_card_metadata(
             zone_id="zone-amber-marsh",
             cluster_summaries=[

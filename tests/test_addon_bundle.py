@@ -78,7 +78,10 @@ def test_build_addon_bundle_writes_manifest_and_indexes(tmp_path: Path) -> None:
     validate_report_path = context.reports_dir / "validate"
     validate_report_path.mkdir(parents=True, exist_ok=True)
     (validate_report_path / "validation_report.json").write_text(
-        json.dumps({"passed": False, "issues": [{"code": "schema.invalid"}]}, indent=2),
+        json.dumps(
+            {"passed": True, "release_certified": True, "issues": []},
+            indent=2,
+        ),
         encoding="utf-8",
     )
 
@@ -91,7 +94,11 @@ def test_build_addon_bundle_writes_manifest_and_indexes(tmp_path: Path) -> None:
     bundle_validation = json.loads(
         (output_root / "validation_report.json").read_text(encoding="utf-8")
     )
-    assert bundle_validation["passed"] is False
+    assert bundle_validation == {"passed": True, "release_certified": False, "issues": []}
+    historical_report = json.loads(
+        (validate_report_path / "validation_report.json").read_text(encoding="utf-8")
+    )
+    assert historical_report["release_certified"] is True
     glossary_refs = json.loads(
         (output_root / "lookup" / "glossary_refs.json").read_text(encoding="utf-8")
     )

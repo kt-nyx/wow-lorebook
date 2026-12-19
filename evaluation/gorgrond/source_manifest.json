@@ -1,0 +1,71 @@
+[
+  {
+    "entity_id": "zone-gorgrond",
+    "entity_type": "zone",
+    "slug": "gorgrond",
+    "name": "Gorgrond",
+    "source_id": "src-gorgrond-warcraft-overview",
+    "source_url": "https://warcraft.wiki.gg/wiki/Gorgrond",
+    "source_class": "warcraft_wiki",
+    "priority": 1,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-gorgrond-v1"
+  },
+  {
+    "entity_id": "zone-gorgrond",
+    "entity_type": "zone",
+    "slug": "gorgrond",
+    "name": "Gorgrond",
+    "source_id": "src-gorgrond-warcraft-storyline",
+    "source_url": "https://warcraft.wiki.gg/wiki/Gorgrond_storyline",
+    "source_class": "warcraft_wiki",
+    "priority": 2,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-gorgrond-v1",
+    "auxiliary_role": "storyline"
+  },
+  {
+    "entity_id": "instance-iron-docks",
+    "entity_type": "instance",
+    "slug": "iron-docks",
+    "name": "Iron Docks",
+    "source_id": "src-iron-docks-warcraft-overview",
+    "source_url": "https://warcraft.wiki.gg/wiki/Iron_Docks",
+    "source_class": "warcraft_wiki",
+    "priority": 1,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-gorgrond-v1",
+    "parent_zone_id": "zone-gorgrond"
+  },
+  {
+    "entity_id": "instance-everbloom",
+    "entity_type": "instance",
+    "slug": "everbloom",
+    "name": "The Everbloom",
+    "source_id": "src-everbloom-warcraft-overview",
+    "source_url": "https://warcraft.wiki.gg/wiki/Everbloom",
+    "source_class": "warcraft_wiki",
+    "priority": 1,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-gorgrond-v1",
+    "parent_zone_id": "zone-gorgrond"
+  },
+  {
+    "entity_id": "instance-blackrock-foundry",
+    "entity_type": "instance",
+    "slug": "blackrock-foundry",
+    "name": "Blackrock Foundry",
+    "source_id": "src-blackrock-foundry-warcraft-overview",
+    "source_url": "https://warcraft.wiki.gg/wiki/Blackrock_Foundry",
+    "source_class": "warcraft_wiki",
+    "priority": 1,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-gorgrond-v1",
+    "parent_zone_id": "zone-gorgrond"
+  }
+]

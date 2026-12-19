@@ -616,7 +616,7 @@ def _validate_zone_page(
             )
         )
     for index, instance_card in enumerate(zone_page.instance_links):
-        summary = instance_card.summary.strip()
+        summary = (instance_card.summary or "").strip()
         if summary and is_generic_instance_link_summary(summary):
             issues.append(
                 ValidationIssue(

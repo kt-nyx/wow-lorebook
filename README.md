@@ -1,20 +1,12 @@
 # Lorebook
 
-Lorebook is a work-in-progress lore companion for retail World of Warcraft. It aims to give players quick, spoiler-light context for a zone or dungeon while they play. The authoring tools gather evidence from Warcraft Wiki, write and check lore pages, and export data for the addon.
+Lorebook is a work in progress for World of Warcraft Retail. It gives players a short introduction to a zone or instance and lets them explore its history without revealing how local stories end. An authoring tool runs outside the game and prepares the pages for the addon.
 
-- [Project status](docs/status.md) covers what shipped to Git, what the saved runs showed, and where development stopped.
-- [Product and MVP](docs/product.md) records the experience, design decisions, and recommended next steps.
-- [Pipeline and development](docs/development.md) explains how to run, inspect, and promote changes.
-- [Evaluation](evaluation/README.md) has the three test subjects and commands for a comparable live run.
-- [Sources and attribution](docs/legal/SOURCES.md) and [content policy](docs/legal/CONTENT_POLICY.md) record the publishing rules.
-- [Planning archive](docs/archive/README.md) points to the original technical and product decisions.
+## Start here
 
-## Start locally
+- Read the [product guide](docs/product.md) for the intended experience and [current status](docs/status.md) for what has been tested.
+- Follow [development and setup](docs/development.md) to install dependencies, inspect saved sources and prepare a review package.
+- See [how guides are made](docs/pipeline-design.md), [At-a-Glance writing](docs/aag-development.md) and [Codex execution](docs/codex-execution.md) for implementation details.
+- Use [evaluation](evaluation/README.md) and [guide review](docs/guide-review.md) to assess saved work before [packaging the addon](build/lua/README.md).
 
-```sh
-uv sync --group dev --frozen
-uv run lorebook-pipeline --help
-uv run python -m pytest
-```
-
-The tests run without live credentials. See the [development guide](docs/development.md) for local configuration and the live-run steps.
+Read the [content policy](docs/legal/CONTENT_POLICY.md) and [source notes](docs/legal/SOURCES.md) before contributing material. Keep local credentials, research archives and campaign records out of Git.

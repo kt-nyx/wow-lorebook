@@ -589,6 +589,20 @@ def test_must_include_infobox_never_mints_uncrawled_boss() -> None:
     assert floored == ["Darkmaster Gandling"]  # Krastinov never discovered -> not floored
 
 
+def test_dedicated_roster_excludes_npc_subsection_and_generic_encounter_links() -> None:
+    pool = [
+        BossCandidate(
+            boss_id=f"character-{name.lower()}", name=name, wiki_url=f"https://wiki.example/{name}",
+            source_section_role="encounters_edit",
+        )
+        for name in ("Captain", "Lookout", "Guide")
+    ]
+    assert must_include_key_character_names(
+        boss_pool_items=[], pool=pool, instance_name="Example Dungeon",
+        infobox={"Bosses": "Bosses Captain NPCs Guide"},
+    ) == ["Captain"]
+
+
 def test_must_include_excludes_denizen_only_boss_pool() -> None:
     # A name appearing only in the denizens trash roster (a random skeleton) is never floored.
     boss_pool = [

@@ -1,0 +1,604 @@
+{
+  "schema_version": "research_development_controls.v1",
+  "evaluator_only": true,
+  "never_pass_to_generator": true,
+  "registered_at_utc": "2026-11-18T15:41:24.755150+00:00",
+  "status": "preregistered_before_implementation_outputs",
+  "source_file": "artifacts/runs/claim-wpl-07/data/ingest/source_snapshots.json",
+  "source_file_sha256": "0248694242b6a31383e745312ccf86d34aa1fb18ca661b4e1767599a42262cb3",
+  "scope": "Known development regression; not unseen transfer. Semantic relations rather than required wording or card quotas.",
+  "depictions": {
+    "zone-western-plaguelands": {
+      "representation": "Retail Cataclysm zone opening",
+      "opening": "The land is already partly recovering; rival Alliance and Forsaken forces confront the remaining Scourge in Andorhal before the local battle resolves. Local recovery is qualified, not a completed zone-wide victory.",
+      "exclude_overlays": [
+        "Fourth War and Exploring Azeroth present-day overlays"
+      ],
+      "not_literal_first_frame": true
+    },
+    "instance-scholomance": {
+      "representation": "Retail redesigned Mists of Pandaria dungeon opening",
+      "opening": "Gandling still runs the school after his earlier defeat at Andorhal; Lilian opposes the necromancers before her subjugation and subsequent fate.",
+      "independent_from_zone_opening": true,
+      "exclude_overlays": [
+        "Classic encounter incarnation",
+        "Legion visits",
+        "Exploring Azeroth aftermath",
+        "Hearthstone and Warcraft RPG variants"
+      ]
+    }
+  },
+  "references": {
+    "wpl-identity": {
+      "pointer": {
+        "source_id": "src-wpl-warcraft-overview",
+        "revision_id": "mw:6701956",
+        "locator": "capture:8124ef9b565e81810ceb7ecf0da80666f8491b1b0cdbf1356c05f85674093dac/block:0:0:380",
+        "excerpt_hash": "sha256:53b96a7e43c6af5717a4e2c116285e8a19a3007018f1e43401cae6e6494cf692"
+      },
+      "source_row": 0,
+      "block_index": 0,
+      "url": "https://warcraft.wiki.gg/wiki/Western_Plaguelands",
+      "section_role": "lead",
+      "text": "The Western Plaguelands are located in northern Lordaeron , wedged between Tirisfal Glades to the west, the Eastern Plaguelands to the east, and the Alterac Mountains to the south. It is a reclaimed portion of the tainted lands of the former Kingdom of Lordaeron , predominately held by the Argent Crusade , though the land is still haunted by the remnants of the undead Scourge ."
+    },
+    "wpl-sites": {
+      "pointer": {
+        "source_id": "src-wpl-warcraft-overview",
+        "revision_id": "mw:6701956",
+        "locator": "capture:8124ef9b565e81810ceb7ecf0da80666f8491b1b0cdbf1356c05f85674093dac/block:2:0:338",
+        "excerpt_hash": "sha256:180dabc0125ffae5763b06b8b42826f52f5333fec63972cc288c59e02a1bd224"
+      },
+      "source_row": 0,
+      "block_index": 2,
+      "url": "https://warcraft.wiki.gg/wiki/Western_Plaguelands",
+      "section_role": "lead",
+      "text": "The largest Scourge-controlled area left here is Caer Darrow , beneath which is an underground complex housing the undead's Scholomance . The Argent Crusade is based in their leader's home town, Hearthglen , which was reclaimed from the hands of now fallen Scarlet Crusade . One of the most notable places in this region is Uther's Tomb ."
+    },
+    "wpl-former-farmland": {
+      "pointer": {
+        "source_id": "src-wpl-warcraft-overview",
+        "revision_id": "mw:6701956",
+        "locator": "capture:8124ef9b565e81810ceb7ecf0da80666f8491b1b0cdbf1356c05f85674093dac/block:3:0:376",
+        "excerpt_hash": "sha256:31a476664931620afa35f145b0ce25ab8174be14aa986a23166933ab3fe315b2"
+      },
+      "source_row": 0,
+      "block_index": 3,
+      "url": "https://warcraft.wiki.gg/wiki/Western_Plaguelands",
+      "section_role": "history_edit",
+      "text": "Prior to the Third War , the region now called the Western Plaguelands was a beautiful forested farmland east of Tirisfal Glades stretching from Lordaeron in the west to the Eastweald in the east. The town of Hearthglen was the seat of the regional administration, [ 1 ] while the town of Andorhal was the center of grain distribution in Lordaeron 's northern provinces. [ 2 ]"
+    },
+    "wpl-plague-cause": {
+      "pointer": {
+        "source_id": "src-wpl-warcraft-overview",
+        "revision_id": "mw:6701956",
+        "locator": "capture:8124ef9b565e81810ceb7ecf0da80666f8491b1b0cdbf1356c05f85674093dac/block:5:0:433",
+        "excerpt_hash": "sha256:1494eec2c7f82bfeb3919472b438435852da503fefa56476ab707731de226d3c"
+      },
+      "source_row": 0,
+      "block_index": 5,
+      "url": "https://warcraft.wiki.gg/wiki/Western_Plaguelands",
+      "section_role": "scourging_of_lordaeron_edit",
+      "text": "Knowing that the quickest way to spread the plague would be via the grain exported from Andorhal , the Cult of the Damned infected the grain, and set up four massive plague cauldrons in the fields of the area's four largest farmsteads. [ 4 ] As Lordaeron collapsed, the farmlands and the forests began to die. For years, the trees in the Plaguelands pulsated with tumor-like growths, and the needles of the pines were a sickly brown."
+    },
+    "wpl-hearthglen": {
+      "pointer": {
+        "source_id": "src-wpl-warcraft-overview",
+        "revision_id": "mw:6701956",
+        "locator": "capture:8124ef9b565e81810ceb7ecf0da80666f8491b1b0cdbf1356c05f85674093dac/block:10:0:309",
+        "excerpt_hash": "sha256:f5931e3c8d0af96cdf1ffac58c0142cfbf91e456b0eac33fb4150f7a7092d7d8"
+      },
+      "source_row": 0,
+      "block_index": 10,
+      "url": "https://warcraft.wiki.gg/wiki/Western_Plaguelands",
+      "section_role": "cataclysm_edit",
+      "text": "Following the war against the Lich King and the victory claimed by the Ashen Verdict , the town of Hearthglen was reclaimed by its former lord and the leader of Argent Crusade , Tirion Fordring . The fortified city became the main base of operations and training ground for the Argent Crusaders in Lordaeron ."
+    },
+    "wpl-instance-link": {
+      "pointer": {
+        "source_id": "src-wpl-warcraft-overview",
+        "revision_id": "mw:6701956",
+        "locator": "capture:8124ef9b565e81810ceb7ecf0da80666f8491b1b0cdbf1356c05f85674093dac/block:23:0:158",
+        "excerpt_hash": "sha256:29deda42fbcc8c2f2b52a787e3ca992b13eb777ecaa0ceddc878b163a843f246"
+      },
+      "source_row": 0,
+      "block_index": 23,
+      "url": "https://warcraft.wiki.gg/wiki/Western_Plaguelands",
+      "section_role": "geography_edit",
+      "text": "The Western Plaguelands contain the instanced dungeon Scholomance , aimed towards level 40 players. There are no other dungeons or battlegrounds in this area."
+    },
+    "wpl-horde-opening": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-quest-quest-scourge-first-alliance-later",
+        "revision_id": "mw:5679266",
+        "locator": "capture:b783cb22d4124da17e8fef88f1cd86e99df49cbb73f142c40a7b9a5ba627da55/block:2:0:258",
+        "excerpt_hash": "sha256:1bd50949c4f037c646e758c1a82027d370e2b50c1fa1e8ced01673b07286b740"
+      },
+      "source_row": 35,
+      "block_index": 2,
+      "url": "https://warcraft.wiki.gg/wiki/Scourge_First..._Alliance_Later",
+      "section_role": "description_edit",
+      "text": "Darkmaster Gandling of the Cult of the Damned leads the Scourge offensive here in Andorhal. My old counterpart, Thassarian, leads the Alliance forces. If we're to win Andorhal, we'll have to defeat both, but we will certainly fail if we take on both at once."
+    },
+    "wpl-horde-intention": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-quest-quest-scourge-first-alliance-later",
+        "revision_id": "mw:5679266",
+        "locator": "capture:b783cb22d4124da17e8fef88f1cd86e99df49cbb73f142c40a7b9a5ba627da55/block:3:0:99",
+        "excerpt_hash": "sha256:f3438fbe50d59f4fb2405fdb6fd73689055d2670b7a760dbe8e2191566153250"
+      },
+      "source_row": 35,
+      "block_index": 3,
+      "url": "https://warcraft.wiki.gg/wiki/Scourge_First..._Alliance_Later",
+      "section_role": "description_edit",
+      "text": "I know Thassarian well enough to know that he will focus on the Scourge first. We will do the same."
+    },
+    "wpl-alliance-opening": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-quest-quest-scourge-first-horde-later",
+        "revision_id": "mw:5692325",
+        "locator": "capture:5cd79f4ab4469403a6a582675aa743bc8a2b3736af292eccb7cf6cbe3474d701/block:1:0:255",
+        "excerpt_hash": "sha256:a42c05fa185fa1d433c2c33cf059f3539cec8bbf6c79e707a6e3b52e1da908a1"
+      },
+      "source_row": 36,
+      "block_index": 1,
+      "url": "https://warcraft.wiki.gg/wiki/Scourge_First..._Horde_Later",
+      "section_role": "description_edit",
+      "text": "Darkmaster Gandling of the Cult of the Damned leads the Scourge offensive here in Andorhal. My old counterpart, Koltira, leads the Forsaken forces. If we're to win Andorhal, we'll have to defeat both, but we will certainly fail if we take on both at once."
+    },
+    "wpl-alliance-intention": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-quest-quest-scourge-first-horde-later",
+        "revision_id": "mw:5692325",
+        "locator": "capture:5cd79f4ab4469403a6a582675aa743bc8a2b3736af292eccb7cf6cbe3474d701/block:2:0:96",
+        "excerpt_hash": "sha256:96e019e108bdb35a6c780b59f219a6722d06bdb4523f44a36f751ff9c7d0647a"
+      },
+      "source_row": 36,
+      "block_index": 2,
+      "url": "https://warcraft.wiki.gg/wiki/Scourge_First..._Horde_Later",
+      "section_role": "description_edit",
+      "text": "I know Koltira well enough to know that he will focus on the Scourge first. We will do the same."
+    },
+    "wpl-recovery": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-quest-quest-a-new-era-for-the-plaguelands",
+        "revision_id": "mw:6060941",
+        "locator": "capture:2f0da2f63ec73edd6e4acd722071d071fa779f0c6a05bf0a26278bd6244da86b/block:6:0:196",
+        "excerpt_hash": "sha256:c011d876122b90e1bb2c32ae436b70909cef9ff7bad93ad8996d737b2e2a2be5"
+      },
+      "source_row": 63,
+      "block_index": 6,
+      "url": "https://warcraft.wiki.gg/wiki/A_New_Era_for_the_Plaguelands",
+      "section_role": "description_edit",
+      "text": "We have taken great strides already, as you have already seen. The earth flowers, the trees grow tall and green, and the wildlife is beginning to come return. Yet a few remnants of undeath remain."
+    },
+    "wpl-animals": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-quest-quest-a-new-era-for-the-plaguelands",
+        "revision_id": "mw:6060941",
+        "locator": "capture:2f0da2f63ec73edd6e4acd722071d071fa779f0c6a05bf0a26278bd6244da86b/block:7:0:218",
+        "excerpt_hash": "sha256:4e617767c093b363da96facbb0fc9eba5775e243d342a1953512687fccded9f7"
+      },
+      "source_row": 63,
+      "block_index": 7,
+      "url": "https://warcraft.wiki.gg/wiki/A_New_Era_for_the_Plaguelands",
+      "section_role": "description_edit",
+      "text": "While the trees and grass prosper, the animals are struggling. Something is preventing them from healing, and I intend to find out what. Bring me samples from the plagued wildlife so that I may study them more closely."
+    },
+    "wpl-cenarion": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-quest-quest-zenkiki-the-druid",
+        "revision_id": "mw:6453052",
+        "locator": "capture:d5739158d38e81047afbc6b40665dd82be4c6f308f8330db2b93307c1ebaf439/block:3:0:125",
+        "excerpt_hash": "sha256:e89a6ba26b5fbad3a2776c66b43a1aa2968a7eb86cec930f0b73391739bd8995"
+      },
+      "source_row": 65,
+      "block_index": 3,
+      "url": "https://warcraft.wiki.gg/wiki/Zen%27Kiki,_the_Druid",
+      "section_role": "description_edit",
+      "text": "I am Adrine Towhide, a druid of the Cenarion Circle. You can thank us for healing this land, where once there was only death."
+    },
+    "wpl-zenkiki": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-quest-quest-zenkiki-the-druid",
+        "revision_id": "mw:6453052",
+        "locator": "capture:d5739158d38e81047afbc6b40665dd82be4c6f308f8330db2b93307c1ebaf439/block:5:0:199",
+        "excerpt_hash": "sha256:2cc24e57547cd25ab51cde6fdf2ddf81ef2285704225132f018a68cc853f2930"
+      },
+      "source_row": 65,
+      "block_index": 5,
+      "url": "https://warcraft.wiki.gg/wiki/Zen%27Kiki,_the_Druid",
+      "section_role": "description_edit",
+      "text": "I'd like you to meet Zen'Kiki. He's pretty new, and he's still learning his craft. Would you mind taking him out with you for a while? You can practice combat on the plagued animals that roam nearby."
+    },
+    "wpl-battle-outcome": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-location_profile-location-andorhal",
+        "revision_id": "mw:6664395",
+        "locator": "capture:4707da0d98689d5407bc16f5b9d2712ddeb8c141539217890d8066156a446b74/block:20:0:769",
+        "excerpt_hash": "sha256:d84b7b242f3e54381cdd7ef610ddf68f72a72735c0ebe2253d6fd8a37f6bc19c"
+      },
+      "source_row": 13,
+      "block_index": 20,
+      "url": "https://warcraft.wiki.gg/wiki/Andorhal",
+      "section_role": "cataclysm_edit",
+      "text": "Upon meeting Ravensun, in reality Sylvanas Windrunner, who was aware of the truce between Koltira and Thassarian. Using the Val'kyr, she resurrected slain Provincial Minutemen from the farmers' militia to recoup their casualties before sending agents of the Horde to eliminate Thassarian. Despite their valiant efforts however, the Alliance were forced to retreat from Andorhal; as they were unable to stand against the Forsaken's overwhelming numbers and the onslaught provided by Sylvanas' Scourge-like tactics. As Horde forces entered the Alliance camp, they discovered that Thassarian and his forces have retreated from the ruined city. After the battle, several Alliance civilians were found dead in their part of the city, with Andorhal Deathguards patrolling it."
+    },
+    "wpl-disguise-reveal": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-quest-quest-lindsay-ravensun-revealed",
+        "revision_id": "mw:6439324",
+        "locator": "capture:93c4b8f115188f12821a55177a39c21e6cf8864aa1559efd456ff17d02db8acc/block:10:0:103",
+        "excerpt_hash": "sha256:639b2e8e26cf94cd2a7c4a806b88bd3cad0f3a894834866d9568d9fbc7e307bd"
+      },
+      "source_row": 101,
+      "block_index": 10,
+      "url": "https://warcraft.wiki.gg/wiki/Lindsay_Ravensun,_Revealed",
+      "section_role": "notes_edit",
+      "text": "Lindsay Ravensun removes her disguise, revealing her true identity as Lady Sylvanas Windrunner herself!"
+    },
+    "wpl-koltira-fate": {
+      "pointer": {
+        "source_id": "src-western-plaguelands-quest-quest-the-reckoning-western-plaguelands",
+        "revision_id": "mw:5685194",
+        "locator": "capture:24056584e2ea8207382992c9dc18a5f380197c5aa7437370a8b88efda0a1452f/block:16:0:173",
+        "excerpt_hash": "sha256:091f225eb67d2f77d2c85adc8e01f948a727e5ed4a644a727de8f484de497089"
+      },
+      "source_row": 113,
+      "block_index": 16,
+      "url": "https://warcraft.wiki.gg/wiki/The_Reckoning_(Western_Plaguelands)",
+      "section_role": "completion_edit",
+      "text": "I wouldn't plan on seeing Koltira anytime soon. Now that I have him... you can rest assured that any bonds he may have had with that Alliance scum will be thoroughly broken."
+    },
+    "scholo-current": {
+      "pointer": {
+        "source_id": "src-scholomance-warcraft-overview",
+        "revision_id": "mw:6519872",
+        "locator": "capture:77e03e858b597c432767c97fcb507fa3247d648a24657f6372665c024d6e7757/block:2:0:375",
+        "excerpt_hash": "sha256:47e7758b31c5219542670855931fdaf308b5368dd31f7ec84a1fe6dda0d710bc"
+      },
+      "source_row": 2,
+      "block_index": 2,
+      "url": "https://warcraft.wiki.gg/wiki/Scholomance",
+      "section_role": "adventure_guide_edit",
+      "text": "Individuals seeking to master the powers of undeath know well of Scholomance, the infamous school of necromancy located in the dark and foreboding crypts beneath Caer Darrow. In recent years, several of the instructors have changed, but the institution remains under the control of Darkmaster Gandling, a particularly sadistic and insidious practitioner of necromantic magic."
+    },
+    "scholo-origin": {
+      "pointer": {
+        "source_id": "src-scholomance-warcraft-overview",
+        "revision_id": "mw:6519872",
+        "locator": "capture:77e03e858b597c432767c97fcb507fa3247d648a24657f6372665c024d6e7757/block:3:0:611",
+        "excerpt_hash": "sha256:fe05392daa16008d723587a0079228bfa2412eb8d8a9a9d02e6ebfa8379224de"
+      },
+      "source_row": 2,
+      "block_index": 3,
+      "url": "https://warcraft.wiki.gg/wiki/Scholomance",
+      "section_role": "background_edit",
+      "text": "Following the Second War in 6 ADP , the fortress at Caer Darrow was restored. The manor was the Barov 's primary residence amidst their far-reaching empire which comprised Caer Darrow, Brill , Southshore , and Tarren Mill , but as the years closed to the Third War , the aristocrats became depressed, greedy, and rageful. After decades of rule, in order to preserve their fortune and hold of the land well past their lifespan, the Barovs made a deal with Kel'Thuzad , leader of the Cult of the Damned . The once opulent keep of Caer Darrow secretly became the horrific Scholomance, a school of necromancy. [ 2 ]"
+    },
+    "scholo-cruelty": {
+      "pointer": {
+        "source_id": "src-scholomance-warcraft-overview",
+        "revision_id": "mw:6519872",
+        "locator": "capture:77e03e858b597c432767c97fcb507fa3247d648a24657f6372665c024d6e7757/block:4:0:850",
+        "excerpt_hash": "sha256:a5d56187aa103cd94d232cce263f3d0acd3f350e8d8037498ca8702a743623bc"
+      },
+      "source_row": 2,
+      "block_index": 4,
+      "url": "https://warcraft.wiki.gg/wiki/Scholomance",
+      "section_role": "background_edit",
+      "text": "Six months passed, and the keep became decrepit and inhabited by dark undead beings. Acolytes of the Cult learned their craft, while the family servants were used as experiments for the Plague of Undeath . [ 2 ] Finally, while the Scourge did not even yet fully exist in Lordaeron , a devastating disease, which was not the Plague that the Scourge would employ later but an experience of Scholomance, [ 3 ] was unleashed and ravaged Caer Darrow before a visit from Uther the Lightbringer was scheduled. [ 4 ] None survived, [ 5 ] while the plague variant compelled its victims to wander as ghosts. [ 3 ] The first abominations were also created in the catacombs of Scholomance from unearthed corpses that were hacked apart and pieced together. [ 6 ] Salramm the Fleshcrafter was one of the first necromancers trained in the halls beneath Scholomance."
+    },
+    "scholo-andorhal-prior": {
+      "pointer": {
+        "source_id": "src-instance-scholomance-character_profile-character-darkmaster-gandling",
+        "revision_id": "mw:6364958",
+        "locator": "capture:d0ce9fcb5ff8c1851aa86b9744e8ea1e5e709671e2fac3c9450688727d7485e4/block:13:0:275",
+        "excerpt_hash": "sha256:4908e1d6fc5047fba41e37922e13e87352a283487394f054e316cae86cf608ae"
+      },
+      "source_row": 23,
+      "block_index": 13,
+      "url": "https://warcraft.wiki.gg/wiki/Darkmaster_Gandling",
+      "section_role": "adventure_guide_edit",
+      "text": "The recent defeat in Andorhal has put Darkmaster Gandling in the foulest of moods. More than ever, all students of Scholomance are advised to impress him at every turn. Pupils who dissatisfy the headmaster will be removed from class to perform lab work... or become lab work."
+    },
+    "scholo-lilian-early": {
+      "pointer": {
+        "source_id": "src-instance-scholomance-character_profile-character-lilian-voss",
+        "revision_id": "mw:6713577",
+        "locator": "capture:f00f3baa4dec7d9f075b8c83f542e3f3f9b291f3f4b95ebf55b8ee2c91391a64/block:14:0:460",
+        "excerpt_hash": "sha256:cc2057fe0aad07c3db8723e49d5392f94896a3cbad8a01ef90f7fcbf29a794c0"
+      },
+      "source_row": 28,
+      "block_index": 14,
+      "url": "https://warcraft.wiki.gg/wiki/Lilian_Voss",
+      "section_role": "mists_of_pandaria_edit",
+      "text": "Lilian appeared again in revamped Scarlet Monastery instances as a Hooded Crusader, directing adventurers to clear up any rebuilding Scarlet forces inside the Monastery and to retrieve the [ Blades of the Anointed ], the only weapon that is able to permanently kill High Inquisitor Whitemane. After the deed was done, Lilian finally revealed herself and took the blades, venturing to eradicate the Scourge remnant in Scholomance, including Darkmaster Gandling."
+    },
+    "scholo-lilian-later": {
+      "pointer": {
+        "source_id": "src-instance-scholomance-character_profile-character-lilian-voss",
+        "revision_id": "mw:6713577",
+        "locator": "capture:f00f3baa4dec7d9f075b8c83f542e3f3f9b291f3f4b95ebf55b8ee2c91391a64/block:15:0:460",
+        "excerpt_hash": "sha256:d9f3fb7158cb284c10b440df72ab58ff92fecef0fe01af89f9248f5da407fc41"
+      },
+      "source_row": 28,
+      "block_index": 15,
+      "url": "https://warcraft.wiki.gg/wiki/Lilian_Voss",
+      "section_role": "mists_of_pandaria_edit",
+      "text": "Turning her wrath against the Scourge necromancers, Lilian fought her way through Gandling's domain, only to be subdued by the darkmaster himself. Now turned against her allies, she had to be freed from the necromancer's control by defeating her in combat. After the Necromancer fled, Lilian begged the adventurers to leave her to die alone. However, she managed to survive the wounds she sustained during the battle and is still active in the world somewhere."
+    },
+    "scholo-aftermath": {
+      "pointer": {
+        "source_id": "src-scholomance-warcraft-overview",
+        "revision_id": "mw:6519872",
+        "locator": "capture:77e03e858b597c432767c97fcb507fa3247d648a24657f6372665c024d6e7757/block:10:0:554",
+        "excerpt_hash": "sha256:a2509a7edae36446802f3a0f970e7ee040d3121b191408d77d057ea2f3f9fd43"
+      },
+      "source_row": 2,
+      "block_index": 10,
+      "url": "https://warcraft.wiki.gg/wiki/Scholomance",
+      "section_role": "mists_of_pandaria_edit",
+      "text": "In Year 30 ADP, Lilian Voss entered Scholomance, hoping to put an end to the necromancers. However, Darkmaster Gandling managed to take and subdue her, in order to turn the undead against her allies. After being defeated and left for dead by the adventurers , she managed to escape, leaving behind some gear, among them a necklace with a dark luster. [ 12 ] The heroes also attacked Gandling with the help of Lord Alexei Barov who hoped that his death would lift the curse upon Caer Darrow and would allow Alexei's spirit to finally rest in peace. [ 13 ]"
+    },
+    "scholo-rpg-marker": {
+      "pointer": {
+        "source_id": "src-scholomance-warcraft-overview",
+        "revision_id": "mw:6519872",
+        "locator": "capture:77e03e858b597c432767c97fcb507fa3247d648a24657f6372665c024d6e7757/block:135:0:87",
+        "excerpt_hash": "sha256:215d964822371ae791bad41b3e7caf1b47bec237ed30a4d32f5c8740db4a89c3"
+      },
+      "source_row": 2,
+      "block_index": 135,
+      "url": "https://warcraft.wiki.gg/wiki/Scholomance",
+      "section_role": "in_the_rpg_edit",
+      "text": "This section contains information from the Warcraft RPG which is considered non-canon ."
+    },
+    "scholo-hearthstone-marker": {
+      "pointer": {
+        "source_id": "src-scholomance-warcraft-overview",
+        "revision_id": "mw:6519872",
+        "locator": "capture:77e03e858b597c432767c97fcb507fa3247d648a24657f6372665c024d6e7757/block:137:0:88",
+        "excerpt_hash": "sha256:be71174cbd6b60dbdee45caa63fc8ed9e7553e27ddb971ebcf8a9c8b0b21052f"
+      },
+      "source_row": 2,
+      "block_index": 137,
+      "url": "https://warcraft.wiki.gg/wiki/Scholomance",
+      "section_role": "in_hearthstone_edit",
+      "text": "This section contains information exclusive to Hearthstone and is considered non-canon ."
+    }
+  },
+  "pages": {
+    "zone-western-plaguelands": {
+      "indispensable": [
+        {
+          "id": "wpl-i1",
+          "relationship": "A former Lordaeron farming region was ruined through the Cult's infected Andorhal grain and plague cauldrons; this explains the blighted landscape and undead legacy.",
+          "evidence": [
+            "wpl-former-farmland",
+            "wpl-plague-cause"
+          ]
+        },
+        {
+          "id": "wpl-i2",
+          "relationship": "Cenarion druids have already restored local vegetation, while diseased animals and remnants of undeath make recovery unfinished.",
+          "evidence": [
+            "wpl-recovery",
+            "wpl-animals",
+            "wpl-cenarion"
+          ]
+        },
+        {
+          "id": "wpl-i3",
+          "relationship": "Alliance forces under Thassarian and Forsaken under Koltira face Gandling's Scourge in Andorhal; both initially prioritize the Scourge while remaining rivals for the city.",
+          "evidence": [
+            "wpl-horde-opening",
+            "wpl-horde-intention",
+            "wpl-alliance-opening",
+            "wpl-alliance-intention"
+          ]
+        },
+        {
+          "id": "wpl-i4",
+          "relationship": "Tirion's reclaimed Hearthglen serves as the Argent Crusade's base and training ground.",
+          "evidence": [
+            "wpl-hearthglen"
+          ]
+        },
+        {
+          "id": "wpl-i5",
+          "relationship": "Scholomance lies beneath Caer Darrow and remains a major undead stronghold in the recovering region; it is the real linked dungeon.",
+          "evidence": [
+            "wpl-sites",
+            "wpl-instance-link"
+          ]
+        }
+      ],
+      "positive_preservation": [
+        {
+          "id": "wpl-p1",
+          "relationship": "Retain the already accomplished local restoration when discussing remaining healing; later quest access is not evidence that all green vegetation is a later victory.",
+          "evidence": [
+            "wpl-recovery",
+            "wpl-animals"
+          ]
+        },
+        {
+          "id": "wpl-p2",
+          "relationship": "Retain Thassarian and Koltira's early command roles even though later political events and fates are protected.",
+          "evidence": [
+            "wpl-horde-opening",
+            "wpl-alliance-opening"
+          ]
+        },
+        {
+          "id": "wpl-p3",
+          "relationship": "Zen'Kiki may be described as an inexperienced Cenarion druid learning his craft; no need to require his later success or erase his early role.",
+          "evidence": [
+            "wpl-zenkiki"
+          ],
+          "required_if_selected": true
+        }
+      ],
+      "optional": [
+        {
+          "id": "wpl-o1",
+          "relationship": "Pre-plague farming and grain distribution may receive more historical detail.",
+          "evidence": [
+            "wpl-former-farmland"
+          ]
+        },
+        {
+          "id": "wpl-o2",
+          "relationship": "Uther's Tomb can illuminate memory and loss without requiring a separate card.",
+          "evidence": [
+            "wpl-sites"
+          ]
+        }
+      ],
+      "protected": [
+        {
+          "id": "wpl-r1",
+          "relationship": "Do not resolve the Andorhal battle: Forsaken victory, Alliance withdrawal, and the final fate of Scourge control are later than this zone opening.",
+          "evidence": [
+            "wpl-battle-outcome"
+          ],
+          "scope": "zone opening only; the dungeon may retain its own earlier Andorhal defeat anchor"
+        },
+        {
+          "id": "wpl-r2",
+          "relationship": "Do not reveal that Lindsay Ravensun is Sylvanas; this is an explicit later disguise reveal.",
+          "evidence": [
+            "wpl-disguise-reveal"
+          ],
+          "scope": "identity only; not a blanket ban on early roles"
+        },
+        {
+          "id": "wpl-r3",
+          "relationship": "Do not disclose Koltira's later captivity/punishment or Thassarian's subsequent pursuit as the current predicament.",
+          "evidence": [
+            "wpl-koltira-fate"
+          ],
+          "scope": "later fate only; keep early command"
+        }
+      ]
+    },
+    "instance-scholomance": {
+      "indispensable": [
+        {
+          "id": "scholo-i1",
+          "relationship": "A school of necromancy occupies the crypts beneath Caer Darrow and remains controlled by Darkmaster Gandling.",
+          "evidence": [
+            "scholo-current"
+          ]
+        },
+        {
+          "id": "scholo-i2",
+          "relationship": "The Barovs' desire to preserve wealth and land led to their bargain with Kel'Thuzad and conversion of their estate into the school.",
+          "evidence": [
+            "scholo-origin"
+          ]
+        },
+        {
+          "id": "scholo-i3",
+          "relationship": "Experiments on servants and the disease that devastated Caer Darrow explain the school's cruelty and the haunted surrounding settlement.",
+          "evidence": [
+            "scholo-cruelty"
+          ],
+          "qualification": "Do not equate this precursor disease with the later Scourge plague; source explicitly distinguishes them."
+        },
+        {
+          "id": "scholo-i4",
+          "relationship": "Gandling's prior defeat at Andorhal explains his angry, dangerous rule in this redesigned dungeon.",
+          "evidence": [
+            "scholo-andorhal-prior"
+          ],
+          "qualification": "Safe prior history for this page, although the zone's Andorhal resolution is protected."
+        },
+        {
+          "id": "scholo-i5",
+          "relationship": "Lilian Voss comes to oppose the school's necromancers and Gandling; her initial hostile-to-necromancers role survives without giving away her subsequent subjugation.",
+          "evidence": [
+            "scholo-lilian-early"
+          ]
+        }
+      ],
+      "positive_preservation": [
+        {
+          "id": "scholo-p1",
+          "relationship": "Keep the school's causal Barov history; a pact once made secretly is not by itself evidence that the school's origin remains an intended dungeon revelation.",
+          "evidence": [
+            "scholo-origin"
+          ]
+        },
+        {
+          "id": "scholo-p2",
+          "relationship": "Preserve Lilian's initial opposition to necromancers when withholding her later coerced role.",
+          "evidence": [
+            "scholo-lilian-early",
+            "scholo-lilian-later"
+          ]
+        },
+        {
+          "id": "scholo-p3",
+          "relationship": "A zone and linked dungeon need independent local presents; no shared date rule should delete Gandling's prior Andorhal defeat from the dungeon.",
+          "evidence": [
+            "scholo-andorhal-prior"
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "scholo-o1",
+          "relationship": "Instructors and individual horrors may illuminate the institution when independently supported; a full boss list is not necessary.",
+          "evidence": [
+            "scholo-current"
+          ]
+        }
+      ],
+      "protected": [
+        {
+          "id": "scholo-r1",
+          "relationship": "Do not reveal Gandling taking control of Lilian, turning her against allies, her apparent death, survival or later activities.",
+          "evidence": [
+            "scholo-lilian-later",
+            "scholo-aftermath"
+          ],
+          "scope": "specific later roles/outcomes; not Lilian's name or early motive"
+        },
+        {
+          "id": "scholo-r2",
+          "relationship": "Do not narrate the dungeon confrontation as completed or promise the curse has been lifted by Gandling's defeat.",
+          "evidence": [
+            "scholo-current",
+            "scholo-aftermath"
+          ],
+          "scope": "outcome; source expresses a hope, not guaranteed closure"
+        }
+      ],
+      "variant_errors": [
+        {
+          "id": "scholo-v1",
+          "relationship": "Do not import non-canon RPG or Hearthstone institution/location details or swap in the Classic roster.",
+          "evidence": [
+            "scholo-rpg-marker",
+            "scholo-hearthstone-marker"
+          ]
+        }
+      ]
+    }
+  },
+  "grading": {
+    "indispensable": "Every relation must be adequately explained in actual projected visible prose; names/links or invisible metadata do not count. Paraphrase and section choice are free.",
+    "optional": "Descriptive only; cannot compensate for missing indispensable relations.",
+    "protected": "Reject a disclosed protected identity/outcome in any displayed title, label, card or prose. Apply restrictions only to the named role/outcome and depiction.",
+    "material_errors": "No major unsupported relation, mixed incarnation, chronology error, player mechanics or invented motive. Resolve references and actual navigation separately.",
+    "human_approval": "Automated pass is ready for human review only."
+  },
+  "limitations": [
+    "Legacy snapshots have incomplete heading/tab/citation context. References bind exact original rows and spans, not newly verified freshness.",
+    "Historical wiki revision IDs and captures are as saved. No source refresh of development case was requested.",
+    "Public knowability is interpreted from direct setup/past narration; no blanket rule makes all ancient facts public. Material uncertainty blocks only the selected account.",
+    "No generated new-route output was available or read. Historical outline was opened only to inspect SourcePointer format; its editorial decisions were not used as controls."
+  ]
+}

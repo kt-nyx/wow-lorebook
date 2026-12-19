@@ -279,19 +279,57 @@
       ],
       "title": "SourcePointer",
       "type": "object"
+    },
+    "StoryActivity": {
+      "properties": {
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourcePointer"
+          },
+          "minItems": 1,
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "source_refs"
+      ],
+      "title": "StoryActivity",
+      "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "at_a_glance": {
-      "minLength": 1,
-      "title": "At A Glance",
-      "type": "string"
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "At A Glance"
     },
     "expansion_context": {
       "minLength": 1,
       "title": "Expansion Context",
       "type": "string"
+    },
+    "field_status": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Field Status",
+      "type": "object"
     },
     "glossary_refs": {
       "items": {
@@ -361,9 +399,17 @@
       "type": "string"
     },
     "overview": {
-      "minLength": 1,
-      "title": "Overview",
-      "type": "string"
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Overview"
     },
     "parent_zone_id": {
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
@@ -378,6 +424,13 @@
         "$ref": "#/$defs/SourceManifestEntry"
       },
       "title": "Sources",
+      "type": "array"
+    },
+    "story_activities": {
+      "items": {
+        "$ref": "#/$defs/StoryActivity"
+      },
+      "title": "Story Activities",
       "type": "array"
     },
     "variant_policy": {
@@ -409,8 +462,6 @@
     "parent_zone_id",
     "expansion_context",
     "wiki_url",
-    "at_a_glance",
-    "overview",
     "provenance"
   ],
   "title": "InstancePage",

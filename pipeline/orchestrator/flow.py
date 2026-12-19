@@ -4,18 +4,23 @@ from __future__ import annotations
 
 import sys
 from collections.abc import Callable
+from pathlib import Path
 from time import perf_counter
 from typing import Any
 
 from prefect import flow, task
 from prefect.runtime import task_run
 
+from pipeline.ai.run_session import close_existing_codex_run
+from pipeline.common.io import read_json
+from pipeline.common.request_capture import request_stage
 from pipeline.common.run_context import (
     append_trace_event,
     create_run_context,
     ensure_run_context,
     write_stage_manifest,
 )
+from pipeline.generate.outline_stage import bundle_outline_preview, run_outline_stage
 from pipeline.orchestrator.stages import (
     run_addon_bundle_stage,
     run_coalesce_stage,
@@ -25,10 +30,12 @@ from pipeline.orchestrator.stages import (
     run_glossary_terms_stage,
     run_ingest_stage,
     run_linker_stage,
+    run_research_stage,
     run_traverse_quests_stage,
     run_traverse_seed_stage,
     run_validate_stage,
 )
+from pipeline.research.stage import ResearchConfiguration
 
 
 def _run_stage_with_retry[T](
@@ -49,6 +56,10 @@ def _run_stage_with_retry[T](
     Prefect runtime (``task_run.run_count``, 1-based and incremented per attempt) and the
     final-failure manifest is emitted from the task's ``on_failure`` hook.
     """
+    # A coarse retry can repeat already completed Codex work under new operation
+    # IDs. Paid/model-capable stages use explicit bounded content correction only.
+    if stage_name in {"discovery", "discovery_enrich", "discovery-enrich", "coalesce", "draft", "validate", "outline"}:
+        retries = 0
     # Attach-only: the flow entry already created (and immutability-checked) this run.
     context = ensure_run_context(run_id)
     last_error: dict[str, BaseException | None] = {"exc": None}
@@ -87,7 +98,8 @@ def _run_stage_with_retry[T](
                 flush=True,
             )
         try:
-            result = stage_fn()
+            with request_stage(stage_name):
+                result = stage_fn()
         except Exception as exc:
             last_error["exc"] = exc
             append_trace_event(
@@ -126,19 +138,35 @@ def run_pipeline_flow(
     fact_check_web_search: bool = False,
     fact_check_max_web_results: int = 3,
     fact_check_enable_llm: bool | None = None,
-    fact_check_llm_model: str = "gpt-5.5",
+    fact_check_llm_model: str = "gpt-6.2-sol",
     max_entity_concurrency: int = 4,
     no_llm_fact_check: bool = False,
     retries_per_stage: int = 1,
     verbose: bool = False,
     release_gate: bool = False,
     force_new_suffix: bool = False,
+    outline_preview: bool = False,
+    research_source: Path | None = None,
+    research_config: ResearchConfiguration | None = None,
 ) -> dict[str, Any]:
     """Run staged ingest->validate flow with retries and trace artifacts.
 
     Runs are immutable: a run id whose directory already holds stage manifests is
     rejected (or auto-suffixed with ``force_new_suffix=True``) instead of overwritten.
     """
+    if outline_preview:
+        from pipeline.aag.retirement import reject_legacy_aag_generation
+
+        reject_legacy_aag_generation()
+    if research_source is not None:
+        if outline_preview or release_gate:
+            raise ValueError("Research previews cannot combine outline authoring or automatic release certification")
+        if no_llm_fact_check or fact_check_web_search or fact_check_enable_llm is False:
+            raise ValueError("Research uses its own exact-source review; legacy fact-check overrides do not apply")
+        return run_research_stage(Path(research_source), run_id=run_id, config=research_config,
+                                  force_new_suffix=force_new_suffix)
+    if research_config is not None:
+        raise ValueError("Research configuration requires an explicit research source")
     context = create_run_context(run_id, force_new_suffix=force_new_suffix)
 
     ingest_output = _run_stage_with_retry(
@@ -161,7 +189,9 @@ def run_pipeline_flow(
     )
     _run_stage_with_retry(
         "traverse_seed",
-        lambda: run_traverse_seed_stage(context),
+        lambda: run_traverse_seed_stage(
+            context, **({"include_related_instances": True} if outline_preview else {})
+        ),
         retries=retries_per_stage,
         on_fail_manifest_inputs=[str(ingest_output["source_manifest_path"])],
         on_fail_manifest_outputs=[],
@@ -172,7 +202,7 @@ def run_pipeline_flow(
     # the fact-pack paths. The coalesced entity graph stays at this known path,
     # referenced by the downstream enrich failure manifests.
     coalesce_entities_path = context.data_dir / "coalesced" / "entities.jsonl"
-    fact_pack_paths = _run_stage_with_retry(
+    fact_pack_paths = [] if outline_preview else _run_stage_with_retry(
         "coalesce",
         lambda: run_coalesce_stage(
             context,
@@ -246,6 +276,19 @@ def run_pipeline_flow(
         run_id=context.run_id,
         verbose=verbose,
     )
+    if outline_preview:
+        draft_paths = _run_stage_with_retry(
+            "outline", lambda: run_outline_stage(context, judge_model=fact_check_llm_model),
+            retries=0, on_fail_manifest_inputs=[str(ingest_output["snapshots_path"])],
+            on_fail_manifest_outputs=[], run_id=context.run_id, verbose=verbose,
+        )
+        preview = bundle_outline_preview(context, draft_paths)
+        report_path = context.reports_dir / "outline_report.json"
+        complete = bool(read_json(report_path)["complete"])
+        close_existing_codex_run(context, complete=complete)
+        return {"run_id": context.run_id, "root_dir": str(context.root_dir), "addon_bundle_path": str(preview),
+                "validate": {"passed": complete, "release_certified": False,
+                             "validation_report_path": str(report_path)}}
     _run_stage_with_retry(
         "discovery_enrich",
         lambda: run_discovery_enrich_stage(
@@ -333,8 +376,7 @@ def run_pipeline_flow(
         context,
         stage_name="pipeline",
         attempt=1,
-        # A warn/off pass is an exploratory success; only a strict release-gated pass is certified,
-        # and the two are never labelled equivalent (Slice 8, item 5).
+        # The trace reports draft validation separately from exact bundle approval.
         status="success" if validate_output["passed"] else "failed",
         details={
             "linker_report_path": str(linker_report_path),
@@ -342,6 +384,7 @@ def run_pipeline_flow(
             "release_certified": release_certified,
         },
     )
+    close_existing_codex_run(context, complete=bool(validate_output["passed"]))
     return {
         "run_id": context.run_id,
         "root_dir": str(context.root_dir),

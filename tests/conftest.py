@@ -6,6 +6,10 @@ import atexit
 import logging
 import os
 
+# Offline suites never consume the owner's Codex allowance. Model tests provide
+# an explicit mocked client/session or opt in deliberately for an actual probe.
+os.environ.setdefault("LOREBOOK_CODEX_ENABLED", "0")
+
 # Do not read a developer `.env` during tests unless `WOW_LORE_DOTENV=1` is set in the environment.
 if "WOW_LORE_DOTENV" not in os.environ:
     os.environ["WOW_LORE_DOTENV"] = "0"

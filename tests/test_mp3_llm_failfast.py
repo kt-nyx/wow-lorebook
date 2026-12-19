@@ -46,10 +46,10 @@ def _mock_fetch(monkeypatch: pytest.MonkeyPatch) -> None:
 def _mock_coalesce_llm(
     monkeypatch: pytest.MonkeyPatch,
     *,
-    openai_ready: bool,
+    provider_ready: bool,
     chat_result: dict[str, Any] | None = None,
 ) -> None:
-    settings = SimpleNamespace(openai_ready=openai_ready, openai_model="gpt-5.5")
+    settings = SimpleNamespace(provider_ready=provider_ready, model="gpt-6.2-sol")
     monkeypatch.setattr(
         "pipeline.coalesce.resolve_entities.load_ai_settings",
         lambda: settings,
@@ -60,31 +60,27 @@ def _mock_coalesce_llm(
         return chat_result
 
     monkeypatch.setattr(
-        "pipeline.coalesce.resolve_entities.chat_json_completion",
+        "pipeline.coalesce.resolve_entities.json_completion",
         fake_chat,
     )
 
 
-def _draft_settings(*, openai_ready: bool) -> SimpleNamespace:
+def _draft_settings(*, provider_ready: bool) -> SimpleNamespace:
     return SimpleNamespace(
-        openai_ready=openai_ready,
-        openai_model="gpt-5.5",
-        openai_reasoning_effort=None,
-        openai_verbosity=None,
-        openai_draft_reasoning_effort=None,
-        openai_draft_verbosity=None,
-        openai_use_responses_api=False,
-        openai_request_timeout_seconds=600,
+        provider_ready=provider_ready,
+        model="gpt-6.2-sol",
+        reasoning_effort=None,
+        request_timeout_seconds=600,
     )
 
 
 def _mock_draft_llm(
     monkeypatch: pytest.MonkeyPatch,
     *,
-    openai_ready: bool,
+    provider_ready: bool,
     chat_result: dict[str, Any] | None = None,
 ) -> None:
-    settings = _draft_settings(openai_ready=openai_ready)
+    settings = _draft_settings(provider_ready=provider_ready)
     for target in (
         "pipeline.generate.draft_writer.load_ai_settings",
         "pipeline.generate.draft.llm.load_ai_settings",
@@ -95,8 +91,8 @@ def _mock_draft_llm(
         return fake_draft_chat_by_schema(*args, chat_result=chat_result, **kwargs)
 
     for target in (
-        "pipeline.generate.draft.llm.chat_json_completion",
-        "pipeline.generate.draft_writer.chat_json_completion",
+        "pipeline.generate.draft.llm.json_completion",
+        "pipeline.generate.draft_writer.json_completion",
     ):
         monkeypatch.setattr(target, fake_chat)
 
@@ -110,12 +106,12 @@ def test_mp3_generation_succeeds_when_llm_available(
     _mock_fetch(monkeypatch)
     _mock_coalesce_llm(
         monkeypatch,
-        openai_ready=True,
+        provider_ready=True,
         chat_result={"claims": ["Claim one."]},
     )
     _mock_draft_llm(
         monkeypatch,
-        openai_ready=True,
+        provider_ready=True,
         chat_result=None,
     )
 
@@ -129,7 +125,7 @@ def test_mp3_generation_succeeds_when_llm_available(
 
     assert outputs
     decisions = json.loads((context.data_dir / "drafts" / "draft_decisions.json").read_text())
-    assert all(row["generation_mode"] == "openai" for row in decisions)
+    assert all(row["generation_mode"] == "codex_subscription" for row in decisions)
 
 
 def test_mp3_coalesce_fails_when_llm_unavailable(
@@ -142,10 +138,10 @@ def test_mp3_coalesce_fails_when_llm_unavailable(
     )
     _seed_pilot_manifest(context.root_dir)
     _mock_fetch(monkeypatch)
-    _mock_coalesce_llm(monkeypatch, openai_ready=False)
+    _mock_coalesce_llm(monkeypatch, provider_ready=False)
 
     ingest_output = run_ingest_stage(context)
-    with pytest.raises(RuntimeError, match="coalesce requires OpenAI"):
+    with pytest.raises(RuntimeError, match="coalesce requires Codex"):
         run_coalesce_stage(context, ingest_output["source_manifest_path"], max_entity_concurrency=4)
 
 
@@ -161,10 +157,10 @@ def test_mp3_draft_fails_when_llm_output_stays_invalid(
     _mock_fetch(monkeypatch)
     _mock_coalesce_llm(
         monkeypatch,
-        openai_ready=True,
+        provider_ready=True,
         chat_result={"claims": ["Claim one.", "Claim two."]},
     )
-    _mock_draft_llm(monkeypatch, openai_ready=True, chat_result={})
+    _mock_draft_llm(monkeypatch, provider_ready=True, chat_result={})
 
     ingest_output = run_ingest_stage(context)
     fact_pack_paths = run_coalesce_stage(
@@ -178,7 +174,7 @@ def test_mp3_draft_fails_when_llm_output_stays_invalid(
 
 
 @pytest.mark.parametrize(
-    ("openai_ready", "forced_no_llm"),
+    ("provider_ready", "forced_no_llm"),
     [
         (False, False),
         (True, True),
@@ -187,7 +183,7 @@ def test_mp3_draft_fails_when_llm_output_stays_invalid(
 def test_release_gate_draft_requires_live_llm(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
-    openai_ready: bool,
+    provider_ready: bool,
     forced_no_llm: bool,
 ) -> None:
     context = ensure_run_context(
@@ -196,7 +192,7 @@ def test_release_gate_draft_requires_live_llm(
     )
     monkeypatch.setattr(
         "pipeline.orchestrator.stages.load_ai_settings",
-        lambda: _draft_settings(openai_ready=openai_ready),
+        lambda: _draft_settings(provider_ready=provider_ready),
     )
     if forced_no_llm:
         monkeypatch.setenv("WOW_LORE_WIKI_FIRST_NO_LLM", "1")
@@ -204,7 +200,7 @@ def test_release_gate_draft_requires_live_llm(
         monkeypatch.delenv("WOW_LORE_WIKI_FIRST_NO_LLM", raising=False)
 
     fact_pack = context.data_dir / "facts" / "zone-example.json"
-    with pytest.raises(RuntimeError, match="release-gate draft requires OpenAI"):
+    with pytest.raises(RuntimeError, match="release-gate draft requires Codex"):
         run_draft_stage(context, [fact_pack], release_gate=True)
 
 
@@ -385,11 +381,11 @@ def test_mp3_draft_retries_until_schema_valid(
     _mock_fetch(monkeypatch)
     _mock_coalesce_llm(
         monkeypatch,
-        openai_ready=True,
+        provider_ready=True,
         chat_result={"claims": ["Claim one.", "Claim two."]},
     )
     monkeypatch.setenv("WOW_LORE_DRAFT_MODE", "legacy")
-    _mock_draft_llm(monkeypatch, openai_ready=True)
+    _mock_draft_llm(monkeypatch, provider_ready=True)
     zone_attempts = {"count": 0}
 
     def flaky_draft_chat(*args: object, **kwargs: object) -> dict[str, Any] | None:
@@ -413,8 +409,8 @@ def test_mp3_draft_retries_until_schema_valid(
         return fake_draft_chat_by_schema(*args, **kwargs)
 
     for target in (
-        "pipeline.generate.draft.llm.chat_json_completion",
-        "pipeline.generate.draft_writer.chat_json_completion",
+        "pipeline.generate.draft.llm.json_completion",
+        "pipeline.generate.draft_writer.json_completion",
     ):
         monkeypatch.setattr(target, flaky_draft_chat)
 
@@ -466,7 +462,7 @@ def test_mp3_draft_supports_additional_entity_types(
         "run-test-mp3-draft-additional-types",
         artifacts_root=tmp_path / "runs",
     )
-    _mock_draft_llm(monkeypatch, openai_ready=True)
+    _mock_draft_llm(monkeypatch, provider_ready=True)
 
     extract_dir = context.data_dir / "extracted"
     extract_dir.mkdir(parents=True, exist_ok=True)
@@ -527,7 +523,7 @@ def test_mp3_draft_supports_additional_entity_types(
             },
             "claims": [item["claim"] for item in common_fact_items],
             "fact_items": common_fact_items,
-            "coalesce_mode": "openai",
+            "coalesce_mode": "codex_subscription",
         }
         path = extract_dir / f"{payload['entity_id']}.json"
         path.write_text(json.dumps(row, indent=2), encoding="utf-8")

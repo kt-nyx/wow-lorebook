@@ -1,0 +1,20 @@
+{
+  "instances/instance-emerald-archive.json:Alliance:concealed": "e6501604e397c0f90b7a3f8ca2dfbe297a12e05998b7857598fac8f163f8e5da",
+  "instances/instance-emerald-archive.json:Alliance:revealed": "e15ae2c62f0ab1b00c9d9f94c4a5ca05ddf67858fe5211eeccbe75d6754fd345",
+  "instances/instance-emerald-archive.json:Horde:concealed": "f531ccd71321c5cedd2b37562a1544c892fcc381686628653333e854606832c1",
+  "instances/instance-emerald-archive.json:Horde:revealed": "68a841d8258eed87132e711e1671e677b477697a5b0fd96452dc3c0d71a04049",
+  "instances/instance-emerald-archive.json:unknown:concealed": "bda345bd0e3d1c08123b085bd21cb75ace7bf95b758fc04c38ebdc92bf075ebc",
+  "instances/instance-emerald-archive.json:unknown:revealed": "67f95d576dbe44d0e4fb238d1cbb6f3d361096433997cb53fe216758fa47993a",
+  "instances/instance-root-hollow.json:Alliance:concealed": "74e7360fa538a4cea1d9533b2505c944d1028616c2a0a11abc4e74730c4d2699",
+  "instances/instance-root-hollow.json:Alliance:revealed": "74e7360fa538a4cea1d9533b2505c944d1028616c2a0a11abc4e74730c4d2699",
+  "instances/instance-root-hollow.json:Horde:concealed": "74e7360fa538a4cea1d9533b2505c944d1028616c2a0a11abc4e74730c4d2699",
+  "instances/instance-root-hollow.json:Horde:revealed": "74e7360fa538a4cea1d9533b2505c944d1028616c2a0a11abc4e74730c4d2699",
+  "instances/instance-root-hollow.json:unknown:concealed": "74e7360fa538a4cea1d9533b2505c944d1028616c2a0a11abc4e74730c4d2699",
+  "instances/instance-root-hollow.json:unknown:revealed": "74e7360fa538a4cea1d9533b2505c944d1028616c2a0a11abc4e74730c4d2699",
+  "zones/zone-greenwood.json:Alliance:concealed": "623325ad6b868593e22f46be11b73bd186c4b45c130882b7da0f047ddef931e8",
+  "zones/zone-greenwood.json:Alliance:revealed": "623325ad6b868593e22f46be11b73bd186c4b45c130882b7da0f047ddef931e8",
+  "zones/zone-greenwood.json:Horde:concealed": "3729fd4b51b556a66180af50004bd558b4a620c51b0fb3b53ada70dccde12d62",
+  "zones/zone-greenwood.json:Horde:revealed": "3729fd4b51b556a66180af50004bd558b4a620c51b0fb3b53ada70dccde12d62",
+  "zones/zone-greenwood.json:unknown:concealed": "d526a32e96a132e30c36f38df6b767c0c07469ebedeec2fd00431b88a7921f6f",
+  "zones/zone-greenwood.json:unknown:revealed": "d526a32e96a132e30c36f38df6b767c0c07469ebedeec2fd00431b88a7921f6f"
+}

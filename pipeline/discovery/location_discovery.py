@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import re
+from collections import defaultdict
+from itertools import zip_longest
 from typing import Any, Literal
 
 from pipeline.common.text_ids import slugify
@@ -69,15 +71,31 @@ def build_zone_seed_text(snapshots: list[dict[str, Any]], zone_id: str) -> str:
 def location_candidate_rank(source_relation: str, name: str) -> tuple[int, str]:
     """Stable preliminary ordering from the source relationship, never title facts."""
     role = _normalize_name(source_relation).replace(" ", "_")
-    if "history" in role:
+    if any(marker in role for marker in ("map", "subregion", "geography")):
         priority = 0
-    elif any(marker in role for marker in ("map", "subregion", "geography")):
-        priority = 1
     elif any(marker in role for marker in ("quest", "story", "current")):
+        priority = 1
+    elif "history" in role:
         priority = 2
     else:
         priority = 3
     return priority, _normalize_name(name)
+
+
+def location_probe_order(rows: list[LocationSelectionDecision]) -> list[LocationSelectionDecision]:
+    """Reserve probes for evidenced geography, quest and history leads in each zone."""
+    groups: dict[int, list[LocationSelectionDecision]] = defaultdict(list)
+    for row in rows:
+        if row.state is LocationSelectionState.CANDIDATE:
+            role_priority, _ = location_candidate_rank(row.source_relation, row.name)
+            groups[role_priority].append(row)
+    for group in groups.values():
+        group.sort(key=lambda row: (row.entity_kind is not EntityKind.PLACE, row.candidate_rank))
+    authored = [
+        row for candidates in zip_longest(groups[0], groups[1], groups[2])
+        for row in candidates if row is not None
+    ]
+    return authored + groups[3]
 
 
 def build_location_candidate_decision(
@@ -195,6 +213,7 @@ def location_coverage_status(
     *,
     zone_id: str,
     decisions: list[LocationSelectionDecision],
+    attempted_candidate_ids: list[str],
     probes_attempted: int,
     profiles_attempted: int,
     probe_cap: int = LOCATION_PROBE_CAP,
@@ -223,6 +242,6 @@ def location_coverage_status(
         probes_attempted=probes_attempted,
         profiles_attempted=profiles_attempted,
         status=status,
-        attempted_candidate_ids=[row.location_id for row in decisions],
+        attempted_candidate_ids=attempted_candidate_ids,
         reason_codes=reasons,
     )

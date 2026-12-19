@@ -3,8 +3,8 @@
 Single home for post-traverse questline clustering. Quests are clustered from two
 **structural** edge sources — QuestRecord prev/next chains and co-membership in the same
 storyline-page heading section (parsed via WS-A) — using ``networkx`` for connected
-components and ``graphlib.TopologicalSorter`` for in-cluster ordering. Title resolution
-falls back to ``rapidfuzz`` when an exact normalized title misses. Conservative org-bridged
+components and ``graphlib.TopologicalSorter`` for in-cluster ordering. Authoritative links
+require an exact, unambiguous identity. Conservative org-bridged
 merges, faction splits, and size guardrails keep clusters from collapsing into a mega-cluster
 or fragmenting. Faction is a derived node attribute (section icon / record), never a keyword
 guess (WS-C). The layered transforms (``split_by_faction`` / ``split_by_level_band`` /
@@ -24,6 +24,7 @@ from rapidfuzz import fuzz, process
 
 from pipeline.common.text_ids import slugify
 from pipeline.discovery.storyline_html import anchor_index_map, collect_heading_events
+from pipeline.discovery.storyline_parser import _wiki_title
 
 _ALGORITHM_VERSION = "v2-graph-clusterer"
 _ORPHAN_CLUSTER_ID = "orphan"
@@ -75,13 +76,13 @@ def _record_faction(record: dict[str, Any], roster_row: dict[str, Any]) -> str:
     return "shared"
 
 
-def _build_title_index(
+def build_quest_title_index(
     roster_rows: list[dict[str, Any]],
     records_by_node: dict[str, dict[str, Any]],
 ) -> dict[str, list[str]]:
     index: dict[str, list[str]] = defaultdict(list)
     for row in roster_rows:
-        if str(row.get("node_type", "")) != "quest":
+        if str(row.get("node_type", "quest")) != "quest":
             continue
         node_id = str(row.get("node_id", "")).strip()
         if not node_id:
@@ -90,6 +91,9 @@ def _build_title_index(
         record = records_by_node.get(node_id, {})
         if record:
             titles.add(str(record.get("quest_title", "")).strip())
+        for value in (row.get("source_link"), record.get("source_link")):
+            if value:
+                titles.add(_wiki_title(str(value)))
         for title in titles:
             key = normalize_quest_title(title)
             if key and node_id not in index[key]:
@@ -119,23 +123,38 @@ def resolve_title_to_node_id(
     prefer_faction: str,
     records_by_node: dict[str, dict[str, Any]],
     roster_by_node: dict[str, dict[str, Any]],
+    allow_fuzzy: bool = True,
 ) -> str | None:
-    """Resolve a prev/next title string to a roster node_id (exact, then fuzzy)."""
-    key = normalize_quest_title(title)
+    """Resolve a unique title within the scoped roster, optionally returning a fuzzy lead."""
+    if title in roster_by_node or title in records_by_node:
+        return title
+    key = normalize_quest_title(_wiki_title(title))
     if not key:
         return None
-    candidates = title_index.get(key) or _fuzzy_title_candidates(key, title_index)
+    candidates = title_index.get(key, [])
+    if not candidates and allow_fuzzy:
+        candidates = _fuzzy_title_candidates(key, title_index)
     if not candidates:
         return None
     if len(candidates) == 1:
         return candidates[0]
     if prefer_faction in {"alliance", "horde"}:
-        for node_id in candidates:
-            record = records_by_node.get(node_id, {})
-            roster = roster_by_node.get(node_id, {})
-            if _record_faction(record, roster) == prefer_faction:
-                return node_id
-    return candidates[0]
+        scoped = [
+            node_id for node_id in candidates
+            if _record_faction(records_by_node.get(node_id, {}), roster_by_node.get(node_id, {}))
+            == prefer_faction
+        ]
+        if len(scoped) == 1:
+            return scoped[0]
+    return None
+
+
+def _ordered_chain_links(record: dict[str, Any], field: str) -> list[str]:
+    """Links with enough source evidence to impose display order, not just association."""
+    links = list(record.get(field, []))
+    if len(links) <= 1 or (field == "previous" and record.get("previous_mode") == "all_of"):
+        return links
+    return []
 
 
 def build_chain_adjacency(
@@ -162,6 +181,7 @@ def build_chain_adjacency(
                 prefer_faction=faction,
                 records_by_node=records_by_node,
                 roster_by_node=roster_by_node,
+                allow_fuzzy=False,
             )
             if target and target in adjacency:
                 linked.add(target)
@@ -189,7 +209,9 @@ def add_section_comembership_edges(
         node_id = str(row.get("node_id", "")).strip()
         if not node_id or node_id not in adjacency:
             continue
-        section_id = str(row.get("cluster_id", "")).strip().lower()
+        if row.get("source_optional"):
+            continue
+        section_id = str(row.get("source_chapter_id") or row.get("cluster_id", "")).strip().lower()
         if not section_id or section_id in _PLACEHOLDER_SECTION_IDS:
             continue
         if section_id.startswith("cluster-main"):
@@ -233,7 +255,7 @@ def topological_order(
     """Order quests in a component using prev/next direction (graphlib), then sort the rest.
 
     ``adjacency`` is unused (kept for call-site compatibility); ordering derives from the
-    directed prev/next edges. Cyclic or unreachable nodes fall back to a stable sort.
+    directed prev/next edges. Use source presentation order when the links leave a tie.
     """
     member_set = set(members)
     predecessors: dict[str, set[str]] = {node_id: set() for node_id in members}
@@ -241,39 +263,46 @@ def topological_order(
         record = records_by_node.get(node_id, {})
         roster = roster_by_node.get(node_id, {})
         faction = _record_faction(record, roster)
-        for prev_title in record.get("previous", []):
+        for prev_title in _ordered_chain_links(record, "previous"):
             prev_id = resolve_title_to_node_id(
                 str(prev_title),
                 title_index=title_index,
                 prefer_faction=faction,
                 records_by_node=records_by_node,
                 roster_by_node=roster_by_node,
+                allow_fuzzy=False,
             )
             if prev_id and prev_id in member_set:
                 predecessors[node_id].add(prev_id)
-        for next_title in record.get("next", []):
+        for next_title in _ordered_chain_links(record, "next"):
             next_id = resolve_title_to_node_id(
                 str(next_title),
                 title_index=title_index,
                 prefer_faction=faction,
                 records_by_node=records_by_node,
                 roster_by_node=roster_by_node,
+                allow_fuzzy=False,
             )
             if next_id and next_id in member_set:
-                predecessors[next_id].add(node_id)
+                next_record = records_by_node.get(next_id, {})
+                if not next_record.get("previous"):
+                    predecessors[next_id].add(node_id)
+
+    def source_key(node_id: str) -> tuple[int, str]:
+        return int(roster_by_node.get(node_id, {}).get("order_in_cluster", 0) or 0), node_id
 
     sorter: TopologicalSorter[str] = TopologicalSorter(predecessors)
     try:
         sorter.prepare()
     except CycleError:
-        return sorted(members)
+        return sorted(members, key=source_key)
     ordered: list[str] = []
     while sorter.is_active():
-        for node_id in sorted(sorter.get_ready()):
+        for node_id in sorted(sorter.get_ready(), key=source_key):
             ordered.append(node_id)
             sorter.done(node_id)
     if len(ordered) != len(members):
-        ordered.extend(sorted(node_id for node_id in members if node_id not in ordered))
+        ordered.extend(sorted(member_set.difference(ordered), key=source_key))
     return ordered
 
 
@@ -409,7 +438,7 @@ def _infer_cluster_title(
     roster_by_node: dict[str, dict[str, Any]],
     faction: str,
 ) -> str:
-    """Derive a structural cluster title (no zone keyword tables).
+    """Derive the title from a single source chapter, a dominant hub, or the entry quest.
 
     Preference order: a dominant shared start location (hub name) -> the arc's start-anchor
     quest title. ``reputation_org`` and ``category`` are deliberately *not* identity titles:
@@ -426,6 +455,13 @@ def _infer_cluster_title(
         if faction == "horde":
             return f"{label} (Horde)"
         return label
+
+    chapters = {
+        str(roster_by_node.get(node_id, {}).get("source_chapter_title", "")).strip()
+        for node_id in members
+    } - {""}
+    if len(chapters) == 1 and len(members) > 1:
+        return _faction_tag(next(iter(chapters)))
 
     location_counts: dict[str, int] = defaultdict(int)
     for node_id in members:
@@ -454,27 +490,11 @@ def _cluster_id_from_title(title: str, faction: str) -> str:
 def _split_oversized_subcomponents(
     members: list[str],
     adjacency: dict[str, set[str]],
-    *,
-    records_by_node: dict[str, dict[str, Any]],
-    title_index: dict[str, list[str]],
-    roster_by_node: dict[str, dict[str, Any]],
 ) -> list[list[str]]:
+    """Keep each connected arc intact, regardless of the card's display budget."""
     if len(members) <= _MAX_CLUSTER_QUESTS:
         return [members]
-    subcomponents = connected_components(members, adjacency)
-    if len(subcomponents) > 1:
-        return subcomponents
-    ordered = topological_order(
-        members,
-        adjacency,
-        records_by_node,
-        title_index,
-        roster_by_node,
-    )
-    segments: list[list[str]] = []
-    for start in range(0, len(ordered), _MAX_CLUSTER_QUESTS):
-        segments.append(ordered[start : start + _MAX_CLUSTER_QUESTS])
-    return segments
+    return connected_components(members, adjacency)
 
 
 _FACTION_VARIANT_SUFFIX_RE = re.compile(r"\s*\((alliance|horde)\)\s*$", re.IGNORECASE)
@@ -500,11 +520,8 @@ def materialize_faction_variant_beats(
     ``"<title> (Alliance)"`` / ``"(Horde)"``; those suffixed titles never resolve to the bare
     shared node, so it strands as an isolated singleton and is dropped downstream (#11).
 
-    This replaces such a *stranded* shared node with one faction-bound variant per referencing
-    faction, titled with the faction suffix so each faction's existing prev/next edge resolves
-    to it. The beat then joins each faction's arc (and both cards) without introducing a
-    cross-faction edge that would fuse the two arcs into one component. A shared node that owns
-    a real questbox record (a genuinely shared single quest) is left untouched.
+    This replaces the stranded node with faction-specific leads, preserving each referencing
+    chain. A linked lead is not a fetched quest record. A real shared questbox is left untouched.
     """
     has_record = {
         str(rec.get("node_id", ""))
@@ -548,6 +565,7 @@ def materialize_faction_variant_beats(
     new_records = [
         rec for rec in quest_records if str(rec.get("node_id", "")) not in variant_factions
     ]
+    roster_ids = {str(row.get("node_id", "")) for row in new_roster}
     for sid, factions in sorted(variant_factions.items()):
         shared = shared_row_by_id[sid]
         base_title = str(shared.get("title", "")).strip()
@@ -556,6 +574,9 @@ def materialize_faction_variant_beats(
             label = faction.capitalize()
             variant_title = f"{base_title} ({label})"
             variant_id = f"{sid}-{faction}"
+            if variant_id in roster_ids:
+                continue
+            roster_ids.add(variant_id)
             variant_link = f"{base_link}_({label})" if base_link else ""
             new_roster.append(
                 {
@@ -564,22 +585,7 @@ def materialize_faction_variant_beats(
                     "title": variant_title,
                     "faction_binding": faction,
                     "source_link": variant_link or base_link,
-                }
-            )
-            new_records.append(
-                {
-                    "zone_id": zone_id,
-                    "node_id": variant_id,
-                    "quest_title": variant_title,
-                    "source_link": variant_link or base_link,
-                    "has_questbox": True,
-                    "faction": faction,
-                    "previous": [],
-                    "next": [],
-                    "reputation_org": "",
-                    "category": "",
-                    "start_location": "",
-                    "description": "",
+                    "source_variant_lead": True,
                 }
             )
     return new_roster, new_records
@@ -618,7 +624,7 @@ def cluster_zone_questlines(
         roster_by_node,
         key=lambda node_id: int(roster_by_node[node_id].get("order_in_cluster", 0) or 0),
     )
-    title_index = _build_title_index(quest_rows, records_by_node)
+    title_index = build_quest_title_index(quest_rows, records_by_node)
     adjacency, unresolved_edges = build_chain_adjacency(
         node_ids=node_ids,
         records_by_node=records_by_node,
@@ -647,14 +653,7 @@ def cluster_zone_questlines(
             roster_by_node=roster_by_node,
         )
         for faction, members in subclusters.items():
-            parts = _split_oversized_subcomponents(
-                members,
-                adjacency,
-                records_by_node=records_by_node,
-                title_index=title_index,
-                roster_by_node=roster_by_node,
-            )
-            for part_index, part in enumerate(parts, start=1):
+            for part in _split_oversized_subcomponents(members, adjacency):
                 title = _infer_cluster_title(
                     part,
                     records_by_node=records_by_node,
@@ -662,10 +661,6 @@ def cluster_zone_questlines(
                     faction=faction,
                 )
                 cluster_id = _cluster_id_from_title(title, faction)
-                if len(parts) > 1:
-                    cluster_id = f"{cluster_id}-part-{part_index}"
-                    if part_index > 1:
-                        title = f"{title} (Part {part_index})"
                 cluster_assignments.append((cluster_id, title, faction, part))
 
     # Distinct structural components must never share a cluster_id. Otherwise

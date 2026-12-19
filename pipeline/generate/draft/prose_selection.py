@@ -37,7 +37,7 @@ def classify_key_character_role_llm(
     if not items and not reference_framing.strip():
         return fallback_role
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -88,7 +88,7 @@ def classify_lore_relevance_llm(
     if not items:
         return fallback
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -203,7 +203,7 @@ def _format_pool_selection_user_prompt(
 
 def _llm_disabled() -> bool:
     settings = load_ai_settings()
-    if not settings.openai_ready:
+    if not settings.provider_ready:
         return True
     return os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {"1", "true", "yes"}
 

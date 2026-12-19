@@ -28,10 +28,15 @@ dependencies = [
   # matching the pinned spaCy minor version. Standard dev/CI dependency: tests run real
   # segmentation/tagging, never a fallback.
   "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+  "tiktoken==0.14.0",
+  "mwparserfromhell==0.7.2",
+  "Pillow==13.0.0",
 ]
 
 [dependency-groups]
 dev = [
+  # Executes the actual addon sources with Lua 5.1 against offline WoW API stubs.
+  "lupa==2.8",
   "mypy>=1.15.0",
   "pytest>=8.3.0",
   "ruff>=0.11.0",

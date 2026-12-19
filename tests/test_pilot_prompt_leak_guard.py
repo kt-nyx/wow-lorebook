@@ -148,14 +148,14 @@ class PromptRecorder:
         self.record(kwargs)
         return {key: _default_llm_value(str(key)) for key in kwargs.get("required_keys", ())}
 
-    def chat_json_completion(self, _settings: Any, **kwargs: Any) -> dict[str, Any]:
+    def json_completion(self, _settings: Any, **kwargs: Any) -> dict[str, Any]:
         self.record(kwargs)
         return {"claims": ["A recorded claim."]}
 
 
 class _ReadySettings:
-    openai_ready = True
-    openai_model = "test-model"
+    provider_ready = True
+    model = "test-model"
 
 
 def _fact_pack() -> dict[str, Any]:
@@ -198,8 +198,8 @@ def _prompt_renderers(
         monkeypatch.setattr(module, "llm_json_with_retry", recorder.llm_json_with_retry)
     for module in (prose_synthesis, prose_selection, temporal, resolve_entities):
         monkeypatch.setattr(module, "load_ai_settings", lambda: _ReadySettings())
-    monkeypatch.setattr(fact_check, "chat_json_completion", recorder.chat_json_completion)
-    monkeypatch.setattr(resolve_entities, "chat_json_completion", recorder.chat_json_completion)
+    monkeypatch.setattr(fact_check, "json_completion", recorder.json_completion)
+    monkeypatch.setattr(resolve_entities, "json_completion", recorder.json_completion)
     monkeypatch.setattr(temporal, "_llm_temporal_adjudication_disabled", lambda: False)
     monkeypatch.setattr(
         temporal, "_entry_state_contract_distillation_enabled", lambda: True
@@ -389,7 +389,7 @@ def _prompt_renderers(
         "temporal_contract_distillation": lambda: (
             temporal._maybe_distill_entry_state_contract_llm(contract)
         ),
-        "fact_check_adjudication": lambda: fact_check._adjudicate_with_openai(
+        "fact_check_adjudication": lambda: fact_check._adjudicate_with_codex(
             settings=_ReadySettings(),  # type: ignore[arg-type]
             claim_text="The order sealed the gate.",
             evidence_snippets=["The gate was sealed by the order."],

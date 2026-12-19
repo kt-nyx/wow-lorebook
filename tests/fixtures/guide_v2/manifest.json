@@ -1,0 +1,48 @@
+{
+  "schema_version": "guide_bundle.v2",
+  "disclosure_policy": "character_presence.v1",
+  "zone_ids": [
+    "zone-greenwood"
+  ],
+  "instance_ids": [
+    "instance-emerald-archive",
+    "instance-root-hollow"
+  ],
+  "assets": [
+    {
+      "id": "archive-thumbnail",
+      "path": "textures/archive-thumbnail.tga",
+      "sha256": "6fd61cef61e39a4293c647044618df22c9460ec96bf1077cb52b4eb33ea2fb6b",
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "known-portrait",
+      "path": "textures/known-portrait.tga",
+      "sha256": "09d09614bc6019af0148dba7804b188e7a28ff9b3dfbe8405b0d81e6b72d8855",
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "safe-portrait",
+      "path": "textures/safe-portrait.tga",
+      "sha256": "35247b13acdc0ebb9d2947da14eb16ffcc0e7605a6508cb81c2b0a7a85218104",
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "revealed-portrait",
+      "path": "textures/revealed-portrait.tga",
+      "sha256": "38651526aecfb2deb74bcad29834089a303474cb87958f3593f01603025d714d",
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "hidden-portrait",
+      "path": "textures/hidden-portrait.tga",
+      "sha256": "f783d375a59b80fb953c72b31d0a67500a8c3aeb8fc69f55b7e2534b0fc1a250",
+      "width": 1,
+      "height": 1
+    }
+  ]
+}

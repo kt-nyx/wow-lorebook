@@ -1,0 +1,193 @@
+{
+  "$defs": {
+    "CastActor": {
+      "additionalProperties": false,
+      "description": "Private roster classification; never use encounter rank as public role.",
+      "properties": {
+        "aliases": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "audience": {
+          "enum": [
+            "alliance",
+            "horde",
+            "shared",
+            "unknown"
+          ],
+          "title": "Audience",
+          "type": "string"
+        },
+        "canonical_name": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Canonical Name",
+          "type": "string"
+        },
+        "conditional_presence": {
+          "default": false,
+          "title": "Conditional Presence",
+          "type": "boolean"
+        },
+        "encounter_classification": {
+          "enum": [
+            "boss",
+            "mini_boss",
+            "participant",
+            "other"
+          ],
+          "title": "Encounter Classification",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "inclusion": {
+          "enum": [
+            "required",
+            "significant"
+          ],
+          "title": "Inclusion",
+          "type": "string"
+        },
+        "later_created": {
+          "default": false,
+          "title": "Later Created",
+          "type": "boolean"
+        },
+        "npc_ids": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "title": "Npc Ids",
+          "type": "array"
+        },
+        "presence_scope": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Presence Scope",
+          "type": "string"
+        },
+        "roster_row_keys": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Roster Row Keys",
+          "type": "array"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourcePointer"
+          },
+          "minItems": 1,
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "variant_keys": {
+          "items": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Variant Keys",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "canonical_name",
+        "inclusion",
+        "encounter_classification",
+        "audience",
+        "presence_scope",
+        "source_refs"
+      ],
+      "title": "CastActor",
+      "type": "object"
+    },
+    "SourcePointer": {
+      "description": "Strict-four source pointer required for provenance.",
+      "properties": {
+        "excerpt_hash": {
+          "minLength": 1,
+          "title": "Excerpt Hash",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "revision_id": {
+          "minLength": 1,
+          "title": "Revision Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "locator",
+        "revision_id",
+        "excerpt_hash"
+      ],
+      "title": "SourcePointer",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actors": {
+      "items": {
+        "$ref": "#/$defs/CastActor"
+      },
+      "title": "Actors",
+      "type": "array"
+    },
+    "depiction_key": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Depiction Key",
+      "type": "string"
+    },
+    "page_id": {
+      "pattern": "^instance-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Page Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "cast_inventory.v2",
+      "default": "cast_inventory.v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "unresolved_questions": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Unresolved Questions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "page_id",
+    "depiction_key",
+    "actors"
+  ],
+  "title": "CastInventory",
+  "type": "object"
+}

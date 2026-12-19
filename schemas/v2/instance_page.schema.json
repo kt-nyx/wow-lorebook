@@ -1,0 +1,370 @@
+{
+  "$defs": {
+    "CharacterDisclosure": {
+      "additionalProperties": false,
+      "properties": {
+        "identity_is_spoiler": {
+          "default": false,
+          "title": "Identity Is Spoiler",
+          "type": "boolean"
+        },
+        "presence_is_spoiler": {
+          "default": false,
+          "title": "Presence Is Spoiler",
+          "type": "boolean"
+        }
+      },
+      "title": "CharacterDisclosure",
+      "type": "object"
+    },
+    "CharacterEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "audience": {
+          "enum": [
+            "alliance",
+            "horde",
+            "shared"
+          ],
+          "title": "Audience",
+          "type": "string"
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CharacterPortrait"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disclosure": {
+          "$ref": "#/$defs/CharacterDisclosure"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "initial_roles": {
+          "$ref": "#/$defs/InitialRoles"
+        },
+        "revealed": {
+          "$ref": "#/$defs/CharacterPortrait"
+        }
+      },
+      "required": [
+        "id",
+        "audience",
+        "default",
+        "revealed"
+      ],
+      "title": "CharacterEntry",
+      "type": "object"
+    },
+    "CharacterPortrait": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/RichText"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "wiki_url": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^https://(?:warcraft\\.wiki\\.gg|wowpedia\\.fandom\\.com)/wiki/[^\\s?#]+(?:#[^\\s?]+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wiki Url"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "CharacterPortrait",
+      "type": "object"
+    },
+    "HistoryChapter": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/RichText"
+        },
+        "heading": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Heading",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "heading",
+        "body"
+      ],
+      "title": "HistoryChapter",
+      "type": "object"
+    },
+    "ImageReference": {
+      "additionalProperties": false,
+      "properties": {
+        "alt_text": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alt Text"
+        },
+        "asset_id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Asset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id"
+      ],
+      "title": "ImageReference",
+      "type": "object"
+    },
+    "InitialRoles": {
+      "additionalProperties": false,
+      "description": "An unknown viewer may use only a genuinely shared relationship.",
+      "properties": {
+        "alliance": {
+          "anyOf": [
+            {
+              "enum": [
+                "ally",
+                "enemy",
+                "neutral"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alliance"
+        },
+        "horde": {
+          "anyOf": [
+            {
+              "enum": [
+                "ally",
+                "enemy",
+                "neutral"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Horde"
+        },
+        "shared": {
+          "anyOf": [
+            {
+              "enum": [
+                "ally",
+                "enemy",
+                "neutral"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shared"
+        }
+      },
+      "title": "InitialRoles",
+      "type": "object"
+    },
+    "LoreReference": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "wiki_url": {
+          "minLength": 1,
+          "pattern": "^https://(?:warcraft\\.wiki\\.gg|wowpedia\\.fandom\\.com)/wiki/[^\\s?#]+(?:#[^\\s?]+)?$",
+          "title": "Wiki Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "wiki_url"
+      ],
+      "title": "LoreReference",
+      "type": "object"
+    },
+    "RichText": {
+      "additionalProperties": false,
+      "properties": {
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/TextSegment"
+          },
+          "title": "Segments",
+          "type": "array"
+        },
+        "text": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "RichText",
+      "type": "object"
+    },
+    "TextSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Id"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "TextSegment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "at_a_glance": {
+      "$ref": "#/$defs/RichText"
+    },
+    "characters": {
+      "items": {
+        "$ref": "#/$defs/CharacterEntry"
+      },
+      "title": "Characters",
+      "type": "array"
+    },
+    "history_sections": {
+      "items": {
+        "$ref": "#/$defs/HistoryChapter"
+      },
+      "minItems": 1,
+      "title": "History Sections",
+      "type": "array"
+    },
+    "instance_id": {
+      "pattern": "^instance-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Instance Id",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Name",
+      "type": "string"
+    },
+    "overview": {
+      "$ref": "#/$defs/RichText"
+    },
+    "parent_zone_id": {
+      "pattern": "^zone-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Parent Zone Id",
+      "type": "string"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/LoreReference"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "instance_guide.v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "wiki_url": {
+      "minLength": 1,
+      "pattern": "^https://(?:warcraft\\.wiki\\.gg|wowpedia\\.fandom\\.com)/wiki/[^\\s?#]+(?:#[^\\s?]+)?$",
+      "title": "Wiki Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "instance_id",
+    "name",
+    "parent_zone_id",
+    "wiki_url",
+    "at_a_glance",
+    "overview",
+    "history_sections",
+    "characters"
+  ],
+  "title": "InstanceGuideV2",
+  "type": "object"
+}

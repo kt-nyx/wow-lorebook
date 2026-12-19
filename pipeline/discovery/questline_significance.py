@@ -17,7 +17,12 @@ from pipeline.contracts.models import (
     ArcSignalEvidence,
     QuestlineArcSelectionArtifact,
 )
-from pipeline.discovery.questline_cluster import normalize_quest_title
+from pipeline.discovery.questline_anchor import chain_head_node_ids
+from pipeline.discovery.questline_cluster import (
+    build_quest_title_index,
+    normalize_quest_title,
+    resolve_title_to_node_id,
+)
 
 _FACTION_SUFFIX_RE = re.compile(r"\s*\((alliance|horde)\)\s*$", re.IGNORECASE)
 _THEME_STOP_WORDS = frozenset(
@@ -63,6 +68,9 @@ def _candidate_from_component(
     *,
     records_by_node: dict[str, dict[str, Any]],
     rows_by_cluster: dict[str, list[dict[str, Any]]],
+    roster_by_node: dict[str, dict[str, Any]],
+    title_index: dict[str, list[str]],
+    head_ids: set[str],
 ) -> ArcCandidate:
     candidate_id = str(summary["cluster_id"])
     node_ids = [str(node_id) for node_id in summary.get("quest_node_ids", []) if str(node_id)]
@@ -79,23 +87,23 @@ def _candidate_from_component(
     organizations = {str(record.get("reputation_org", "")).strip() for record in records} - {""}
     theme = _theme_tokens(records)
     member_set = set(node_ids)
-    cross_refs = {
-        str(ref).strip()
-        for record in records
-        for field in ("previous", "next")
-        for ref in record.get(field, []) or []
-        if str(ref).strip()
-    } - member_set
-    internal_edges = sum(
-        1
-        for record in records
-        for field in ("previous", "next")
-        for ref in record.get(field, []) or []
-        if str(ref).strip() in member_set
-    )
-    chain_heads = sum(1 for record in records if not (record.get("previous") or []))
+    cross_refs: set[str] = set()
+    internal_edges: set[tuple[str, str]] = set()
+    for record in records:
+        node_id = str(record["node_id"])
+        for field in ("previous", "next"):
+            for ref in record.get(field, []) or []:
+                target = resolve_title_to_node_id(
+                    str(ref), title_index=title_index, prefer_faction=str(record.get("faction", faction)),
+                    records_by_node=records_by_node, roster_by_node=roster_by_node, allow_fuzzy=False,
+                )
+                if target and target in member_set and target != node_id:
+                    internal_edges.add((target, node_id) if field == "previous" else (node_id, target))
+                elif target:
+                    cross_refs.add(target)
+    chain_heads = head_ids & member_set
     setup = 2 if chain_heads and hubs else (1 if chain_heads else 0)
-    connectivity = min(2, internal_edges)
+    connectivity = min(2, len(internal_edges))
     continuity = 2 if len(theme) >= 5 else (1 if theme else 0)
     zone_relevance = 2 if hubs else (1 if rows else 0)
     cast_faction = min(2, int(bool(actors)) + int(bool(organizations or faction_variant)))
@@ -113,6 +121,10 @@ def _candidate_from_component(
     reason_codes = ["coherent_arc_score", f"score:{int(coherent_score)}"]
     if missing_records:
         reason_codes.append("missing_quest_records")
+        if chain_heads:
+            reason_codes.append("partial_arc_verified_start")
+    if not chain_heads:
+        reason_codes.append("unverified_starter")
     if len(node_ids) == 1:
         if setup + zone_relevance + cast_faction >= 5:
             reason_codes.append("single_quest_high_signal_exception")
@@ -173,13 +185,28 @@ def select_zone_arc_families(
     quest_records: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[str]]:
     """Build candidates, resolve families, then apply coverage and budget at family level."""
-    records_by_node = {str(row.get("node_id", "")): row for row in quest_records if str(row.get("zone_id", "")) == zone_id}
+    records_by_node = {
+        str(row.get("node_id", "")): row for row in quest_records
+        if str(row.get("zone_id", "")) == zone_id and row.get("has_questbox", True)
+    }
     rows_by_cluster: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    roster_by_node = {
+        node_id: {"node_id": node_id, "title": record.get("quest_title", "")}
+        for node_id, record in records_by_node.items()
+    }
     for row in v3_rows:
         if str(row.get("zone_id", "")) == zone_id and row.get("node_type") == "quest":
             rows_by_cluster[str(row.get("cluster_id", ""))].append(row)
+            roster_by_node[str(row.get("node_id", ""))] = row
+    title_index = build_quest_title_index(list(roster_by_node.values()), records_by_node)
+    head_ids = set(chain_head_node_ids(
+        list(roster_by_node), records_by_node=records_by_node, roster_by_node=roster_by_node
+    ))
     candidates = [
-        _candidate_from_component(summary, records_by_node=records_by_node, rows_by_cluster=rows_by_cluster)
+        _candidate_from_component(
+            summary, records_by_node=records_by_node, rows_by_cluster=rows_by_cluster,
+            roster_by_node=roster_by_node, title_index=title_index, head_ids=head_ids,
+        )
         for summary in cluster_summaries
         if str(summary.get("zone_id", "")) == zone_id and summary.get("cluster_id")
     ]
@@ -213,7 +240,7 @@ def select_zone_arc_families(
         eligible = [
             member
             for member in members
-            if "missing_quest_records" not in member.reason_codes
+            if "unverified_starter" not in member.reason_codes
             and (
                 len(member.quest_node_ids) > 1
                 or "single_quest_high_signal_exception" in member.reason_codes
@@ -223,7 +250,11 @@ def select_zone_arc_families(
             reason_code = (
                 "missing_quest_records"
                 if any("missing_quest_records" in member.reason_codes for member in members)
-                else "single_quest_insufficient_signal"
+                else (
+                    "unverified_starter"
+                    if any("unverified_starter" in member.reason_codes for member in members)
+                    else "single_quest_insufficient_signal"
+                )
             )
             exclusions.append(ArcFamilyDecision(decision_id=f"arc-exclude-{family.family_id}", zone_id=zone_id, decision="exclude", candidate_ids=family.candidate_ids, family_id=family.family_id, reason_codes=[reason_code], signal_evidence=[]))
             continue
@@ -244,7 +275,10 @@ def select_zone_arc_families(
                 continue
             selected.append(member.candidate_id)
             selected_labels.add(label)
-            decisions.append(ArcFamilyDecision(decision_id=f"arc-include-{member.candidate_id}", zone_id=zone_id, decision="include", candidate_ids=[member.candidate_id], family_id=family.family_id, reason_codes=["family_coverage_selected"] if member is eligible[0] else ["distinct_faction_or_phase_variant_selected"], signal_evidence=member.signal_evidence))
+            reasons = ["family_coverage_selected" if member is eligible[0] else "distinct_faction_or_phase_variant_selected"]
+            if "partial_arc_verified_start" in member.reason_codes:
+                reasons.append("partial_arc_verified_start")
+            decisions.append(ArcFamilyDecision(decision_id=f"arc-include-{member.candidate_id}", zone_id=zone_id, decision="include", candidate_ids=[member.candidate_id], family_id=family.family_id, reason_codes=reasons, signal_evidence=member.signal_evidence))
             remaining -= 1
     return ([candidate.model_dump(mode="json") for candidate in candidates], [family.model_dump(mode="json") for family in families], [decision.model_dump(mode="json") for decision in decisions + exclusions], selected)
 
@@ -255,6 +289,10 @@ def arc_selection_artifact(
     parsed_candidates = [ArcCandidate.model_validate(row) for row in candidates]
     parsed_families = [ArcFamily.model_validate(row) for row in families]
     parsed_decisions = [ArcFamilyDecision.model_validate(row) for row in decisions]
+    partial_ids = {
+        candidate.candidate_id for candidate in parsed_candidates
+        if "partial_arc_verified_start" in candidate.reason_codes
+    }
     rankings_by_zone: dict[str, list[str]] = defaultdict(list)
     for family in sorted(
         parsed_families, key=lambda row: (row.zone_id, -row.coherent_score, row.family_id)
@@ -278,7 +316,7 @@ def arc_selection_artifact(
                 ["family_coverage_met"]
                 if len(selected_ids) >= ZONE_MIN_TOTAL_QUESTLINE_CARDS
                 else ["insufficient_viable_arc_variants", "all_candidates_and_exclusions_recorded"]
-            ),
+            ) + (["selected_arcs_have_unresolved_quest_paths"] if partial_ids.intersection(selected_ids) else []),
         )
         for zone_id, selected_ids in sorted(selected_candidate_ids_by_zone.items())
     ]

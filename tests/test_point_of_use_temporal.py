@@ -170,7 +170,7 @@ def test_worker_adjudicates_ambiguous_and_writes_back(monkeypatch) -> None:
 
 
 def test_worker_is_a_noop_when_llm_disabled(monkeypatch) -> None:
-    # Default test env: OpenAI not ready => adjudication disabled. Item keeps its ambiguous scope.
+    # Default test env: Codex disabled => adjudication disabled. Item keeps its ambiguous scope.
     record = _ambiguous_record("p1", "Some profile paragraph.")
     item = _ambiguous_item("p1", record.snippet)
     called = []

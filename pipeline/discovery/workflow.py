@@ -91,11 +91,6 @@ def _classify_retail_eligibility(text: str, categories: list[str] | None = None)
     return "eligible"
 
 
-def _is_storyline_traversal_url(link: str) -> bool:
-    lowered = link.lower().split("#", 1)[0]
-    return "_storyline" in lowered
-
-
 def _section_role(raw_role: str) -> str:
     lowered = raw_role.lower()
     if lowered.startswith("in_the_rpg"):
@@ -152,16 +147,28 @@ def _infer_storyline_links(
     entity_name: str,
     section_blocks: list[dict[str, Any]],
     wiki_links: list[str],
-) -> set[str]:
-    inferred: set[str] = set()
-    # First, trust explicit links when present and clean.
+    structured_links: list[dict[str, Any]],
+) -> list[str]:
+    zone_name = entity_name.casefold()
+    zone_titles = {f"{zone_name} {suffix}" for suffix in ("storyline", "questline", "quests", "campaign")}
+    scoped = {
+        str(row.get("href", ""))
+        for row in structured_links
+        if isinstance(row, dict)
+        and _section_role(str(row.get("section_role", ""))) == "quests_or_storyline"
+    }
+    explicit = []
     for link in wiki_links:
-        if _is_noise_wiki_link(link):
-            continue
-        title_lower = _normalized_wiki_title(link).lower()
-        if "storyline" in title_lower or "questline" in title_lower:
-            inferred.add(link)
-    # If no explicit link exists, infer from quest/storyline section text.
+        title = _normalized_wiki_title(link).casefold()
+        if title in zone_titles:
+            explicit.append((0, link))
+        elif link in scoped and title.endswith((" storyline", " questline", " quests", " campaign")):
+            explicit.append((1, link))
+    if explicit:
+        return [link for _, link in sorted(set(explicit))]
+
+    inferred: set[str] = set()
+    # When markup does not link the source, infer from the zone's quest section.
     for block in section_blocks:
         if not isinstance(block, dict):
             continue
@@ -192,7 +199,7 @@ def _infer_storyline_links(
     # Zone fallback: "<Zone Name> storyline"
     if not inferred and entity_name:
         inferred.add(f"/wiki/{entity_name.replace(' ', '_')}_storyline")
-    return inferred
+    return sorted(inferred)
 
 
 # When a link appears under several sections, prefer the most authoritative role for typing:
@@ -356,6 +363,7 @@ _FACTION_TARGET_SECTION_WEIGHTS: dict[str, float] = {
 }
 _LEAD_FACTION_TARGET_WEIGHT = 2.0
 _MAX_FACTION_PROFILE_TARGETS = 10
+_MAX_UNREGISTERED_FACTION_PROBES = 6
 
 
 def _collect_zone_faction_targets(
@@ -363,15 +371,7 @@ def _collect_zone_faction_targets(
     zone_name: str,
     section_blocks: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Faction-profile crawl targets: registry organizations linked from the zone's seed page.
-
-    A target is minted from an inline block link whose target resolves to an org-registry
-    entry — never from a name-shape vocabulary — and ranked by summed section-class weight
-    (link frequency x section class), so the zone's current actors (Argent Crusade, Cenarion
-    Circle, Alliance in WPL) get profiles crawled. Capped to the top
-    ``_MAX_FACTION_PROFILE_TARGETS``; traverse applies its own per-zone crawl cap on top,
-    in this ranked order.
-    """
+    """Rank registry organizations and bounded untyped leads for affirmative category probes."""
     zone_low = zone_name.strip().lower()
     stats: dict[str, dict[str, Any]] = {}
     for block in section_blocks:
@@ -395,17 +395,20 @@ def _collect_zone_faction_targets(
                 continue
             href = str(link.get("href", "")).strip()
             org = organization_entry_for_href(href) if href else None
-            if org is None:
+            if org is None and (weight < _LEAD_FACTION_TARGET_WEIGHT or _is_noise_wiki_link(href)):
                 continue
-            title = str(org.get("title", "")).strip()
+            title = str(org.get("title", "")).strip() if org else _normalized_wiki_title(href)
             if not title or title.lower() == zone_low:
                 continue
-            key = str(org.get("normalized_title", title.lower()))
+            if org is None and entry_kinds(title):
+                continue
+            key = normalize_title(title)
             record = stats.setdefault(
                 key,
                 {
                     "title": title,
-                    "source_link": str(org.get("wiki_path", "")) or href,
+                    "source_link": (str(org.get("wiki_path", "")) if org else "") or href,
+                    "requires_probe": org is None,
                     "score": 0.0,
                     "count": 0,
                     "best_role": role,
@@ -421,6 +424,11 @@ def _collect_zone_faction_targets(
         stats.values(),
         key=lambda record: (-record["score"], -record["count"], str(record["title"]).lower()),
     )
+    known = [record for record in ranked if not record["requires_probe"]][:_MAX_FACTION_PROFILE_TARGETS]
+    probes = [record for record in ranked if record["requires_probe"] and record["count"] >= 2][
+        :_MAX_UNREGISTERED_FACTION_PROBES
+    ]
+    eligible_titles = {str(record["title"]) for record in [*known, *probes]}
     return [
         {
             "zone_id": zone_id,
@@ -428,8 +436,9 @@ def _collect_zone_faction_targets(
             "name": str(record["title"]),
             "source_link": str(record["source_link"]),
             "source_section_role": str(record["best_role"]),
+            "requires_organization_probe": bool(record["requires_probe"]),
         }
-        for record in ranked[:_MAX_FACTION_PROFILE_TARGETS]
+        for record in ranked if str(record["title"]) in eligible_titles
     ]
 
 
@@ -599,6 +608,11 @@ def run_discovery_workflow(context: RunContext, source_manifest_path: Path) -> d
             "name": instance_name,
         }
     snapshots_by_title = _snapshots_by_canonical_title(snapshots)
+    zones_with_storyline = {
+        str(snapshot.get("entity_id", ""))
+        for snapshot in snapshots
+        if snapshot.get("auxiliary_role") == "storyline" and snapshot.get("parse_html")
+    }
 
     for snapshot in snapshots:
         if not isinstance(snapshot, dict):
@@ -660,12 +674,15 @@ def run_discovery_workflow(context: RunContext, source_manifest_path: Path) -> d
             continue
 
         clean_links: list[str] = [link for link in wiki_links if not _is_noise_wiki_link(link)]
-        storyline_links = _infer_storyline_links(entity_name, section_blocks, clean_links)
+        zone_id = str(snapshot.get("entity_id", ""))
+        storyline_links = (
+            []
+            if zone_id in zones_with_storyline
+            else _infer_storyline_links(entity_name, section_blocks, clean_links, structured_links)
+        )
 
         seen_storyline_target_urls: set[str] = set()
-        for link in sorted(storyline_links):
-            if not _is_storyline_traversal_url(link):
-                continue
+        for link in storyline_links:
             normalized = link.lower().split("#", 1)[0]
             if normalized in seen_storyline_target_urls:
                 continue

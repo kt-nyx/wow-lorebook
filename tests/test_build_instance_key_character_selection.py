@@ -57,7 +57,7 @@ def test_merge_character_profile_evidence_noop_without_pool() -> None:
 def test_must_include_appears_when_llm_returns_empty(monkeypatch) -> None:
     monkeypatch.delenv("WOW_LORE_WIKI_FIRST_NO_LLM", raising=False)
     monkeypatch.setattr(
-        workers, "load_ai_settings", lambda: type("S", (), {"openai_ready": True})()
+        workers, "load_ai_settings", lambda: type("S", (), {"provider_ready": True})()
     )
     monkeypatch.setattr(workers, "llm_json_with_retry", lambda **kwargs: {"selected": []})
 
@@ -109,7 +109,7 @@ def test_structural_roster_is_not_padded_with_denizen_llm_picks(monkeypatch) -> 
     # pad it with denizen trash / narrative-only figures the gold cast excludes (e.g. Holmberg).
     monkeypatch.delenv("WOW_LORE_WIKI_FIRST_NO_LLM", raising=False)
     monkeypatch.setattr(
-        workers, "load_ai_settings", lambda: type("S", (), {"openai_ready": True})()
+        workers, "load_ai_settings", lambda: type("S", (), {"provider_ready": True})()
     )
     monkeypatch.setattr(
         workers,

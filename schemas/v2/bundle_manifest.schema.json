@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "GuideAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "sha256",
+        "width",
+        "height"
+      ],
+      "title": "GuideAsset",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/GuideAsset"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "disclosure_policy": {
+      "const": "character_presence.v1",
+      "title": "Disclosure Policy",
+      "type": "string"
+    },
+    "instance_ids": {
+      "items": {
+        "pattern": "^instance-[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "title": "Instance Ids",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "guide_bundle.v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "zone_ids": {
+      "items": {
+        "pattern": "^zone-[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "title": "Zone Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "disclosure_policy",
+    "zone_ids",
+    "instance_ids"
+  ],
+  "title": "GuideBundleManifestV2",
+  "type": "object"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "guide_prose_revision_boundary_fixture.v1",
+  "request_raw_sha256": "9097c0375399ea701ba493e3aec344fce2808f9b08a77b8b59052a9b88d680fe",
+  "prior_label": "Ruined mogu sacrificial site",
+  "rejected_label": "Ancient mogu ruins",
+  "findings": [
+    {
+      "code": "missing_major_invitation",
+      "evidence_ids": [
+        "ev-8ee26ab5522f",
+        "ev-813a1f27dad5",
+        "ev-0b2b040526d2",
+        "ev-8682866f6262",
+        "ev-cabe9538ab65",
+        "ev-a5f490f1f699",
+        "ev-e2b9b6a14f07"
+      ],
+      "explanation": "The students' search warrants its own invitation: what begins as a training mission takes those same students into the valley's defense. Xiao is the documented giver for both factions at Pang's Stead, but the page has no qualified invitation for that opening. Verify exact access conditions and the starting map target; neither Lin's branch nor the later Stoneplow appeals replace the common beginning.",
+      "key": "missing-xiao-invitation",
+      "next_question_or_null": "xiao-farm-predecessors",
+      "requested_action": "retrieve",
+      "severity": "material",
+      "targets": [
+        {
+          "field_or_null": "/story_invitations",
+          "key": "zone-valley-of-the-four-winds",
+          "kind": "page"
+        }
+      ]
+    },
+    {
+      "code": "later_discovery_in_landmark_label",
+      "evidence_ids": [
+        "ev-5e43205d7256",
+        "ev-2110fab728cf",
+        "ev-c594ef62d732"
+      ],
+      "explanation": "The visible label 'Ruined mogu sacrificial site' gives away the purpose introduced later through Gotcher's tablets. Keep the ruins, their historical connection to the mogu, and the safe canonical Torjari Pit link; label them as mogu ruins without revealing the finding.",
+      "key": "torjari-purpose-label",
+      "next_question_or_null": null,
+      "requested_action": "rewrite",
+      "severity": "material",
+      "targets": [
+        {
+          "field_or_null": "/landmarks/10/type_label",
+          "key": "zone-valley-of-the-four-winds",
+          "kind": "page"
+        }
+      ]
+    }
+  ]
+}

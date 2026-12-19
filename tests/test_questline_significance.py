@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from pipeline.discovery.questline_card_polish import render_questline_title
+from pipeline.discovery.questline_card_polish import (
+    build_zone_questline_card_metadata,
+    render_questline_title,
+)
 from pipeline.discovery.questline_significance import (
     arc_selection_artifact,
     select_zone_arc_families,
@@ -133,7 +136,7 @@ def test_arc_artifact_records_ranking_and_explicit_coverage_gap() -> None:
     ]
 
 
-def test_missing_quest_record_is_excluded_with_an_auditable_reason() -> None:
+def test_missing_predecessor_is_excluded_with_an_auditable_reason() -> None:
     summary = {
         "zone_id": "zone-example",
         "cluster_id": "incomplete-arc",
@@ -141,10 +144,46 @@ def test_missing_quest_record_is_excluded_with_an_auditable_reason() -> None:
         "faction": "shared",
         "quest_node_ids": ["known", "missing"],
     }
-    candidates, _families, decisions, selected = _select([summary], [_record("known")])
+    records = [{**_record("known"), "previous": ["missing"]}]
+    candidates, _families, decisions, selected = _select([summary], records)
     assert "missing_quest_records" in candidates[0]["reason_codes"]
     assert selected == []
     assert any(
         row["decision"] == "exclude" and row["reason_codes"] == ["missing_quest_records"]
         for row in decisions
     )
+
+
+def test_missing_downstream_quest_preserves_verified_prefix_without_jumping_the_gap() -> None:
+    node_ids = ["first", "second", "missing", "later"]
+    summary = {
+        "zone_id": "zone-example", "cluster_id": "route", "title": "Harbor Defense",
+        "faction": "shared", "quest_node_ids": node_ids,
+    }
+    records = [
+        {**_record("first"), "quest_title": "First", "next": ["second"]},
+        {**_record("second"), "quest_title": "Second", "previous": ["first"], "next": ["missing"]},
+        {**_record("later"), "quest_title": "Later", "previous": ["missing"]},
+    ]
+    candidates, families, decisions, selected = _select([summary], records)
+    assert selected == ["route"]
+    assert "partial_arc_verified_start" in candidates[0]["reason_codes"]
+    artifact = arc_selection_artifact(
+        candidates=candidates, families=families, decisions=decisions,
+        selected_candidate_ids_by_zone={"zone-example": selected},
+    )
+    assert "selected_arcs_have_unresolved_quest_paths" in artifact["coverage"][0]["reason_codes"]
+    rows = [
+        {"zone_id": "zone-example", "cluster_id": "route", "node_type": "quest",
+         "node_id": node_id, "title": node_id.title(), "order_in_cluster": order}
+        for order, node_id in enumerate(node_ids, 1)
+    ]
+    metadata, metrics = build_zone_questline_card_metadata(
+        zone_id="zone-example", cluster_summaries=[summary], v3_rows=rows,
+        quest_records=records, included_cluster_ids=selected,
+        arc_candidates_by_id={"route": candidates[0]}, arc_families_by_candidate_id={"route": families[0]},
+    )
+    assert metadata[0]["start_anchor_ref"] == "first"
+    assert metadata[0]["chain_refs"] == ["first", "second"]
+    assert metadata[0]["unresolved_chain_refs"] == ["missing", "later"]
+    assert metrics["card_polish_partial_arc_count"] == 1

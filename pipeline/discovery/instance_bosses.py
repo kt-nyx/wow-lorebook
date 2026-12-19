@@ -651,8 +651,8 @@ def prefilter_character_pool(
     page's Classic-categorized candidates (captured at traverse) unioned with the
     known-Classic backstop denylist. Names are compared via ``normalize_title``.
 
-    A bare surname/family token that duplicates a full-name character already in the pool
-    is also dropped (#4) — a structural check against the pool, not a denylist.
+    An uncorroborated surname/family reference is dropped when it duplicates a full name
+    in the pool. A typed actor with its own direct instance presence stays eligible.
     """
     excluded = excluded_normalized_names or set()
     surnames = _family_surname_names(candidates)
@@ -661,7 +661,10 @@ def prefilter_character_pool(
         for candidate in candidates
         if not should_reject_boss_title(candidate.name, instance_name=instance_name)
         and normalize_title(candidate.name) not in excluded
-        and not _is_family_or_surname_reference(candidate.name, surnames)
+        and (
+            not _is_family_or_surname_reference(candidate.name, surnames)
+            or (candidate.entity_kind is EntityKind.NAMED_ACTOR and candidate.instance_presence_evidence)
+        )
     ]
 
 
@@ -683,7 +686,8 @@ def boss_names_from_infobox_roster(
     if not isinstance(infobox, dict) or not infobox:
         return set()
     roster_parts = [
-        str(value)
+        # Some infobox variants flatten the NPC subsection into the Bosses field.
+        re.split(r"\bNPCs\b", str(value), maxsplit=1, flags=re.IGNORECASE)[0]
         for label, value in infobox.items()
         if isinstance(label, str) and "boss" in label.lower() and value
     ]
@@ -709,7 +713,7 @@ def must_include_key_character_names(
     instance_name: str,
     infobox: dict[str, Any] | None = None,
 ) -> list[str]:
-    """Boss-class names guaranteed into the cast (stable sort), from three sources.
+    """Boss-class names guaranteed into the cast (stable sort), from roster evidence.
 
     1. Wiki-linked names harvested from boss-class boss_pool snippets,
     2. prefiltered pool candidates whose *own* discovery ``source_section_role`` is a
@@ -718,12 +722,17 @@ def must_include_key_character_names(
     3. pool candidates the instance infobox's boss-labelled roster names (the wiki's own
        encounter list, which is complete even when section-role classification is not).
 
-    Sources 2 and 3 make structurally-obvious bosses deterministic even when boss_pool snippets
-    carry no ``/wiki/`` links and the section classifier under-labels the roster table (the
-    common case for this ingest revision — the reason bosses were previously dropped). S0-compliant
-    tokens only — no zone/instance keywords drive the floor.
+    A dedicated boss list supersedes broad encounter blocks. Those blocks may mix bosses,
+    subordinate mobs and quest NPCs. If the list is absent, the section and snippet signals
+    provide the legacy fallback.
     """
     pool_by_norm = {normalize_title(candidate.name): candidate.name for candidate in pool}
+    infobox_bosses = boss_names_from_infobox_roster(infobox, pool=pool, instance_name=instance_name)
+    if infobox_bosses and infobox and any(
+        str(label).strip().casefold() == "bosses" and value for label, value in infobox.items()
+    ):
+        return sorted((pool_by_norm[name] for name in infobox_bosses), key=normalize_title)
+
     must_norm: set[str] = {
         name
         for name in valid_boss_names_from_pool_items(
@@ -736,9 +745,7 @@ def must_include_key_character_names(
     for candidate in pool:
         if is_high_confidence_boss_section(candidate.source_section_role):
             must_norm.add(normalize_title(candidate.name))
-    must_norm |= boss_names_from_infobox_roster(
-        infobox, pool=pool, instance_name=instance_name
-    )
+    must_norm |= infobox_bosses
     return sorted(
         [pool_by_norm[name] for name in must_norm if name in pool_by_norm],
         key=normalize_title,

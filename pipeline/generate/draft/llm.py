@@ -1,4 +1,4 @@
-"""Draft-stage LLM calls with tracing and draft-specific OpenAI knobs."""
+"""Draft-stage Codex completions with tracing and existing semantic checks."""
 
 from __future__ import annotations
 
@@ -10,8 +10,7 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from pipeline.ai.config import AISettings, load_ai_settings
-from pipeline.ai.openai_client import chat_json_completion
-from pipeline.generate.draft.mode import use_responses_api
+from pipeline.ai.json_client import json_completion
 from pipeline.generate.draft.trace import DraftTraceContext
 
 _VERBOSE = False
@@ -22,13 +21,7 @@ def set_draft_verbose(enabled: bool) -> None:
     _VERBOSE = enabled
 
 
-def _draft_openai_knobs(settings: AISettings) -> tuple[str | None, str | None]:
-    effort = settings.openai_draft_reasoning_effort or settings.openai_reasoning_effort
-    verbosity = settings.openai_draft_verbosity or settings.openai_verbosity
-    return effort, verbosity
-
-
-def draft_chat_json_completion(
+def draft_json_completion(
     settings: AISettings,
     *,
     system_prompt: str,
@@ -38,52 +31,8 @@ def draft_chat_json_completion(
     trace: DraftTraceContext | None = None,
     substep: str = "llm",
     model: str | None = None,
-    previous_response_id: str | None = None,
 ) -> dict[str, Any] | None:
-    """Single structured JSON completion for a draft substep."""
-    if use_responses_api() or settings.openai_use_responses_api:
-        from pipeline.ai.responses_client import responses_json_completion
-
-        effort, verbosity = _draft_openai_knobs(settings)
-        started = time.perf_counter()
-        if _VERBOSE and trace is not None:
-            print(
-                f"[lorebook-pipeline] draft entity={trace.entity_id} substep={substep} "
-                f"schema={response_schema_name} starting...",
-                file=sys.stderr,
-            )
-        parsed = responses_json_completion(
-            settings,
-            instructions=system_prompt,
-            user_input=user_prompt,
-            response_json_schema=response_json_schema,
-            response_schema_name=response_schema_name,
-            model=model,
-            reasoning_effort=effort,
-            verbosity=verbosity,
-            previous_response_id=previous_response_id,
-        )
-        duration_ms = int((time.perf_counter() - started) * 1000)
-        if trace is not None:
-            req_bytes = len(system_prompt.encode()) + len(user_prompt.encode())
-            trace.record(
-                substep=substep,
-                schema_name=response_schema_name,
-                duration_ms=duration_ms,
-                model=model or settings.openai_model,
-                reasoning_effort=effort,
-                verbosity=verbosity,
-                request_bytes=req_bytes,
-            )
-            if _VERBOSE:
-                print(
-                    f"[lorebook-pipeline] draft entity={trace.entity_id} substep={substep} "
-                    f"done duration_ms={duration_ms}",
-                    file=sys.stderr,
-                )
-        return parsed
-
-    effort, verbosity = _draft_openai_knobs(settings)
+    """One structured Codex completion using the run's frozen model profile."""
     started = time.perf_counter()
     if _VERBOSE and trace is not None:
         print(
@@ -91,27 +40,24 @@ def draft_chat_json_completion(
             f"schema={response_schema_name} starting...",
             file=sys.stderr,
         )
-    parsed = chat_json_completion(
+    parsed = json_completion(
         settings,
         system_prompt=system_prompt,
         user_prompt=user_prompt,
         model=model,
         response_json_schema=response_json_schema,
         response_schema_name=response_schema_name,
-        reasoning_effort=effort,
-        verbosity=verbosity,
+        reasoning_effort=settings.reasoning_effort,
     )
     duration_ms = int((time.perf_counter() - started) * 1000)
     if trace is not None:
-        req_bytes = len(system_prompt.encode()) + len(user_prompt.encode())
         trace.record(
             substep=substep,
             schema_name=response_schema_name,
             duration_ms=duration_ms,
-            model=model or settings.openai_model,
-            reasoning_effort=effort,
-            verbosity=verbosity,
-            request_bytes=req_bytes,
+            model=model or settings.model,
+            reasoning_effort=settings.reasoning_effort,
+            request_bytes=len(system_prompt.encode()) + len(user_prompt.encode()),
         )
         if _VERBOSE:
             print(
@@ -133,13 +79,17 @@ def llm_json_with_retry(
     trace: DraftTraceContext | None = None,
     substep: str = "llm",
 ) -> dict[str, Any]:
+    if "at_a_glance" in required_keys or response_schema_name == "instance_draft_body":
+        from pipeline.aag.retirement import reject_legacy_aag_generation
+
+        reject_legacy_aag_generation()
     settings = load_ai_settings()
-    if not settings.openai_ready:
-        raise RuntimeError("draft stage requires OpenAI, but OPENAI_API_KEY is not configured")
+    if not settings.provider_ready:
+        raise RuntimeError("draft stage requires Codex; check normal ChatGPT login and whether inference is enabled")
     errors: list[str] = []
     schema_validator = Draft202012Validator(response_json_schema)
     for attempt in range(1, max_attempts + 1):
-        parsed = draft_chat_json_completion(
+        parsed = draft_json_completion(
             settings,
             system_prompt=system_prompt,
             user_prompt=user_prompt,

@@ -1,0 +1,43 @@
+[
+  {
+    "entity_id": "zone-eversong-woods",
+    "entity_type": "zone",
+    "slug": "eversong-woods",
+    "name": "Eversong Woods",
+    "source_id": "src-eversong-woods-warcraft-overview",
+    "source_url": "https://warcraft.wiki.gg/wiki/Eversong_Woods",
+    "source_class": "warcraft_wiki",
+    "priority": 1,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-eversong-woods-v1"
+  },
+  {
+    "entity_id": "zone-eversong-woods",
+    "entity_type": "zone",
+    "slug": "eversong-woods",
+    "name": "Eversong Woods",
+    "source_id": "src-eversong-woods-warcraft-storyline",
+    "source_url": "https://warcraft.wiki.gg/wiki/Eversong_Woods_storyline",
+    "source_class": "warcraft_wiki",
+    "priority": 2,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-eversong-woods-v1",
+    "auxiliary_role": "storyline"
+  },
+  {
+    "entity_id": "instance-windrunner-spire",
+    "entity_type": "instance",
+    "slug": "windrunner-spire",
+    "name": "Windrunner Spire",
+    "source_id": "src-windrunner-spire-warcraft-overview",
+    "source_url": "https://warcraft.wiki.gg/wiki/Windrunner_Spire_(instance)",
+    "source_class": "warcraft_wiki",
+    "priority": 1,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-eversong-woods-v1",
+    "parent_zone_id": "zone-eversong-woods"
+  }
+]

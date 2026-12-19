@@ -9,8 +9,8 @@ from pipeline.discovery.location_discovery import (
 
 
 def test_candidate_rank_uses_source_relationship_not_title_shape() -> None:
-    assert location_candidate_rank("history", "Small Hut") < location_candidate_rank(
-        "maps_subregions", "Grand Citadel"
+    assert location_candidate_rank("maps_subregions", "Grand Citadel") < location_candidate_rank(
+        "history", "Small Hut"
     )
 
 

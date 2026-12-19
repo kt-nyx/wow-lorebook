@@ -6,7 +6,7 @@ entry points:
 - :func:`get_text` — GET returning response text, with exponential-backoff retry
   on transient transport/timeout/HTTP-status errors (used by wiki ingest).
 - :func:`send` — a single request (no retry) that raises for non-2xx, leaving
-  bespoke error handling to the caller (used by the OpenAI POST clients, which
+  bespoke error handling to the caller (legacy captured POST fixtures, which
   manage their own fallback / error messages).
 """
 
@@ -19,6 +19,8 @@ from tenacity import (
     stop_after_attempt,
     wait_exponential,
 )
+
+from pipeline.common.request_capture import issue_request
 
 # Transient transport-level failures worth retrying (connection resets, DNS, timeouts).
 _RETRYABLE_EXC: tuple[type[Exception], ...] = (httpx.TransportError, httpx.TimeoutException)
@@ -37,7 +39,11 @@ def send(
     Raises ``httpx.HTTPStatusError`` for 4xx/5xx, ``httpx.TimeoutException`` on
     timeout, and other ``httpx.RequestError`` subclasses on transport failure.
     """
-    response = httpx.request(method, url, headers=headers, content=content, timeout=timeout)
+    response = issue_request(
+        "source" if method.upper() == "GET" else "model",
+        url,
+        lambda: httpx.request(method, url, headers=headers, content=content, timeout=timeout),
+    )
     response.raise_for_status()
     return response
 
@@ -59,7 +65,11 @@ def get_text(
     """
 
     def _attempt() -> str:
-        response = httpx.get(url, headers=headers, timeout=timeout, follow_redirects=True)
+        response = issue_request(
+            "source",
+            url,
+            lambda: httpx.get(url, headers=headers, timeout=timeout, follow_redirects=True),
+        )
         response.raise_for_status()
         return response.text
 

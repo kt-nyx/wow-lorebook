@@ -9,6 +9,7 @@ from pipeline.discovery.workflow import (
     _collect_instance_character_targets,
     _collect_zone_faction_targets,
     _effective_section_slug,
+    _infer_storyline_links,
     _section_role,
     run_discovery_workflow,
 )
@@ -20,6 +21,12 @@ def _location_decisions(outputs: dict[str, Path]) -> list[dict[str, object]]:
     return [row for row in blob["decisions"] if isinstance(row, dict)]
 
 ZONE_ID = "zone-example"
+
+
+def test_discover_linked_quest_index_with_its_actual_title() -> None:
+    assert _infer_storyline_links(
+        "Example Zone", [], ["/wiki/Example_Zone_quests", "/wiki/Other_storyline"], []
+    ) == ["/wiki/Example_Zone_quests"]
 ZONE_NAME = "Example Zone"
 ZONE_WIKI = "Example_Zone"
 INSTANCE_ID = "instance-example-dungeon"

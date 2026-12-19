@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any, Literal, cast
 
 from pipeline.ai.config import load_ai_settings
-from pipeline.ai.openai_client import chat_json_completion
+from pipeline.ai.json_client import json_completion
 from pipeline.common.io import write_json
 from pipeline.common.run_context import RunContext
 from pipeline.common.text_normalize import normalize_display_payload
@@ -35,7 +35,7 @@ from pipeline.generate.draft.claim_routing import (
     apply_claim_views_to_evidence_rows,
     build_claim_view_routing_decisions,
 )
-from pipeline.generate.draft.llm import draft_chat_json_completion, set_draft_verbose
+from pipeline.generate.draft.llm import draft_json_completion, set_draft_verbose
 from pipeline.generate.draft.mode import draft_pipeline_mode
 from pipeline.generate.draft.model_versions import (
     PROSE_FINALIZE_DECISION_SCHEMA,
@@ -50,10 +50,10 @@ from pipeline.generate.draft.temporal import enrich_evidence_temporal_metadata
 from pipeline.generate.draft.trace import DraftTraceContext
 from pipeline.ingest.snapshots import load_source_snapshots
 
-# Re-export for tests that patch chat_json_completion on this module.
+# Re-export for tests that patch json_completion on this module.
 __all__ = [
-    "chat_json_completion",
-    "draft_chat_json_completion",
+    "json_completion",
+    "draft_json_completion",
     "run_draft_writer",
     "set_draft_verbose",
 ]
@@ -164,6 +164,14 @@ def run_draft_writer(
     verbose: bool = False,
 ) -> list[Path]:
     """Write canonical entity drafts from extracted fact packs."""
+    from pipeline.generate.draft.prose_synthesis import llm_synthesis_active
+
+    if llm_synthesis_active():
+        for fact_path in fact_pack_paths:
+            if fact_path.is_file() and json.loads(fact_path.read_bytes()).get("entity_type") in {"zone", "sub_zone", "instance"}:
+                from pipeline.aag.retirement import reject_legacy_aag_generation
+
+                reject_legacy_aag_generation()
     set_draft_verbose(verbose)
     stage_dir = context.data_dir / "drafts"
     stage_dir.mkdir(parents=True, exist_ok=True)
@@ -582,7 +590,7 @@ def run_draft_writer(
             trace_path=trace_path,
         )
         attempts = 3
-        mode = "openai"
+        mode = "codex_subscription"
         llm_draft: dict[str, Any] | None = None
         used_schema_retry = False
         for attempt in range(1, attempts + 1):
@@ -613,8 +621,8 @@ def run_draft_writer(
             "generation_mode": mode,
             "coalesce_mode": str(fact_pack.get("coalesce_mode", "unknown")),
             "schema_repair_applied": "yes" if used_schema_retry else "no",
-            "ai_provider": getattr(settings, "provider", "openai"),
-            "ai_model": settings.openai_model,
+            "ai_provider": getattr(settings, "provider", "codex_subscription"),
+            "ai_model": settings.model,
             "prompt_profile": prompt_profiles.get(entity_type, "draft_unknown"),
         }
         decision.update(trace.decision_metadata())

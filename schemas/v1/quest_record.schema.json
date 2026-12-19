@@ -51,6 +51,17 @@
       "title": "Next",
       "type": "array"
     },
+    "next_mode": {
+      "default": "unknown",
+      "enum": [
+        "unknown",
+        "single",
+        "any_of",
+        "all_of"
+      ],
+      "title": "Next Mode",
+      "type": "string"
+    },
     "node_id": {
       "minLength": 1,
       "title": "Node Id",
@@ -62,6 +73,17 @@
       },
       "title": "Previous",
       "type": "array"
+    },
+    "previous_mode": {
+      "default": "unknown",
+      "enum": [
+        "unknown",
+        "single",
+        "any_of",
+        "all_of"
+      ],
+      "title": "Previous Mode",
+      "type": "string"
     },
     "quest_title": {
       "minLength": 1,

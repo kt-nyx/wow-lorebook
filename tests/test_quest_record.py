@@ -63,6 +63,25 @@ def test_parses_shadowlands_quest() -> None:
     QuestRecord.model_validate(record)
 
 
+def test_questbox_retains_explicit_connection_logic_only() -> None:
+    for expression, mode in (
+        ("[[First]] and [[Second]]", "all_of"),
+        ("either [[First]] or [[Second]]", "any_of"),
+        ("[[First]], [[Second]]", "unknown"),
+    ):
+        record = build_quest_record(
+            zone_id="zone-example",
+            node_id="quest-example",
+            quest_title="Example",
+            source_link="/wiki/Example",
+            parse_tree=("<root><template><title>Questbox</title>"
+                        f"<part><name>previous</name><value>{expression}</value></part>"
+                        "</template></root>"),
+        )
+        assert record is not None and record["previous"] == ["First", "Second"]
+        assert record["previous_mode"] == mode
+
+
 def test_infers_faction_from_side() -> None:
     record = build_quest_record(
         zone_id="zone-western-plaguelands",

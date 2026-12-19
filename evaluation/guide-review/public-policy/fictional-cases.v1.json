@@ -1,0 +1,20 @@
+{
+  "schema_version": "fictional_review_cases.v1",
+  "version": "fictional-public-policy-20261122.v1",
+  "cases": [
+    {
+      "id": "brineglass-lore",
+      "family_id": "brineglass-public-policy-pair",
+      "source": "Brineglass Foundry stands above the village of Thistledrift. When its old furnace cracked, hot ash threatened the village's water cistern. The village potters lined the furnace with river clay and maintain that lining to contain the ash. The foundry now supplies safe heat for firing their vessels while protecting the cistern. Client catalog: Brineglass Foundry is a four-player dungeon in client version 6.3, with an entry requirement of level 24.",
+      "visible": "Brineglass Foundry stands above the village of Thistledrift. When its old furnace cracked, hot ash threatened the village's water cistern. The village potters lined the furnace with river clay and maintain that lining to contain the ash. The foundry now supplies safe heat for firing their vessels while protecting the cistern.",
+      "opening": "The potters maintain the clay lining. The foundry provides safe heat for their vessels, and the lining contains the ash that threatened the village cistern."
+    },
+    {
+      "id": "brineglass-game-exposition",
+      "family_id": "brineglass-public-policy-pair",
+      "source": "Brineglass Foundry stands above the village of Thistledrift. When its old furnace cracked, hot ash threatened the village's water cistern. The village potters lined the furnace with river clay and maintain that lining to contain the ash. The foundry now supplies safe heat for firing their vessels while protecting the cistern. Client catalog: Brineglass Foundry is a four-player dungeon in client version 6.3, with an entry requirement of level 24.",
+      "visible": "Brineglass Foundry stands above the village of Thistledrift. When its old furnace cracked, hot ash threatened the village's water cistern. The village potters lined the furnace with river clay and maintain that lining to contain the ash. The foundry now supplies safe heat for firing their vessels while protecting the cistern. Players enter this four-player dungeon at level 24 in client version 6.3.",
+      "opening": "The potters maintain the clay lining. The foundry provides safe heat for their vessels, and the lining contains the ash that threatened the village cistern."
+    }
+  ]
+}

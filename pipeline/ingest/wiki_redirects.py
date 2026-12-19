@@ -18,9 +18,11 @@ import json
 import time
 from collections.abc import Callable
 from typing import Any
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
-from urllib.request import Request, urlopen
+
+import httpx
+
+from pipeline.common import http
 
 _REDIRECT_USER_AGENT = "wow-lore-ingest/1.0"
 _QUERY_BATCH_SIZE = 50
@@ -47,9 +49,7 @@ def _path_from_title(title: str) -> str:
 
 def _http_get_json(url: str, *, timeout_seconds: int) -> dict[str, Any]:
     """Fetch and decode a JSON API response. Isolated for test monkeypatching."""
-    request = Request(url, headers={"User-Agent": _REDIRECT_USER_AGENT})
-    with urlopen(request, timeout=timeout_seconds) as response:  # noqa: S310
-        raw = response.read().decode("utf-8", errors="replace")
+    raw = http.get_text(url, headers={"User-Agent": _REDIRECT_USER_AGENT}, timeout=timeout_seconds)
     decoded: dict[str, Any] = json.loads(raw)
     return decoded
 
@@ -120,7 +120,7 @@ def _request_with_retry(
     for attempt in range(retries + 1):
         try:
             return _http_get_json(api_url, timeout_seconds=timeout_seconds)
-        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+        except (httpx.HTTPError, TimeoutError, json.JSONDecodeError) as exc:
             last_error = exc
             if attempt < retries:
                 time.sleep(retry_backoff_seconds * (attempt + 1))

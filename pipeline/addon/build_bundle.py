@@ -72,8 +72,9 @@ def _metadata_for_ref(
     return base
 
 
-def build_addon_bundle(context: RunContext) -> Path:
-    output_root = context.root_dir / "build" / "lua"
+def build_addon_bundle(context: RunContext, *, output_root: Path | None = None,
+                       checked_drafts: list[Path] | None = None) -> Path:
+    output_root = output_root or context.root_dir / "build" / "lua"
     zones_dir = output_root / "zones"
     instances_dir = output_root / "instances"
     lookup_dir = output_root / "lookup"
@@ -82,8 +83,14 @@ def build_addon_bundle(context: RunContext) -> Path:
         directory.mkdir(parents=True, exist_ok=True)
 
     draft_root = context.data_dir / "drafts"
-    zone_pages = sorted((draft_root / "zone_page").glob("*.json"))
-    instance_pages = sorted((draft_root / "instance_page").glob("*.json"))
+    if checked_drafts is None:
+        zone_pages = sorted((draft_root / "zone_page").glob("*.json"))
+        instance_pages = sorted((draft_root / "instance_page").glob("*.json"))
+        packaged_instances = None
+    else:
+        zone_pages = sorted(path for path in checked_drafts if path.parent.name == "zone_page")
+        instance_pages = sorted(path for path in checked_drafts if path.parent.name == "instance_page")
+        packaged_instances = {path.stem for path in instance_pages}
     location_cards: dict[str, dict[str, Any]] = {}
     glossary_refs: dict[str, dict[str, Any]] = {}
     glossary_term_metadata = _load_glossary_term_metadata(context)
@@ -102,10 +109,13 @@ def build_addon_bundle(context: RunContext) -> Path:
         for instance in payload.get("instance_links", []):
             if not isinstance(instance, dict):
                 continue
+            instance_id = str(instance.get("id", "")).strip()
+            if packaged_instances is not None and instance_id not in packaged_instances:
+                continue
             nav_edges.append(
                 {
                     "zone_id": zone_id,
-                    "instance_id": str(instance.get("id", "")).strip(),
+                    "instance_id": instance_id,
                 }
             )
         for ref in payload.get("glossary_refs", []):
@@ -147,9 +157,13 @@ def build_addon_bundle(context: RunContext) -> Path:
     write_json((output_root / "manifest.json"), manifest)
     validation_report = {"passed": False, "issues": ["validate_report_missing"]}
     validate_report_path = context.reports_dir / "validate" / "validation_report.json"
-    if validate_report_path.exists():
+    if checked_drafts is not None:
+        validation_report = {"status": "preview", "release_certified": False}
+    elif validate_report_path.exists():
         loaded_report = _load_json(validate_report_path)
         if isinstance(loaded_report, dict):
+            if loaded_report.get("release_certified") is True:
+                loaded_report["release_certified"] = False
             validation_report = loaded_report
     write_json((output_root / "validation_report.json"), validation_report)
     return output_root

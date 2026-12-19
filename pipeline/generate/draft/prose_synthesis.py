@@ -53,6 +53,7 @@ from pipeline.generate.draft.prose_lint import (
     trim_words,
     word_count,
 )
+from pipeline.research.runtime import ResearchRuntimeError
 
 
 def _snippet_rank_key(row: dict[str, Any]) -> tuple[int, int]:
@@ -112,7 +113,7 @@ def select_salient_key_character_beats_llm(
     if limit <= 0 or len(items) <= limit or not claim_views:
         return None
     settings = load_ai_settings()
-    if not settings.openai_ready or _wiki_first_no_llm():
+    if not settings.provider_ready or _wiki_first_no_llm():
         return None
 
     indexed = list(enumerate(items))
@@ -157,6 +158,8 @@ def select_salient_key_character_beats_llm(
             response_schema_name="wiki_first_key_character_beats",
             substep="wiki_first_key_character_beats",
         )
+    except ResearchRuntimeError:
+        raise
     except Exception:  # pragma: no cover - provider failures fall back to deterministic selection
         return None
 
@@ -271,7 +274,7 @@ def _evidence_snippets(items: list[dict[str, Any]]) -> list[str]:
 
 
 def llm_synthesis_active() -> bool:
-    """True when a real LLM run is in effect (OpenAI ready and not forced offline).
+    """True when a real LLM run is in effect (Codex ready and not forced offline).
 
     The anti-verbatim passthrough gate keys off this: a live LLM run *can* paraphrase, so copying
     source text is a licensing exposure that must gate-fail. An offline/`WOW_LORE_WIKI_FIRST_NO_LLM`
@@ -281,7 +284,7 @@ def llm_synthesis_active() -> bool:
     settings = load_ai_settings()
     if os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {"1", "true", "yes"}:
         return False
-    return bool(getattr(settings, "openai_ready", False))
+    return bool(getattr(settings, "provider_ready", False))
 
 
 def passthrough_corpus(items: list[dict[str, Any]]) -> list[str] | None:
@@ -457,7 +460,7 @@ def synthesize_at_a_glance(
         return "", []
     prepared = precompress_at_a_glance_evidence(items)
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -466,6 +469,9 @@ def synthesize_at_a_glance(
         return trim_words(clean_wiki_snippet(str(best.get("snippet", ""))), max_words), [
             str(best.get("source_id", ""))
         ]
+    from pipeline.aag.retirement import reject_legacy_aag_generation
+
+    reject_legacy_aag_generation()
     if subject:
         system_prompt = instance_system_prompt(
             field_voice=INSTANCE_AT_A_GLANCE_VOICE,
@@ -533,7 +539,7 @@ def synthesize_currently(
     if not items:
         return "", []
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -586,7 +592,7 @@ def synthesize_history_sections(
     if not items:
         return [], []
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -719,7 +725,7 @@ def relabel_history_headings(
     headings from each section's body content, so the published titles read like the gold fixtures
     ("Before the Scourge", "Rise of the Dead"). Headings already thematic are left untouched.
 
-    Offline / no-OpenAI: returns the sections unchanged (deterministic path keeps the cleaned label).
+    Offline / no-Codex: returns the sections unchanged (deterministic path keeps the cleaned label).
     """
     if not sections:
         return sections
@@ -733,7 +739,7 @@ def relabel_history_headings(
     if not targets:
         return sections
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -812,7 +818,7 @@ def synthesize_faction_summary(
     if not items:
         return "", []
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -898,7 +904,7 @@ def synthesize_location_summary(
     if not items:
         return "", [], "", ""
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -999,7 +1005,7 @@ def synthesize_location_significance(
         zone_clause = f" of {zone_name}" if zone_name else ""
         return f"{location_name} is a notable {readable}{zone_clause}.", []
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -1186,7 +1192,7 @@ def synthesize_questline_cta_hook(
     elif faction == "horde":
         faction_addendum = " Name the Alliance as the opposing faction when evidence supports it."
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -1219,6 +1225,8 @@ def synthesize_questline_cta_hook(
             response_schema_name="wiki_first_questline_cta_hook",
             substep="wiki_first_questline_cta_hook",
         )
+    except ResearchRuntimeError:
+        raise
     except Exception as exc:  # noqa: BLE001 - failure must reach the bounded rewrite/fallback path.
         summary = ""
         initial_issues = [f"synthesis_error:{exc.__class__.__name__}"]
@@ -1252,6 +1260,8 @@ def synthesize_questline_cta_hook(
             response_schema_name="wiki_first_questline_cta_hook_rewrite",
             substep="wiki_first_questline_cta_hook_rewrite",
         )
+    except ResearchRuntimeError:
+        raise
     except Exception as exc:  # noqa: BLE001 - a failed rewrite must fall through to safe text.
         retry_text = ""
         retry_issues = [f"rewrite_error:{exc.__class__.__name__}"]
@@ -1294,7 +1304,7 @@ def synthesize_card_summary(
     elif faction == "horde":
         faction_addendum = " Use an imperative verb and name the Alliance as the opposing faction when evidence supports it."
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -1355,7 +1365,7 @@ def synthesize_instance_overview(
     if max_words is None:
         max_words = MAX_OVERVIEW_WORDS
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",
@@ -1437,7 +1447,7 @@ def synthesize_key_character_summary(
     )
 
     settings = load_ai_settings()
-    if not settings.openai_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
+    if not settings.provider_ready or os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {
         "1",
         "true",
         "yes",

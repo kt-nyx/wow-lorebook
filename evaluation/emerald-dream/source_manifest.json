@@ -1,0 +1,43 @@
+[
+  {
+    "entity_id": "zone-emerald-dream",
+    "entity_type": "zone",
+    "slug": "emerald-dream",
+    "name": "The Emerald Dream",
+    "source_id": "src-emerald-dream-warcraft-overview",
+    "source_url": "https://warcraft.wiki.gg/wiki/Emerald_Dream_(zone)",
+    "source_class": "warcraft_wiki",
+    "priority": 1,
+    "selection_version": "outline-eval-v2",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-emerald-dream-v2"
+  },
+  {
+    "entity_id": "zone-emerald-dream",
+    "entity_type": "zone",
+    "slug": "emerald-dream",
+    "name": "The Emerald Dream",
+    "source_id": "src-emerald-dream-warcraft-storyline",
+    "source_url": "https://warcraft.wiki.gg/wiki/Guardians_of_the_Dream_campaign",
+    "source_class": "warcraft_wiki",
+    "priority": 2,
+    "selection_version": "outline-eval-v2",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-emerald-dream-v2",
+    "auxiliary_role": "storyline"
+  },
+  {
+    "entity_id": "instance-amirdrassil",
+    "entity_type": "instance",
+    "slug": "amirdrassil",
+    "name": "Amirdrassil, the Dream's Hope",
+    "source_id": "src-amirdrassil-warcraft-overview",
+    "source_url": "https://warcraft.wiki.gg/wiki/Amirdrassil,_the_Dream%27s_Hope",
+    "source_class": "warcraft_wiki",
+    "priority": 1,
+    "selection_version": "outline-eval-v2",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-emerald-dream-v2",
+    "parent_zone_id": "zone-emerald-dream"
+  }
+]

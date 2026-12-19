@@ -1,0 +1,563 @@
+{
+  "schema_version": "instance_guide.v2",
+  "instance_id": "instance-emerald-archive",
+  "name": "Mémorial d’Élune",
+  "parent_zone_id": "zone-greenwood",
+  "wiki_url": "https://warcraft.wiki.gg/wiki/Emerald_Archive",
+  "at_a_glance": {
+    "text": "The woodland’s surviving records lie behind these sealed doors.",
+    "segments": []
+  },
+  "overview": {
+    "text": "The river wardens built this archive from the remains of their burned sanctuary. Its shelves preserve the woodland covenant.",
+    "segments": []
+  },
+  "history_sections": [
+    {
+      "id": "keepers",
+      "heading": "The river keepers",
+      "body": {
+        "text": "The river wardens, guardians of the woodland, raised a sanctuary beside the eastern river.",
+        "segments": [
+          {
+            "text": "The river wardens, guardians of the woodland, raised a sanctuary beside the eastern river.",
+            "reference_id": "river-wardens"
+          }
+        ]
+      }
+    },
+    {
+      "id": "preservation",
+      "heading": "What the fire spared",
+      "body": {
+        "text": "After fire scattered their records, the surviving keepers brought what remained beneath the stone arches.",
+        "segments": []
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "keeper-liana",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "ally",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Líana",
+        "description": {
+          "text": "Líana, a keeper of the surviving records, seeks the lost sanctuary’s archive.",
+          "segments": [
+            {
+              "text": "Líana, a keeper of the surviving records, seeks the lost sanctuary’s archive.",
+              "reference_id": "keeper"
+            }
+          ]
+        },
+        "wiki_url": "https://warcraft.wiki.gg/wiki/Liana",
+        "image": {
+          "asset_id": "known-portrait",
+          "alt_text": "Líana"
+        }
+      },
+      "revealed": {
+        "name": "Líana",
+        "description": {
+          "text": "Líana, a keeper of the surviving records, seeks the lost sanctuary’s archive.",
+          "segments": [
+            {
+              "text": "Líana, a keeper of the surviving records, seeks the lost sanctuary’s archive.",
+              "reference_id": "keeper"
+            }
+          ]
+        },
+        "wiki_url": "https://warcraft.wiki.gg/wiki/Liana",
+        "image": {
+          "asset_id": "known-portrait",
+          "alt_text": "Líana"
+        }
+      }
+    },
+    {
+      "id": "masked-guide",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "neutral",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": true,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "The talking mask",
+        "description": {
+          "text": "A weathered mask offers a voice among the silent shelves.",
+          "segments": [
+            {
+              "text": "A weathered mask offers a voice among the silent shelves.",
+              "reference_id": "mask"
+            }
+          ]
+        },
+        "wiki_url": "https://warcraft.wiki.gg/wiki/Talking_mask",
+        "image": {
+          "asset_id": "safe-portrait",
+          "alt_text": "The talking mask"
+        }
+      },
+      "revealed": {
+        "name": "Arcanist Veyra",
+        "description": {
+          "text": "Arcanist Veyra once guarded these records.",
+          "segments": [
+            {
+              "text": "Arcanist Veyra once guarded these records.",
+              "reference_id": "veyra"
+            }
+          ]
+        },
+        "wiki_url": "https://warcraft.wiki.gg/wiki/Arcanist_Veyra",
+        "image": {
+          "asset_id": "revealed-portrait",
+          "alt_text": "Arcanist Veyra"
+        }
+      }
+    },
+    {
+      "id": "ash-witness",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "enemy",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": true
+      },
+      "default": null,
+      "revealed": {
+        "name": "The Ash Witness",
+        "description": {
+          "text": "The Ash Witness guards the oldest vault.",
+          "segments": [
+            {
+              "text": "The Ash Witness guards the oldest vault.",
+              "reference_id": "witness"
+            }
+          ]
+        },
+        "wiki_url": "https://warcraft.wiki.gg/wiki/Ash_Witness",
+        "image": {
+          "asset_id": "hidden-portrait",
+          "alt_text": "The Ash Witness"
+        }
+      }
+    },
+    {
+      "id": "alliance-envoy",
+      "audience": "alliance",
+      "initial_roles": {
+        "shared": null,
+        "alliance": "ally",
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Envoy Alya",
+        "description": {
+          "text": "An Alliance envoy keeps watch by the outer hall.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Envoy Alya",
+        "description": {
+          "text": "An Alliance envoy keeps watch by the outer hall.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "horde-courier",
+      "audience": "horde",
+      "initial_roles": {
+        "shared": null,
+        "alliance": null,
+        "horde": "ally"
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Courier Rokan",
+        "description": {
+          "text": "A Horde courier searches for the missing dispatch.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Courier Rokan",
+        "description": {
+          "text": "A Horde courier searches for the missing dispatch.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "border-guard",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": null,
+        "alliance": "ally",
+        "horde": "enemy"
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Border Guard",
+        "description": {
+          "text": "A sentinel watches the northern passage.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Border Guard",
+        "description": {
+          "text": "A sentinel watches the northern passage.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "quiet-scribe",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": null,
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Quiet Scribe",
+        "description": {
+          "text": "A scribe studies the damaged records.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Quiet Scribe",
+        "description": {
+          "text": "A scribe studies the damaged records.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "archive-warden-1",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "enemy",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Archive Warden 1",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Archive Warden 1",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "archive-warden-2",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "enemy",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Archive Warden 2",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Archive Warden 2",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "archive-warden-3",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "enemy",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Archive Warden 3",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Archive Warden 3",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "archive-warden-4",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "enemy",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Archive Warden 4",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Archive Warden 4",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "archive-warden-5",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "enemy",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Archive Warden 5",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Archive Warden 5",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "archive-warden-6",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "enemy",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Archive Warden 6",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Archive Warden 6",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "archive-warden-7",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "enemy",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Archive Warden 7",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Archive Warden 7",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    },
+    {
+      "id": "archive-warden-8",
+      "audience": "shared",
+      "initial_roles": {
+        "shared": "enemy",
+        "alliance": null,
+        "horde": null
+      },
+      "disclosure": {
+        "identity_is_spoiler": false,
+        "presence_is_spoiler": false
+      },
+      "default": {
+        "name": "Archive Warden 8",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      },
+      "revealed": {
+        "name": "Archive Warden 8",
+        "description": {
+          "text": "A sworn guardian watches over the surviving shelves.",
+          "segments": []
+        },
+        "wiki_url": null,
+        "image": null
+      }
+    }
+  ],
+  "references": [
+    {
+      "id": "river-wardens",
+      "wiki_url": "https://warcraft.wiki.gg/wiki/River_wardens"
+    },
+    {
+      "id": "keeper",
+      "wiki_url": "https://warcraft.wiki.gg/wiki/Liana"
+    },
+    {
+      "id": "mask",
+      "wiki_url": "https://warcraft.wiki.gg/wiki/Talking_mask"
+    },
+    {
+      "id": "veyra",
+      "wiki_url": "https://warcraft.wiki.gg/wiki/Arcanist_Veyra"
+    },
+    {
+      "id": "witness",
+      "wiki_url": "https://warcraft.wiki.gg/wiki/Ash_Witness"
+    },
+    {
+      "id": "unused",
+      "wiki_url": "https://warcraft.wiki.gg/wiki/Unused_record"
+    }
+  ]
+}

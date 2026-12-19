@@ -163,7 +163,7 @@ def _validate_zone(zone: Zone) -> list[ValidationIssue]:
     for index, instance_card in enumerate(zone.instances):
         issue = _rule_issue_count(
             ZONE_BUDGET_RULES["instances_card_summary"],
-            _word_count(instance_card.summary),
+            _word_count(instance_card.summary or ""),
             f"$.instances[{index}].summary",
             "budget.instance_card",
         )
@@ -320,7 +320,7 @@ def _validate_zone_page(zone_page: ZonePage) -> list[ValidationIssue]:
         if issue:
             issues.append(issue)
     for index, instance_card in enumerate(zone_page.instance_links):
-        words = _word_count(instance_card.summary)
+        words = _word_count(instance_card.summary or "")
         if not words:
             continue
         issue = _rule_issue_count(

@@ -1,154 +1,114 @@
-"""Shared AI provider configuration for pipeline stages."""
+"""Codex-only inference settings; Google search is separate optional retrieval.
+
+Loading configuration never invokes a model. Provider readiness uses only the
+native executable's metadata commands; dispatch independently rechecks login.
+"""
 
 from __future__ import annotations
 
 import os
+import subprocess
 import threading
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
 
 from dotenv import find_dotenv, load_dotenv
+
+from pipeline.ai.codex_research_client import (
+    CODEX_MODEL,
+    QUALIFIED_CLI_SHA256,
+    QUALIFIED_CLI_VERSION,
+    _safe_environment,
+    discover_codex_executable,
+    native_process_creation_flags,
+    qualified_cli_builds,
+)
 
 _DOTENV_LOCK = threading.Lock()
 _DOTENV_LOADED = False
 
 
-def _repo_root_from_package() -> Path:
-    """Directory containing the installed `pipeline` package (repo root in editable installs)."""
-    return Path(__file__).resolve().parents[2]
-
-
 def _bootstrap_dotenv() -> None:
-    """Load `.env` once: prefer repo-root file next to this package, else search upward from cwd.
-
-    Uses ``override=False`` so variables already set in the process environment (shell, CI,
-    container orchestration) win over file values.
-    """
     global _DOTENV_LOADED
     with _DOTENV_LOCK:
         if _DOTENV_LOADED:
             return
         _DOTENV_LOADED = True
-
-        if _dotenv_disabled():
+        if os.getenv("WOW_LORE_DOTENV", "").strip().lower() in {"0", "false", "no", "off"}:
             return
-
-        repo_dotenv = _repo_root_from_package() / ".env"
-        if repo_dotenv.is_file():
-            load_dotenv(repo_dotenv, override=False)
+        selected = Path(__file__).resolve().parents[2] / ".env"
+        if selected.is_file():
+            load_dotenv(selected, override=False)
         else:
-            # Editable layout missing or wheel install: walk up from cwd for a `.env`
-            discovered = find_dotenv(usecwd=True)
-            if discovered:
-                load_dotenv(discovered, override=False)
+            found = find_dotenv(usecwd=True)
+            if found:
+                load_dotenv(found, override=False)
 
 
-def _optional_env_float(name: str) -> float | None:
-    """Parse a float env var; return None if unset or blank."""
-    raw = os.environ.get(name)
-    if raw is None:
-        return None
-    stripped = raw.strip()
-    if not stripped:
-        return None
-    return float(stripped)
+def _optional(name: str) -> str | None:
+    return os.getenv(name, "").strip() or None
 
 
-def _optional_env_strip(name: str) -> str | None:
-    """Return stripped string or None if unset/blank."""
-    raw = os.environ.get(name)
-    if raw is None:
-        return None
-    stripped = raw.strip()
-    return stripped or None
-
-
-def _openai_timeout_seconds_from_env() -> int:
-    """HTTP read timeout for OpenAI chat completions (entire request+body read).
-
-    Large ``json_schema`` drafts and reasoning-class models often exceed 90s; the
-    default is conservative for interactive runs. Override with ``OPENAI_TIMEOUT_SECONDS``.
-    """
-    raw = os.environ.get("OPENAI_TIMEOUT_SECONDS")
-    if raw is None:
-        return 600
-    stripped = raw.strip()
-    if not stripped:
-        return 600
-    return max(30, int(stripped))
-
-
-def _dotenv_disabled() -> bool:
-    """Opt out with ``WOW_LORE_DOTENV=0`` (e.g. tests that must not read a developer `.env`)."""
-    raw = os.environ.get("WOW_LORE_DOTENV", "")
-    if not raw:
+def _codex_ready(executable: Path | None) -> bool:
+    """Check only qualified native metadata, without reading an auth cache."""
+    try:
+        selected = (executable or discover_codex_executable()).resolve(strict=True)
+        builds = {**qualified_cli_builds(), QUALIFIED_CLI_SHA256: QUALIFIED_CLI_VERSION}
+        expected_version = builds.get(sha256(selected.read_bytes()).hexdigest())
+        if expected_version is None:
+            return False
+        environment = _safe_environment()
+        creation_flags = native_process_creation_flags()
+        version = subprocess.run([str(selected), "--version"], capture_output=True,
+                                 env=environment, timeout=20, shell=False, creationflags=creation_flags)
+        if version.returncode or version.stdout.decode("utf-8").strip() != expected_version:
+            return False
+        login = subprocess.run([str(selected), "login", "status"], capture_output=True,
+                               env=environment, timeout=20, shell=False, creationflags=creation_flags)
+        status = (login.stdout + login.stderr).decode("utf-8").casefold()
+        return not login.returncode and "logged in using chatgpt" in status and "api key" not in status
+    except (OSError, ValueError, subprocess.SubprocessError):
         return False
-    return raw.strip().lower() in {"0", "false", "no", "off"}
 
 
 @dataclass(frozen=True)
 class AISettings:
-    """Environment-backed configuration for AI and retrieval providers."""
+    """Inference uses normal ChatGPT login; no inference API credential exists."""
 
-    provider: str
-    openai_api_key: str
-    openai_model: str
-    openai_base_url: str
-    # When set, sent as ``temperature`` on chat completions. When None, omitted so the API
-    # model default applies (some models reject explicit temperature, e.g. only default 1).
-    openai_temperature: float | None
-    # GPT-5.x / reasoning models: optional Chat Completions knobs (see OpenAI reasoning guide).
-    openai_reasoning_effort: str | None
-    openai_verbosity: str | None
-    openai_draft_reasoning_effort: str | None
-    openai_draft_verbosity: str | None
-    openai_use_responses_api: bool
-    openai_request_timeout_seconds: int
-    google_api_key: str
-    google_cse_id: str
+    provider: str = "codex_subscription"
+    model: str = CODEX_MODEL
+    reasoning_effort: str = "medium"
+    request_timeout_seconds: int = 600
+    codex_executable: Path | None = None
+    enabled: bool = True
+    google_api_key: str = ""
+    google_cse_id: str = ""
 
     @property
-    def openai_ready(self) -> bool:
-        return bool(self.openai_api_key)
+    def provider_ready(self) -> bool:
+        return self.enabled and self.provider == "codex_subscription" and _codex_ready(self.codex_executable)
 
     @property
     def google_ready(self) -> bool:
         return bool(self.google_api_key and self.google_cse_id)
 
-    @property
-    def provider_ready(self) -> bool:
-        if self.provider == "openai":
-            return self.openai_ready
-        return False
-
     def as_health_payload(self) -> dict[str, object]:
-        """Return a compact payload suitable for CLI health output."""
-        return {
-            "provider": self.provider,
-            "provider_ready": self.provider_ready,
-            "openai_ready": self.openai_ready,
-            "openai_model": self.openai_model,
-            "google_ready": self.google_ready,
-        }
+        return {"provider": self.provider, "provider_ready": self.provider_ready,
+                "model": self.model, "google_ready": self.google_ready}
 
 
 def load_ai_settings() -> AISettings:
-    """Load normalized AI settings from process environment (after optional ``.env`` load)."""
     _bootstrap_dotenv()
-    provider = os.getenv("AI_PROVIDER", "openai").strip().lower() or "openai"
+    executable = _optional("LOREBOOK_CODEX_EXECUTABLE")
+    timeout = int(_optional("LOREBOOK_CODEX_TIMEOUT_SECONDS") or "600")
+    if timeout <= 0:
+        raise ValueError("LOREBOOK_CODEX_TIMEOUT_SECONDS must be positive")
     return AISettings(
-        provider=provider,
-        openai_api_key=os.getenv("OPENAI_API_KEY", ""),
-        openai_model=os.getenv("OPENAI_MODEL", "gpt-5.5"),
-        openai_base_url=os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1"),
-        openai_temperature=_optional_env_float("OPENAI_TEMPERATURE"),
-        openai_reasoning_effort=_optional_env_strip("OPENAI_REASONING_EFFORT"),
-        openai_verbosity=_optional_env_strip("OPENAI_VERBOSITY"),
-        openai_draft_reasoning_effort=_optional_env_strip("OPENAI_DRAFT_REASONING_EFFORT"),
-        openai_draft_verbosity=_optional_env_strip("OPENAI_DRAFT_VERBOSITY"),
-        openai_use_responses_api=os.getenv("OPENAI_USE_RESPONSES_API", "").strip().lower()
-        in {"1", "true", "yes", "on"},
-        openai_request_timeout_seconds=_openai_timeout_seconds_from_env(),
-        google_api_key=os.getenv("GOOGLE_API_KEY", ""),
-        google_cse_id=os.getenv("GOOGLE_CSE_ID", ""),
+        model=_optional("LOREBOOK_CODEX_MODEL") or CODEX_MODEL,
+        reasoning_effort=_optional("LOREBOOK_CODEX_REASONING_EFFORT") or "medium",
+        request_timeout_seconds=timeout,
+        codex_executable=Path(executable).expanduser() if executable else None,
+        enabled=os.getenv("LOREBOOK_CODEX_ENABLED", "1").strip().lower() not in {"0", "false", "no", "off"},
+        google_api_key=os.getenv("GOOGLE_API_KEY", ""), google_cse_id=os.getenv("GOOGLE_CSE_ID", ""),
     )

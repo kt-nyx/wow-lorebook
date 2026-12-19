@@ -350,6 +350,11 @@ class HistorySection(BaseModel):
     source_refs: list[SourcePointer] = Field(default_factory=list)
 
 
+class StoryActivity(BaseModel):
+    text: str = Field(min_length=1)
+    source_refs: list[SourcePointer] = Field(min_length=1)
+
+
 class FactionCard(BaseModel):
     id: str = Field(pattern=ID_PATTERN)
     name: str = Field(min_length=1)
@@ -380,6 +385,7 @@ class QuestlineCardV2(BaseModel):
     include_decision: IncludeDecision
     reason_codes: list[str] = Field(default_factory=list)
     wiki_refs: list[str] = Field(default_factory=list)
+    entry_kind: Literal["starter", "join"] | None = None
 
 
 class QuestlineCardMetadata(BaseModel):
@@ -409,6 +415,8 @@ class QuestlineCardMetadata(BaseModel):
     start_anchor_ref: str = Field(pattern=ID_PATTERN)
     chain_refs: list[str] = Field(min_length=1)
     overflow_chain_refs: list[str] = Field(default_factory=list)
+    # Candidate references outside the verified prefix, including fetched quests after a gap.
+    unresolved_chain_refs: list[str] = Field(default_factory=list)
     source_refs: list[str] = Field(default_factory=list)
     evidence_refs: list[str] = Field(default_factory=list)
     algorithm_version: str = Field(min_length=1)
@@ -419,7 +427,7 @@ class QuestlineCardMetadata(BaseModel):
             raise ValueError("canonical_id must equal card_id")
         if self.start_anchor_ref not in self.chain_refs + self.overflow_chain_refs:
             raise ValueError("start_anchor_ref must belong to the serialized quest chain")
-        refs = self.chain_refs + self.overflow_chain_refs
+        refs = self.chain_refs + self.overflow_chain_refs + self.unresolved_chain_refs
         if len(refs) != len(set(refs)):
             raise ValueError("questline metadata chain refs must be unique")
         return self
@@ -629,6 +637,8 @@ class QuestRecord(BaseModel):
     faction: Faction = Faction.SHARED
     previous: list[str] = Field(default_factory=list)
     next: list[str] = Field(default_factory=list)
+    previous_mode: Literal["unknown", "single", "any_of", "all_of"] = "unknown"
+    next_mode: Literal["unknown", "single", "any_of", "all_of"] = "unknown"
     faction_mirror: list[str] = Field(default_factory=list)
     description: str = ""
 
@@ -699,8 +709,9 @@ class LandmarkCard(BaseModel):
 class InstanceLinkCard(BaseModel):
     id: str = Field(pattern=ID_PATTERN)
     name: str = Field(min_length=1)
-    summary: str = Field(min_length=1)
+    summary: str | None = Field(default=None, min_length=1)
     thumbnail_asset_id: str | None = None
+    wiki_url: str | None = None
 
 
 class GlossaryLink(BaseModel):
@@ -749,6 +760,7 @@ class ZonePage(BaseModel):
     at_a_glance: str | None = Field(default=None, min_length=1)
     currently: str | None = Field(default=None, min_length=1)
     history_sections: list[HistorySection] = Field(default_factory=list)
+    story_activities: list[StoryActivity] = Field(default_factory=list)
     major_factions: list[FactionCard] = Field(default_factory=list)
     major_questlines: list[QuestlineCardV2] = Field(default_factory=list)
     location_cards: list[LocationCard] = Field(default_factory=list)
@@ -856,6 +868,7 @@ class InstancePage(BaseModel):
     at_a_glance: str | None = Field(default=None, min_length=1)
     overview: str | None = Field(default=None, min_length=1)
     history_sections: list[HistorySection] = Field(default_factory=list)
+    story_activities: list[StoryActivity] = Field(default_factory=list)
     key_characters: list[CharacterCard] = Field(default_factory=list)
     major_factions: list[FactionCard] = Field(default_factory=list)
     lore_source: Literal["instance_page", "linked_lore_page"] = "instance_page"

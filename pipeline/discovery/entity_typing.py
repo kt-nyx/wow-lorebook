@@ -20,6 +20,9 @@ _SUBZONE_CATEGORY_SUFFIX = " subzones"
 _WIKI_NAMESPACE_PREFIXES = frozenset(
     {"file", "template", "category", "help", "special", "module", "talk", "user"}
 )
+_INSTANCE_LIST_ROLE = re.compile(
+    r"(?:instances?|dungeons?|raids?)(?:_(?:and_)?(?:instances?|dungeons?|raids?))*(?:_edit)?"
+)
 
 TraverseRole = Literal[
     "storyline",
@@ -28,6 +31,7 @@ TraverseRole = Literal[
     "location_profile",
     "character_profile",
     "instance_lore",
+    "related_instance",
 ]
 
 _QUEST_GRAPH_REGISTRY_KINDS = frozenset(
@@ -40,9 +44,18 @@ _TRAVERSE_BLOCK_BY_ROLE: dict[str, frozenset[str]] = {
     "character_profile": frozenset({"zone", "continent", "capital", "region", "instance"}),
     "storyline": frozenset(),
     "instance_lore": frozenset({"zone", "continent", "capital", "region"}),
+    "related_instance": frozenset({"zone", "continent"}),
     "parent_lore": frozenset({"continent"}),
     "related_lore": frozenset({"continent", "capital"}),
 }
+
+
+def is_instance_list_block(block: dict[str, Any]) -> bool:
+    """Identify an explicit instance list, including its nested subsections."""
+    return any(
+        _INSTANCE_LIST_ROLE.fullmatch(str(block.get(key, "")).strip().lower())
+        for key in ("section_role", "parent_section_role")
+    )
 
 
 def location_subzone_zone_slugs(categories: list[str] | None) -> set[str]:
@@ -99,7 +112,7 @@ def _category_kinds(categories: list[str]) -> set[EntityKind]:
     These are category-family labels supplied by the source wiki, not article
     titles or Warcraft entity vocabularies.  Conflicting source families abstain.
     """
-    joined = " ".join(normalize_title(category) for category in categories)
+    joined = " " + " ".join(normalize_title(category) for category in categories)
     kinds: set[EntityKind] = set()
     if " subzones" in joined or " locations" in joined:
         kinds.add(EntityKind.PLACE)

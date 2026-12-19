@@ -10,9 +10,17 @@ from typing import Any, cast
 
 from pipeline.addon import build_addon_bundle
 from pipeline.ai.config import load_ai_settings
+from pipeline.ai.run_session import with_codex_run
 from pipeline.coalesce.resolve_entities import run_resolve_entities
 from pipeline.common.io import write_json
-from pipeline.common.run_context import RunContext, append_trace_event, write_stage_manifest
+from pipeline.common.run_context import (
+    RunContext,
+    _default_artifacts_runs_dir,
+    append_trace_event,
+    build_run_id,
+    ensure_run_context,
+    write_stage_manifest,
+)
 from pipeline.discovery import run_discovery_workflow
 from pipeline.discovery.enrich import EnrichPhase, run_discovery_enrich
 from pipeline.discovery.instance_bosses import row_has_roster_role
@@ -23,12 +31,50 @@ from pipeline.ingest.normalize_source import run_normalize_source
 from pipeline.ingest.traverse_wiki import run_traverse_quests, run_traverse_seed
 from pipeline.ingest.wiki_redirects import annotate_snapshots_with_canonical_identity
 from pipeline.linker.linker import run_glossary_linker
+from pipeline.research.stage import ResearchConfiguration
 from pipeline.validate.context import (
     build_entity_validation_context,
     load_validation_run_resources_from_context,
     resolve_draft_entity_id,
 )
 from pipeline.validate.engine import validate_payload
+
+
+def run_research_stage(
+    source_run: Path, *, run_id: str | None = None, config: ResearchConfiguration | None = None,
+    force_new_suffix: bool = False,
+) -> dict[str, Any]:
+    """Use the shared native service before creating any legacy run folders."""
+    from pipeline.research.runtime import safe_id
+    from pipeline.research.service import execute_research
+
+    root = _default_artifacts_runs_dir()
+    identifier = safe_id(run_id or f"research-codex-{build_run_id()}")
+    if force_new_suffix:
+        base, suffix = identifier, 2
+        while (root / identifier).exists():
+            identifier = f"{base}-{suffix}"
+            suffix += 1
+    output = root / identifier
+    result = execute_research(
+        source_run, output, run_id=identifier, settings=load_ai_settings(),
+        campaign_id=os.getenv("LOREBOOK_CODEX_CAMPAIGN_ID") or "lorebook",
+        campaign_root=root.parent / "codex" / "campaigns",
+        config=config or ResearchConfiguration(publication_format="guide-v2", max_output_tokens=10000, deadline_seconds=5400),
+    )
+    # The research engine owns fresh-directory initialization. Tracing may attach
+    # only after that has succeeded; there is no outer inference retry.
+    context = ensure_run_context(identifier, artifacts_root=root)
+    outputs = [str(result.report_path)]
+    if result.bundle_path is not None:
+        outputs.append(str(result.bundle_path))
+    write_stage_manifest(context, "research", status="ok" if result.complete else "failed",
+                         inputs=[str(source_run)], outputs=outputs,
+                         metadata={"route": result.route, "complete": result.complete, "release_certified": False})
+    return {"run_id": identifier, "root_dir": str(output), "route": result.route,
+            "addon_bundle_path": str(result.bundle_path) if result.bundle_path is not None else None,
+            "validate": {"passed": result.complete, "release_certified": False,
+                         "fact_check_profile": "research", "validation_report_path": str(result.report_path)}}
 
 
 def run_ingest_stage(context: RunContext) -> dict[str, Path]:
@@ -91,6 +137,7 @@ def _resolve_instance_roster_identities(
     return {"redirect_resolution": "ok", "redirect_resolved_count": len(run_map)}
 
 
+@with_codex_run
 def run_discovery_stage(context: RunContext, source_manifest_path: Path) -> dict[str, Path]:
     snapshots_path = context.stage_dir("ingest") / "source_snapshots.json"
     if not snapshots_path.exists():
@@ -118,8 +165,10 @@ def run_discovery_stage(context: RunContext, source_manifest_path: Path) -> dict
     return outputs
 
 
-def run_traverse_seed_stage(context: RunContext) -> dict[str, Path]:
-    outputs = run_traverse_seed(context)
+def run_traverse_seed_stage(
+    context: RunContext, *, include_related_instances: bool = False
+) -> dict[str, Path]:
+    outputs = run_traverse_seed(context, include_related_instances=include_related_instances)
     write_stage_manifest(
         context,
         "traverse_seed",
@@ -165,6 +214,7 @@ def run_traverse_stage(context: RunContext) -> dict[str, Path]:
     return run_traverse_seed_stage(context)
 
 
+@with_codex_run
 def run_discovery_enrich_stage(
     context: RunContext,
     source_manifest_path: Path,
@@ -186,6 +236,7 @@ def run_discovery_enrich_stage(
     return outputs
 
 
+@with_codex_run
 def run_coalesce_stage(
     context: RunContext,
     source_manifest_path: Path,
@@ -251,6 +302,7 @@ def run_coalesce_stage(
     return fact_pack_paths
 
 
+@with_codex_run
 def run_draft_stage(
     context: RunContext,
     fact_pack_paths: list[Path],
@@ -275,10 +327,10 @@ def run_draft_stage(
                 "yes",
             }
             settings = load_ai_settings()
-            if forced_no_llm or not getattr(settings, "openai_ready", False):
+            if forced_no_llm or not getattr(settings, "provider_ready", False):
                 raise RuntimeError(
-                    "release-gate draft requires OpenAI-backed prose synthesis; "
-                    "unset WOW_LORE_WIKI_FIRST_NO_LLM and configure OPENAI_API_KEY"
+                    "release-gate draft requires Codex-backed prose synthesis; "
+                    "unset WOW_LORE_WIKI_FIRST_NO_LLM and sign in to Codex with ChatGPT"
                 )
         outputs = run_draft_writer(
             context,
@@ -353,6 +405,7 @@ def run_linker_stage(
     return output
 
 
+@with_codex_run
 def run_validate_stage(
     context: RunContext,
     draft_paths: list[Path],
@@ -362,7 +415,7 @@ def run_validate_stage(
     fact_check_web_search: bool = False,
     fact_check_max_web_results: int = 3,
     fact_check_enable_llm: bool | None = None,
-    fact_check_llm_model: str = "gpt-5.5",
+    fact_check_llm_model: str = "gpt-6.2-sol",
     max_entity_concurrency: int = 4,
     no_llm_fact_check: bool = False,
     release_gate: bool = False,
@@ -496,10 +549,8 @@ def run_validate_stage(
             if fact_check_row:
                 fact_check_rows.append(fact_check_row)
 
-    # Slice 8, item 5: a run is *release-certified* only when every entity passed under the strict
-    # release gate. A warn/off pass remains useful for exploration but is never labelled equivalent
-    # to a strict successful run.
-    release_certified = all_passed and release_gate and normalized_fact_check_profile == "strict"
+    # This validator checks drafts. Release certification requires approval of the exact bundle.
+    release_certified = False
 
     report_dir = context.reports_dir / "validate"
     report_dir.mkdir(parents=True, exist_ok=True)

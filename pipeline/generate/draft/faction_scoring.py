@@ -558,6 +558,8 @@ def _targets_for_zone(
             continue
         if str(row.get("zone_id", "")).strip() != zone_id:
             continue
+        if row.get("requires_organization_probe") and not row.get("organization_confirmed"):
+            continue
         faction_id = str(row.get("faction_id", "")).strip()
         if not faction_id:
             continue

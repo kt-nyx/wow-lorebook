@@ -33,7 +33,8 @@ from urllib.request import Request, urlopen
 from pydantic import BaseModel
 
 from pipeline.ai.config import AISettings, load_ai_settings
-from pipeline.ai.openai_client import chat_json_completion
+from pipeline.ai.json_client import json_completion
+from pipeline.research.runtime import ResearchRuntimeError
 from pipeline.validate.profiles import FactCheckProfile, parse_fact_check_profile
 from pipeline.validate.types import ValidationIssue, ValidationSeverity
 
@@ -307,7 +308,7 @@ _ADJUDICATION_SCHEMA: dict[str, Any] = {
 }
 
 
-def _adjudicate_with_openai(
+def _adjudicate_with_codex(
     *,
     settings: AISettings,
     claim_text: str,
@@ -327,7 +328,7 @@ def _adjudicate_with_openai(
     user_prompt = f"Drafted passage:\n{claim_text}\n\nSource evidence:\n" + "\n".join(
         f"- {snippet}" for snippet in evidence_snippets[:8]
     )
-    parsed = chat_json_completion(
+    parsed = json_completion(
         settings,
         system_prompt=system_prompt,
         user_prompt=user_prompt,
@@ -405,8 +406,8 @@ def _off_report(entity_type: str, entity_id: str, settings: AISettings) -> dict[
         "web_search_enabled": False,
         "web_search_available": settings.google_ready,
         "llm_enabled": False,
-        "llm_available": settings.openai_ready,
-        "llm_model": settings.openai_model,
+        "llm_available": settings.provider_ready,
+        "llm_model": settings.model,
         "targeted_for_adjudication": False,
         "risk_flagged": False,
         "target_reasons": [],
@@ -447,7 +448,7 @@ def validate_fact_check_rules(
         validation_context.get("fact_check_max_web_results") if validation_context else 3
     )
     max_web_results = int(max_web_results_raw) if isinstance(max_web_results_raw, int) else 3
-    llm_model = settings.openai_model
+    llm_model = settings.model
     if validation_context and isinstance(validation_context.get("fact_check_llm_model"), str):
         llm_model = str(validation_context["fact_check_llm_model"])
     target_entity_ids: set[str] = set()
@@ -489,7 +490,7 @@ def validate_fact_check_rules(
     claim_rows: list[dict[str, Any]] = []
     review_queue: list[str] = []
     web_search_available = settings.google_ready
-    llm_available = settings.openai_ready
+    llm_available = settings.provider_ready
 
     if web_search_enabled and targeted_for_adjudication and not web_search_available:
         issues.append(
@@ -511,7 +512,7 @@ def validate_fact_check_rules(
         issues.append(
             ValidationIssue(
                 code="fact_check.llm_unavailable",
-                message="LLM adjudication requested but OPENAI_API_KEY is not configured",
+                message="LLM adjudication requested but Codex is unavailable or disabled; check normal ChatGPT login",
                 severity=severity,
                 path="$",
             )
@@ -653,12 +654,14 @@ def _check_unit(
         return "unchecked", 0.0, None, evidence_rows
 
     try:
-        adjudication = _adjudicate_with_openai(
+        adjudication = _adjudicate_with_codex(
             settings=settings,
             claim_text=unit.text,
             evidence_snippets=evidence_snippets,
             model=llm_model,
         )
+    except ResearchRuntimeError:
+        raise
     except Exception as exc:  # pragma: no cover - external API/network variability
         evidence_rows.append({"kind": "llm_error", "error": repr(exc)})
         return "unchecked", 0.0, None, evidence_rows

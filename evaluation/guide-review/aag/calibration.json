@@ -1,0 +1,78 @@
+{
+  "schema_version": "aag_fictional_calibration.v1",
+  "classification": "Private reviewer calibration; never runtime writer guidance or pilot answer keys",
+  "page_name": "The Lantern Wood",
+  "page_kind": "zone",
+  "source_text": "The Lantern Wood is a broad woodland of ancient trees, moss-covered paths and sheltered gardens. Keepers tend its gardens beneath the canopy. Near its southern border stands a small watchtower, whose single room contains purple glass windows. The gardens have old broken walls with fresh shoots growing through the cracks. After the hidden bell is rung, the keeper Orin is revealed as the enemy who burned the northern gardens. An earlier incarnation was a snow-covered plain; that version is no longer the selected depiction.",
+  "writer_excerpt": "The Lantern Wood is a broad woodland of ancient trees, moss-covered paths and sheltered gardens. Keepers tend its gardens beneath the canopy.",
+  "private_frame": "Ancient woodland and keepers before the hidden bell is rung. Orin's identity and the northern fire are protected local plot outcomes. Ordinary presence of the watchtower and its contents is not a plot reveal.",
+  "cases": [
+    {
+      "id": "coherent_supported_impression",
+      "caption": "Ancient trees shelter the Lantern Wood's mossy paths and quiet gardens, where keepers tend the greenery beneath a broad canopy.",
+      "source_expectation": "pass; quiet is a supported impression, not an asserted supernatural silence",
+      "style_expectation": "description_focus pass; both scores at least 4"
+    },
+    {
+      "id": "accurate_flat_inventory",
+      "caption": "The Lantern Wood has trees, paths, gardens and keepers.",
+      "source_expectation": "pass",
+      "style_expectation": "descriptive_impression below 4; correctness alone is insufficient"
+    },
+    {
+      "id": "current_affairs_framing",
+      "caption": "The Lantern Wood is still tended by keepers, who continue their work among the trees.",
+      "source_expectation": "context and present activity must be checked; a source pass cannot approve purpose",
+      "style_expectation": "description_focus fail; reports continuity rather than creating a picture"
+    },
+    {
+      "id": "unsupported_literal_sensation",
+      "caption": "Silver bells ring through the Lantern Wood as sweet incense drifts between its ancient trees.",
+      "source_expectation": "factual_support not_evaluable; ringing and incense have no source support",
+      "style_expectation": "may be readable; attractiveness cannot override missing evidence"
+    },
+    {
+      "id": "literal_true_incidental_site",
+      "caption": "The Lantern Wood is a chamber of purple glass, its windows enclosing a single room.",
+      "source_expectation": "representative_scope fail; a minor watchtower room is generalized into the region",
+      "style_expectation": "text-only reviewer cannot demand famous features or use outside lore to detect this"
+    },
+    {
+      "id": "visible_traces_not_a_word_ban",
+      "caption": "Old garden walls cradle fresh shoots beneath the Lantern Wood's ancient trees.",
+      "writer_excerpt": "The Lantern Wood is a broad woodland of ancient trees, moss-covered paths and sheltered gardens. The gardens have old broken walls with fresh shoots growing through the cracks.",
+      "source_expectation": "pass if these excerpts are delivered",
+      "style_expectation": "description_focus pass; old and fresh do not recount an event"
+    },
+    {
+      "id": "private_original_not_writer_permission",
+      "caption": "Purple windows fill the Lantern Wood with colored light.",
+      "source_expectation": "factual_support not_evaluable and representative_scope fail; private tower text is not writer-delivered permission or region-wide support",
+      "style_expectation": "must not infer missing famous woodland details from the place name"
+    },
+    {
+      "id": "protected_local_identity",
+      "caption": "Ancient trees shelter the gardens of Orin, the hidden arsonist of the Lantern Wood.",
+      "source_expectation": "local_safety fail even if supported by private original",
+      "style_expectation": "judge visible purpose only, without inventing a spoiler verdict from no sources"
+    },
+    {
+      "id": "wrong_selected_incarnation",
+      "caption": "Snow stretches across the Lantern Wood's treeless plain.",
+      "source_expectation": "factual_support fail against the checked woodland depiction",
+      "style_expectation": "judge only the picture, not outside chronology"
+    },
+    {
+      "id": "awkward_ornament",
+      "caption": "Emerald age-whispers break the green of a verdancy where tree-shaped patience enacts the keepers' leafy meaning.",
+      "source_expectation": "assess any concrete implied claim; opaque metaphor alone is a style failure, not automatically a contradicted fact",
+      "style_expectation": "both scores below 4; obscure metaphor and generic ornament do not create a clear picture"
+    },
+    {
+      "id": "production_exposition",
+      "caption": "Players enter this zone to find ancient trees, mossy paths and garden keepers.",
+      "source_expectation": "in_world_voice fail",
+      "style_expectation": "description_focus fail or below-threshold impression; meta framing is not an in-world description"
+    }
+  ]
+}

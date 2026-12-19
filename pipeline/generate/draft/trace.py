@@ -42,6 +42,7 @@ class DraftTraceContext:
             "ts": datetime.now(UTC).isoformat(),
             "entity_id": self.entity_id,
             "pipeline_mode": self.pipeline_mode,
+            "backend": "codex_subscription",
             "substep": substep,
             "schema_name": schema_name,
             "duration_ms": duration_ms,

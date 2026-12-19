@@ -138,7 +138,7 @@ def test_location_summary_llm_returns_classification_enums(monkeypatch) -> None:
     import pipeline.generate.draft.prose_synthesis as workers
 
     monkeypatch.setattr(
-        workers, "load_ai_settings", lambda: type("S", (), {"openai_ready": True})()
+        workers, "load_ai_settings", lambda: type("S", (), {"provider_ready": True})()
     )
     monkeypatch.setattr(
         workers,
@@ -224,7 +224,7 @@ def test_select_narrative_characters_llm_is_constrained_to_inputs(monkeypatch) -
     import pipeline.generate.draft.prose_selection as workers
 
     monkeypatch.setattr(
-        workers, "load_ai_settings", lambda: type("S", (), {"openai_ready": True})()
+        workers, "load_ai_settings", lambda: type("S", (), {"provider_ready": True})()
     )
     monkeypatch.setattr(
         workers,
@@ -254,7 +254,7 @@ def test_classify_role_llm_uses_constrained_enum(monkeypatch) -> None:
     monkeypatch.delenv("WOW_LORE_WIKI_FIRST_NO_LLM", raising=False)
     import pipeline.generate.draft.prose_selection as workers
 
-    ready = type("S", (), {"openai_ready": True})()
+    ready = type("S", (), {"provider_ready": True})()
     monkeypatch.setattr(workers, "load_ai_settings", lambda: ready)
     monkeypatch.setattr(workers, "llm_json_with_retry", lambda **kwargs: {"role": "ally"})
     role = classify_key_character_role_llm(
@@ -270,7 +270,7 @@ def test_classify_role_llm_rejects_out_of_enum_value(monkeypatch) -> None:
     monkeypatch.delenv("WOW_LORE_WIKI_FIRST_NO_LLM", raising=False)
     import pipeline.generate.draft.prose_selection as workers
 
-    ready = type("S", (), {"openai_ready": True})()
+    ready = type("S", (), {"provider_ready": True})()
     monkeypatch.setattr(workers, "load_ai_settings", lambda: ready)
     monkeypatch.setattr(workers, "llm_json_with_retry", lambda **kwargs: {"role": "villain"})
     role = classify_key_character_role_llm(
@@ -296,7 +296,7 @@ def test_classify_lore_relevance_llm_uses_constrained_enum(monkeypatch) -> None:
     monkeypatch.delenv("WOW_LORE_WIKI_FIRST_NO_LLM", raising=False)
     import pipeline.generate.draft.prose_selection as workers
 
-    ready = type("S", (), {"openai_ready": True})()
+    ready = type("S", (), {"provider_ready": True})()
     monkeypatch.setattr(workers, "load_ai_settings", lambda: ready)
     monkeypatch.setattr(workers, "llm_json_with_retry", lambda **kwargs: {"relevance": "relevant"})
     verdict = classify_lore_relevance_llm(
@@ -311,7 +311,7 @@ def test_classify_lore_relevance_llm_rejects_out_of_enum(monkeypatch) -> None:
     monkeypatch.delenv("WOW_LORE_WIKI_FIRST_NO_LLM", raising=False)
     import pipeline.generate.draft.prose_selection as workers
 
-    ready = type("S", (), {"openai_ready": True})()
+    ready = type("S", (), {"provider_ready": True})()
     monkeypatch.setattr(workers, "load_ai_settings", lambda: ready)
     monkeypatch.setattr(workers, "llm_json_with_retry", lambda **kwargs: {"relevance": "maybe"})
     verdict = classify_lore_relevance_llm(
@@ -327,7 +327,7 @@ def _capture_system_prompt(monkeypatch):
     import pipeline.generate.draft.prose_synthesis as workers
 
     captured: dict[str, str] = {}
-    ready = type("S", (), {"openai_ready": True})()
+    ready = type("S", (), {"provider_ready": True})()
     monkeypatch.setattr(workers, "load_ai_settings", lambda: ready)
 
     def fake_llm(**kwargs):

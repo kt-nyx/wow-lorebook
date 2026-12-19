@@ -1,0 +1,194 @@
+{
+  "schema_version": "zone_guide.v2",
+  "zone_id": "zone-greenwood",
+  "name": "Bois d’Émeraude",
+  "wiki_url": "https://warcraft.wiki.gg/wiki/Greenwood",
+  "at_a_glance": {
+    "text": "An ancient woodland shelters a scarred sanctuary.",
+    "segments": []
+  },
+  "currently": {
+    "text": "The rivers run clear again, but the old archives remain sealed.",
+    "segments": []
+  },
+  "history_sections": [
+    {
+      "id": "forest-beginnings",
+      "heading": "The woodland covenant",
+      "body": {
+        "text": "The river wardens, guardians of the woodland, built a sanctuary beside the eastern river.",
+        "segments": [
+          {
+            "text": "The river wardens, guardians of the woodland, built a sanctuary beside the eastern river.",
+            "reference_id": "river-wardens"
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive-fall",
+      "heading": "The broken seal",
+      "body": {
+        "text": "A fire scattered the sanctuary’s records. Its keepers gathered what survived within the archive.",
+        "segments": []
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "riverside",
+      "name": "Riverside",
+      "place_type": "town",
+      "type_label": "River town",
+      "summary": {
+        "text": "A market town shelters the river wardens.",
+        "segments": []
+      },
+      "wiki_url": "https://warcraft.wiki.gg/wiki/Riverside",
+      "image": null,
+      "instance_kind": null,
+      "target_guide_id": null
+    },
+    {
+      "id": "archive",
+      "name": "Mémorial d’Élune",
+      "place_type": "academy",
+      "type_label": "Archive",
+      "summary": {
+        "text": "The former sanctuary guards the woodland’s surviving records.",
+        "segments": []
+      },
+      "wiki_url": "https://warcraft.wiki.gg/wiki/Emerald_Archive",
+      "image": {
+        "asset_id": "archive-thumbnail",
+        "alt_text": "Stone arches beside the river"
+      },
+      "instance_kind": "dungeon",
+      "target_guide_id": "instance-emerald-archive"
+    },
+    {
+      "id": "hollow",
+      "name": "The Hollow",
+      "place_type": "natural_feature",
+      "type_label": "Cavern",
+      "summary": {
+        "text": "A deep cavern lies beneath the woodland roots.",
+        "segments": []
+      },
+      "wiki_url": null,
+      "image": null,
+      "instance_kind": "raid",
+      "target_guide_id": "instance-root-hollow"
+    },
+    {
+      "id": "memorial",
+      "name": "Quiet Memorial",
+      "place_type": "shrine",
+      "type_label": "Memorial",
+      "summary": {
+        "text": "A simple stone honors the lost keepers.",
+        "segments": []
+      },
+      "wiki_url": null,
+      "image": null,
+      "instance_kind": null,
+      "target_guide_id": null
+    }
+  ],
+  "story_invitations": [
+    {
+      "id": "invitation-shared",
+      "story_family_id": "sanctuary",
+      "entry_variant_id": "entry-shared",
+      "title": "Along the river",
+      "call_to_action": {
+        "text": "Seek the wardens beside the eastern river. The damaged sanctuary needs aid.",
+        "segments": []
+      },
+      "faction": "shared",
+      "entry_ref": "entry-proof-shared",
+      "map_target": {
+        "ui_map_id": 22,
+        "x": 0.35,
+        "y": 0.62,
+        "destination_id": "destination-shared",
+        "npc_id": 101,
+        "quest_id": 201
+      },
+      "giver_name": "Warden Séra",
+      "wiki_url": null
+    },
+    {
+      "id": "invitation-alliance",
+      "story_family_id": "dispatches",
+      "entry_variant_id": "entry-alliance",
+      "title": "A missing dispatch",
+      "call_to_action": {
+        "text": "Speak with the Alliance envoy at Riverside. A missing dispatch may explain the silence.",
+        "segments": [
+          {
+            "text": "Speak with the Alliance envoy at Riverside. A missing dispatch may explain the silence.",
+            "reference_id": "alliance-appeal"
+          }
+        ]
+      },
+      "faction": "alliance",
+      "entry_ref": "entry-proof-alliance",
+      "map_target": {
+        "ui_map_id": 22,
+        "x": 0.35,
+        "y": 0.62,
+        "destination_id": "destination-alliance",
+        "npc_id": 102,
+        "quest_id": 202
+      },
+      "giver_name": "Envoy Alya",
+      "wiki_url": null
+    },
+    {
+      "id": "invitation-horde",
+      "story_family_id": "dispatches",
+      "entry_variant_id": "entry-horde",
+      "title": "The silent road",
+      "call_to_action": {
+        "text": "Find the Horde courier by the old bridge. The woodland roads have fallen quiet.",
+        "segments": [
+          {
+            "text": "Find the Horde courier by the old bridge. The woodland roads have fallen quiet.",
+            "reference_id": "horde-appeal"
+          }
+        ]
+      },
+      "faction": "horde",
+      "entry_ref": "entry-proof-horde",
+      "map_target": {
+        "ui_map_id": 22,
+        "x": 0.35,
+        "y": 0.62,
+        "destination_id": "destination-horde",
+        "npc_id": 103,
+        "quest_id": 203
+      },
+      "giver_name": "Courier Rokan",
+      "wiki_url": null
+    }
+  ],
+  "references": [
+    {
+      "id": "river-wardens",
+      "wiki_url": "https://warcraft.wiki.gg/wiki/River_wardens"
+    },
+    {
+      "id": "alliance-appeal",
+      "wiki_url": "https://warcraft.wiki.gg/wiki/Alliance_keeper"
+    },
+    {
+      "id": "horde-appeal",
+      "wiki_url": "https://warcraft.wiki.gg/wiki/Horde_keeper"
+    },
+    {
+      "id": "unused",
+      "wiki_url": "https://warcraft.wiki.gg/wiki/Unused_record"
+    }
+  ]
+}

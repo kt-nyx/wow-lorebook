@@ -18,14 +18,10 @@ from tests.factories.snapshots import with_required_snapshot_schema
 
 def _mock_draft(monkeypatch: pytest.MonkeyPatch) -> None:
     settings = SimpleNamespace(
-        openai_ready=True,
-        openai_model="gpt-5.5",
-        openai_reasoning_effort=None,
-        openai_verbosity=None,
-        openai_draft_reasoning_effort=None,
-        openai_draft_verbosity=None,
-        openai_use_responses_api=False,
-        openai_request_timeout_seconds=600,
+        provider_ready=True,
+        model="gpt-6.2-sol",
+        reasoning_effort=None,
+        request_timeout_seconds=600,
     )
     for target in (
         "pipeline.generate.draft_writer.load_ai_settings",
@@ -37,8 +33,8 @@ def _mock_draft(monkeypatch: pytest.MonkeyPatch) -> None:
         return fake_draft_chat_by_schema(*args, **kwargs)
 
     for target in (
-        "pipeline.generate.draft.llm.chat_json_completion",
-        "pipeline.generate.draft_writer.chat_json_completion",
+        "pipeline.generate.draft.llm.json_completion",
+        "pipeline.generate.draft_writer.json_completion",
     ):
         monkeypatch.setattr(target, fake_chat)
 

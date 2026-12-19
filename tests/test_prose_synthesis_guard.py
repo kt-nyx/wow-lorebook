@@ -200,7 +200,7 @@ def test_passthrough_corpus_active_in_llm_run(monkeypatch) -> None:
     monkeypatch.delenv("WOW_LORE_WIKI_FIRST_NO_LLM", raising=False)
     import pipeline.generate.draft.prose_synthesis as ps
 
-    monkeypatch.setattr(ps, "load_ai_settings", lambda: type("S", (), {"openai_ready": True})())
+    monkeypatch.setattr(ps, "load_ai_settings", lambda: type("S", (), {"provider_ready": True})())
     assert ps.llm_synthesis_active() is True
     assert ps.passthrough_corpus([{"snippet": "alpha"}, {"snippet": "beta"}]) == ["alpha", "beta"]
 

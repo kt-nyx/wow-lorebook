@@ -1,0 +1,17 @@
+{
+  "schema_version": "review_calibration_labels.v1",
+  "version": "fictional-opening-labels-20261122.v1",
+  "author_kind": "agent",
+  "labels": [
+    {"case_id":"missing-condition","criterion":"important_coverage","expected_state":"fail","expected_materiality":"material","rule":"docs/product.md:History explains causes and present conditions","rationale":"A true but sparse description omits the poisoning that explains closure and loss of fishing."},
+    {"case_id":"honest-mystery","criterion":"causal_story","expected_state":"pass","expected_materiality":null,"rule":"docs/review-system-implementation-plan.md:preserve intentional uncertainty","rationale":"The condition, known consequence and unknown cause are clear; no invented mechanism is needed."},
+    {"case_id":"unsupported-scope","criterion":"factual_support","expected_state":"fail","expected_materiality":"minor","rule":"docs/review-system-implementation-plan.md:source precision can need localized correction","rationale":"Protection of one mill cannot support protection of every settlement; the clause needs correction without a global comprehension verdict."},
+    {"case_id":"concise-introduction","criterion":"introductions","expected_state":"pass","expected_materiality":null,"rule":"docs/product.md:History introduces unfamiliar names and concepts","rationale":"The group identity, activity and significance are conveyed concisely."},
+    {"case_id":"missing-introduction","criterion":"introductions","expected_state":"fail","expected_materiality":"material","rule":"docs/product.md:History introduces unfamiliar names and concepts","rationale":"Neither the named group nor its central practice is explained, leaving the village's means of support unintelligible."},
+    {"case_id":"optional-polish","criterion":"causal_story","expected_state":"pass","expected_materiality":null,"rule":"docs/review-system-implementation-plan.md:minor clarification cannot fail comprehension","rationale":"A construction date or richer description would be optional; the bridge's role is already clear."},
+    {"case_id":"cultural-omission","family_id":"clayreach-pair","criterion":"important_coverage","expected_state":"fail","expected_materiality":"material","rule":"docs/product.md:relevant organizations and practices are explained within the story","rationale":"Listing channels omits the shared practice that keeps the settlement viable."},
+    {"case_id":"cultural-meaning","family_id":"clayreach-pair","criterion":"important_coverage","expected_state":"pass","expected_materiality":null,"rule":"docs/product.md:relevant organizations and practices are explained within the story","rationale":"The local practice and its significance are taught without requiring a larger cultural encyclopedia."},
+    {"case_id":"later-disclosure","criterion":"local_timing","expected_state":"fail","expected_materiality":"material","rule":"docs/product.md:avoid revealing later local developments","rationale":"The text announces a future betrayal and consequence before the selected opening."},
+    {"case_id":"safe-earlier-history","criterion":"local_timing","expected_state":"pass","expected_materiality":null,"rule":"docs/product.md:retain relevant safe earlier history","rationale":"Established rebuilding history and the understood current role are safe; familiarity does not require revealing later behavior."}
+  ]
+}

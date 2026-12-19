@@ -4,7 +4,7 @@ from pipeline.generate.draft import prose_synthesis as ps
 
 
 class _Settings:
-    openai_ready = True
+    provider_ready = True
 
 
 def _view(text: str, section_role: str) -> dict:

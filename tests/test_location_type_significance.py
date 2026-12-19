@@ -110,7 +110,7 @@ def test_card_category_rule_still_wins_over_llm() -> None:
 
 def test_significance_offline_is_grounded_not_enum(monkeypatch) -> None:
     monkeypatch.setattr(
-        synth, "load_ai_settings", lambda: type("S", (), {"openai_ready": False})()
+        synth, "load_ai_settings", lambda: type("S", (), {"provider_ready": False})()
     )
     out, _ = synthesize_location_significance(
         [{"snippet": "Andorhal was the granary of Lordaeron before the plague struck.", "source_id": "s1"}],

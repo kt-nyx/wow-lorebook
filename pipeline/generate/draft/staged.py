@@ -34,7 +34,7 @@ def staged_zone_draft(
             worker_parts,
         )
     draft = stitch_zone_draft(fact_pack, plan, worker_parts)
-    return draft, "openai"
+    return draft, "codex_subscription"
 
 
 def staged_sub_zone_draft(
@@ -55,4 +55,4 @@ def staged_sub_zone_draft(
             worker_parts,
         )
     draft = stitch_sub_zone_draft(fact_pack, plan, worker_parts)
-    return draft, "openai"
+    return draft, "codex_subscription"

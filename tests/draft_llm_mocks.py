@@ -1,4 +1,4 @@
-"""Shared OpenAI draft mocks keyed by ``response_schema_name``."""
+"""Shared Codex draft mocks keyed by ``response_schema_name``."""
 
 from __future__ import annotations
 

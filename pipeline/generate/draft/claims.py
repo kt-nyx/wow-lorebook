@@ -28,6 +28,7 @@ from pipeline.common.linguistics import (
 from pipeline.common.text_normalize import clean_wiki_snippet
 from pipeline.generate.draft.llm import llm_json_with_retry
 from pipeline.generate.draft.prose_lint import word_count
+from pipeline.research.runtime import ResearchRuntimeError
 
 _CLAIM_EXTRACTOR_VERSION = "evidence_claim_sentence_v1"
 _LLM_CLAIM_EXTRACTOR_VERSION = "evidence_claim_llm_v1"
@@ -231,6 +232,8 @@ def extract_canonical_claim_decision_rows(
                         spans=spans,
                         candidate_reasons=candidate_reasons,
                     )
+                except ResearchRuntimeError:
+                    raise
                 except Exception as exc:  # pragma: no cover - provider failures use fallback
                     llm_claims = []
                     llm_error = exc.__class__.__name__
@@ -652,7 +655,7 @@ def _llm_claim_extraction_disabled() -> bool:
     if os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").casefold() in {"1", "true", "yes"}:
         return True
     settings = load_ai_settings()
-    return not settings.openai_ready
+    return not settings.provider_ready
 
 
 def _claim_extraction_schema() -> dict[str, Any]:

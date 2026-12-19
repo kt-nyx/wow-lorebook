@@ -1,0 +1,812 @@
+{
+  "schema_version": "frozen_reference_capture.v1",
+  "description": "Created from unchanged structure-v2 code before source-reference repair; fictional inputs and original immutable source journal bytes.",
+  "cases": {
+    "grouped": {
+      "source": "First claim<ref name=\"same\" group=\"note\">First [[Alpha|source]].</ref>.\n\nSecond claim<ref name=\"same\" group=\"cite\">Second [[Beta|source]].</ref>.",
+      "capture": {
+        "schema_version": "source_capture.v1",
+        "identity": {
+          "wiki_id": "warcraft-en",
+          "language": "en",
+          "page_id": 1001,
+          "canonical_title": "Fictional reference audit",
+          "canonical_url": "https://warcraft.wiki.gg/wiki/Fictional_reference_audit",
+          "revision_id": 2002,
+          "revision_timestamp": null,
+          "revision_sha1": null,
+          "aliases": [],
+          "legacy_source_id": null,
+          "legacy_revision_id": null
+        },
+        "acquisition_format": "revision_wikitext",
+        "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser",
+        "normalization_version": "source_normalization.v1",
+        "content_status": "partial",
+        "context_warnings": [
+          "Raw revision wikitext is not rendered HTML; template invocations and arguments remain unexpanded.",
+          "Template-generated fields, categories, links, notices and conditional context are unknown; material uses depending on them remain unresolved."
+        ],
+        "missing_capabilities": [
+          "template_expansion",
+          "rendered_conditional_context",
+          "template_generated_categories_and_links"
+        ],
+        "headings": [],
+        "blocks": [
+          {
+            "id": "block:0",
+            "index": 0,
+            "kind": "paragraph",
+            "section_id": null,
+            "text": "First claim.",
+            "links": [],
+            "annotations": [],
+            "table": null,
+            "list_id": null,
+            "list_depth": null,
+            "origins": [
+              {
+                "raw_sha256": "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 0,
+                "stop": 71,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ]
+          },
+          {
+            "id": "block:1",
+            "index": 1,
+            "kind": "reference",
+            "section_id": null,
+            "text": "First source.",
+            "links": [
+              {
+                "anchor_text": "source",
+                "href": "Alpha",
+                "target_title": "Alpha",
+                "fragment": null,
+                "revision_id": null,
+                "kind": "inline",
+                "start": 6,
+                "stop": 12,
+                "origins": [
+                  {
+                    "raw_sha256": "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430",
+                    "locator_kind": "wikitext",
+                    "locator": "$",
+                    "start": 47,
+                    "stop": 63,
+                    "normalized_field": null,
+                    "normalized_start": null,
+                    "normalized_stop": null,
+                    "normalized_sha256": null,
+                    "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+                  }
+                ],
+                "canonical_source_id": null
+              }
+            ],
+            "annotations": [],
+            "table": null,
+            "list_id": null,
+            "list_depth": null,
+            "origins": [
+              {
+                "raw_sha256": "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 41,
+                "stop": 70,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ]
+          },
+          {
+            "id": "block:2",
+            "index": 2,
+            "kind": "paragraph",
+            "section_id": null,
+            "text": "Second claim.",
+            "links": [],
+            "annotations": [],
+            "table": null,
+            "list_id": null,
+            "list_depth": null,
+            "origins": [
+              {
+                "raw_sha256": "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 73,
+                "stop": 145,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ]
+          },
+          {
+            "id": "block:3",
+            "index": 3,
+            "kind": "reference",
+            "section_id": null,
+            "text": "Second source.",
+            "links": [
+              {
+                "anchor_text": "source",
+                "href": "Beta",
+                "target_title": "Beta",
+                "fragment": null,
+                "revision_id": null,
+                "kind": "inline",
+                "start": 7,
+                "stop": 13,
+                "origins": [
+                  {
+                    "raw_sha256": "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430",
+                    "locator_kind": "wikitext",
+                    "locator": "$",
+                    "start": 122,
+                    "stop": 137,
+                    "normalized_field": null,
+                    "normalized_start": null,
+                    "normalized_stop": null,
+                    "normalized_sha256": null,
+                    "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+                  }
+                ],
+                "canonical_source_id": null
+              }
+            ],
+            "annotations": [],
+            "table": null,
+            "list_id": null,
+            "list_depth": null,
+            "origins": [
+              {
+                "raw_sha256": "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 115,
+                "stop": 144,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ]
+          }
+        ],
+        "fields": [],
+        "categories": [],
+        "version_markers": [],
+        "references": [
+          {
+            "id": "reference:0",
+            "label": "First source.",
+            "text": "First source.",
+            "targets": [
+              "same",
+              "block:3"
+            ],
+            "origins": [
+              {
+                "raw_sha256": "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 11,
+                "stop": 70,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ]
+          },
+          {
+            "id": "reference:1",
+            "label": "Second source.",
+            "text": "Second source.",
+            "targets": [
+              "same",
+              "block:3"
+            ],
+            "origins": [
+              {
+                "raw_sha256": "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 85,
+                "stop": 144,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ]
+          }
+        ],
+        "contexts": [
+          {
+            "id": "context:0",
+            "kind": "source_reference",
+            "text": "same",
+            "origins": [
+              {
+                "raw_sha256": "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 11,
+                "stop": 70,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ],
+            "scope": [
+              {
+                "target_kind": "block",
+                "target_id": "block:0",
+                "start": null,
+                "stop": null
+              },
+              {
+                "target_kind": "block",
+                "target_id": "block:1",
+                "start": null,
+                "stop": null
+              }
+            ]
+          },
+          {
+            "id": "context:1",
+            "kind": "source_reference",
+            "text": "same",
+            "origins": [
+              {
+                "raw_sha256": "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 85,
+                "stop": 144,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ],
+            "scope": [
+              {
+                "target_kind": "block",
+                "target_id": "block:2",
+                "start": null,
+                "stop": null
+              },
+              {
+                "target_kind": "block",
+                "target_id": "block:3",
+                "start": null,
+                "stop": null
+              }
+            ]
+          }
+        ],
+        "context_edges": [
+          {
+            "subject": {
+              "target_kind": "block",
+              "target_id": "block:0",
+              "start": null,
+              "stop": null
+            },
+            "context_id": "context:0",
+            "relation": "applies",
+            "origins": []
+          },
+          {
+            "subject": {
+              "target_kind": "block",
+              "target_id": "block:1",
+              "start": null,
+              "stop": null
+            },
+            "context_id": "context:0",
+            "relation": "applies",
+            "origins": []
+          },
+          {
+            "subject": {
+              "target_kind": "block",
+              "target_id": "block:2",
+              "start": null,
+              "stop": null
+            },
+            "context_id": "context:1",
+            "relation": "applies",
+            "origins": []
+          },
+          {
+            "subject": {
+              "target_kind": "block",
+              "target_id": "block:3",
+              "start": null,
+              "stop": null
+            },
+            "context_id": "context:1",
+            "relation": "applies",
+            "origins": []
+          }
+        ],
+        "raw_object_refs": [
+          "6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430"
+        ]
+      },
+      "capture_digest": "0c3f85fa888698614ba21d7495aad970a8990366507494587212a0375c8126cf",
+      "view": {
+        "schema_version": "source_view.v1",
+        "capture_digests": [
+          "0c3f85fa888698614ba21d7495aad970a8990366507494587212a0375c8126cf"
+        ],
+        "parser_policy_version": "source_reader.v1",
+        "interpretation_policy_version": "source_interpretation.v1",
+        "legacy_resolvers": []
+      },
+      "view_digest": "7733d0ddad205a66e01934d46541dc902cdffbb479933922a4463c15f950282c",
+      "document": "doc-0c3f85fa8886",
+      "source_result": {
+        "document_id": "doc-0c3f85fa8886",
+        "units": [
+          {
+            "block_index": 0,
+            "block_id": "block:0",
+            "text": "First claim.",
+            "headings": [],
+            "heading_ids": [],
+            "kind": "paragraph",
+            "phase": [],
+            "context_handles": [
+              "ctx-edb123077006"
+            ],
+            "raw_match_status": "retained_capture",
+            "table": null,
+            "document_id": "doc-0c3f85fa8886",
+            "start": 0,
+            "end": 12,
+            "url": "https://warcraft.wiki.gg/wiki/Fictional_reference_audit",
+            "pointer_status": "resolved",
+            "context_spans": [
+              {
+                "context_handle": "ctx-edb123077006",
+                "kind": "source_reference",
+                "text": "same",
+                "text_truncated": false,
+                "start": 0,
+                "end": 12,
+                "covers_excerpt": true
+              }
+            ],
+            "content_status": "partial",
+            "evidence_id": "ev-12bc0b08e5c9"
+          }
+        ],
+        "next_start": null,
+        "unread": 0,
+        "limitations": [
+          "Raw revision wikitext is not rendered HTML; template invocations and arguments remain unexpanded.",
+          "Template-generated fields, categories, links, notices and conditional context are unknown; material uses depending on them remain unresolved."
+        ],
+        "content_status": "partial",
+        "missing_capabilities": [
+          "template_expansion",
+          "rendered_conditional_context",
+          "template_generated_categories_and_links"
+        ],
+        "field_inventory": {
+          "items": [],
+          "total": 0,
+          "next_start": null,
+          "result_complete": true
+        }
+      },
+      "context_result": {
+        "units": [
+          {
+            "document_id": "doc-0c3f85fa8886",
+            "context_handle": "ctx-edb123077006",
+            "kind": "source_reference",
+            "text": "Second source.",
+            "evidence_id": "ev-5ea2e4d1d300",
+            "start": 0,
+            "end": 14,
+            "pointer_status": "context_only",
+            "context_handles": [],
+            "phase": [],
+            "headings": [],
+            "block_ids": [
+              "block:3"
+            ],
+            "block_count": 1,
+            "member_list_complete": true,
+            "targets": [
+              "same",
+              "block:3"
+            ],
+            "links": [
+              {
+                "text": "source",
+                "url": "https://warcraft.wiki.gg/wiki/Beta",
+                "kind": "inline"
+              }
+            ],
+            "links_complete": true,
+            "unavailable": false,
+            "url": "https://warcraft.wiki.gg/wiki/Fictional_reference_audit"
+          }
+        ],
+        "unread": 0,
+        "next_start": null,
+        "note": "Original saved context; open its block IDs for an exact source passage."
+      },
+      "pointer": {
+        "source_id": "mw:warcraft-en:1001",
+        "locator": "capture:0c3f85fa888698614ba21d7495aad970a8990366507494587212a0375c8126cf/block:0:0:12",
+        "revision_id": "mw:2002",
+        "excerpt_hash": "sha256:1da21bcf0be9e8011737ff382ac56a497265a6ecf5d5ca28a91749ded8347626"
+      },
+      "files": {
+        "action-state.json": "eyJhdHRlbXB0cyI6Mn0K",
+        "journal-lock/.research.lock": "MA==",
+        "objects/captures/0c/0c3f85fa888698614ba21d7495aad970a8990366507494587212a0375c8126cf.json": "eyJhY3F1aXNpdGlvbl9mb3JtYXQiOiJyZXZpc2lvbl93aWtpdGV4dCIsImJsb2NrcyI6W3siYW5ub3RhdGlvbnMiOltdLCJpZCI6ImJsb2NrOjAiLCJpbmRleCI6MCwia2luZCI6InBhcmFncmFwaCIsImxpbmtzIjpbXSwibGlzdF9kZXB0aCI6bnVsbCwibGlzdF9pZCI6bnVsbCwib3JpZ2lucyI6W3sibG9jYXRvciI6IiQiLCJsb2NhdG9yX2tpbmQiOiJ3aWtpdGV4dCIsIm5vcm1hbGl6ZWRfZmllbGQiOm51bGwsIm5vcm1hbGl6ZWRfc2hhMjU2IjpudWxsLCJub3JtYWxpemVkX3N0YXJ0IjpudWxsLCJub3JtYWxpemVkX3N0b3AiOm51bGwsInBhcnNlcl92ZXJzaW9uIjoiYXJjaGl2dW1fc3RydWN0dXJlLnYyL213cGFyc2VyZnJvbWhlbGwtMC43LjIvYmVhdXRpZnVsc291cC1odG1sLnBhcnNlciIsInJhd19zaGEyNTYiOiI2YmY5ZmE4ZmMyMjBkMjRjMTkyMjk1MjkwODE0NjBhY2VhZDc0OTBkOTE3MDE5M2I1NDNlODE1OTBhZTgzNDMwIiwic3RhcnQiOjAsInN0b3AiOjcxfV0sInNlY3Rpb25faWQiOm51bGwsInRhYmxlIjpudWxsLCJ0ZXh0IjoiRmlyc3QgY2xhaW0uIn0seyJhbm5vdGF0aW9ucyI6W10sImlkIjoiYmxvY2s6MSIsImluZGV4IjoxLCJraW5kIjoicmVmZXJlbmNlIiwibGlua3MiOlt7ImFuY2hvcl90ZXh0Ijoic291cmNlIiwiY2Fub25pY2FsX3NvdXJjZV9pZCI6bnVsbCwiZnJhZ21lbnQiOm51bGwsImhyZWYiOiJBbHBoYSIsImtpbmQiOiJpbmxpbmUiLCJvcmlnaW5zIjpbeyJsb2NhdG9yIjoiJCIsImxvY2F0b3Jfa2luZCI6Indpa2l0ZXh0Iiwibm9ybWFsaXplZF9maWVsZCI6bnVsbCwibm9ybWFsaXplZF9zaGEyNTYiOm51bGwsIm5vcm1hbGl6ZWRfc3RhcnQiOm51bGwsIm5vcm1hbGl6ZWRfc3RvcCI6bnVsbCwicGFyc2VyX3ZlcnNpb24iOiJhcmNoaXZ1bV9zdHJ1Y3R1cmUudjIvbXdwYXJzZXJmcm9taGVsbC0wLjcuMi9iZWF1dGlmdWxzb3VwLWh0bWwucGFyc2VyIiwicmF3X3NoYTI1NiI6IjZiZjlmYThmYzIyMGQyNGMxOTIyOTUyOTA4MTQ2MGFjZWFkNzQ5MGQ5MTcwMTkzYjU0M2U4MTU5MGFlODM0MzAiLCJzdGFydCI6NDcsInN0b3AiOjYzfV0sInJldmlzaW9uX2lkIjpudWxsLCJzdGFydCI6Niwic3RvcCI6MTIsInRhcmdldF90aXRsZSI6IkFscGhhIn1dLCJsaXN0X2RlcHRoIjpudWxsLCJsaXN0X2lkIjpudWxsLCJvcmlnaW5zIjpbeyJsb2NhdG9yIjoiJCIsImxvY2F0b3Jfa2luZCI6Indpa2l0ZXh0Iiwibm9ybWFsaXplZF9maWVsZCI6bnVsbCwibm9ybWFsaXplZF9zaGEyNTYiOm51bGwsIm5vcm1hbGl6ZWRfc3RhcnQiOm51bGwsIm5vcm1hbGl6ZWRfc3RvcCI6bnVsbCwicGFyc2VyX3ZlcnNpb24iOiJhcmNoaXZ1bV9zdHJ1Y3R1cmUudjIvbXdwYXJzZXJmcm9taGVsbC0wLjcuMi9iZWF1dGlmdWxzb3VwLWh0bWwucGFyc2VyIiwicmF3X3NoYTI1NiI6IjZiZjlmYThmYzIyMGQyNGMxOTIyOTUyOTA4MTQ2MGFjZWFkNzQ5MGQ5MTcwMTkzYjU0M2U4MTU5MGFlODM0MzAiLCJzdGFydCI6NDEsInN0b3AiOjcwfV0sInNlY3Rpb25faWQiOm51bGwsInRhYmxlIjpudWxsLCJ0ZXh0IjoiRmlyc3Qgc291cmNlLiJ9LHsiYW5ub3RhdGlvbnMiOltdLCJpZCI6ImJsb2NrOjIiLCJpbmRleCI6Miwia2luZCI6InBhcmFncmFwaCIsImxpbmtzIjpbXSwibGlzdF9kZXB0aCI6bnVsbCwibGlzdF9pZCI6bnVsbCwib3JpZ2lucyI6W3sibG9jYXRvciI6IiQiLCJsb2NhdG9yX2tpbmQiOiJ3aWtpdGV4dCIsIm5vcm1hbGl6ZWRfZmllbGQiOm51bGwsIm5vcm1hbGl6ZWRfc2hhMjU2IjpudWxsLCJub3JtYWxpemVkX3N0YXJ0IjpudWxsLCJub3JtYWxpemVkX3N0b3AiOm51bGwsInBhcnNlcl92ZXJzaW9uIjoiYXJjaGl2dW1fc3RydWN0dXJlLnYyL213cGFyc2VyZnJvbWhlbGwtMC43LjIvYmVhdXRpZnVsc291cC1odG1sLnBhcnNlciIsInJhd19zaGEyNTYiOiI2YmY5ZmE4ZmMyMjBkMjRjMTkyMjk1MjkwODE0NjBhY2VhZDc0OTBkOTE3MDE5M2I1NDNlODE1OTBhZTgzNDMwIiwic3RhcnQiOjczLCJzdG9wIjoxNDV9XSwic2VjdGlvbl9pZCI6bnVsbCwidGFibGUiOm51bGwsInRleHQiOiJTZWNvbmQgY2xhaW0uIn0seyJhbm5vdGF0aW9ucyI6W10sImlkIjoiYmxvY2s6MyIsImluZGV4IjozLCJraW5kIjoicmVmZXJlbmNlIiwibGlua3MiOlt7ImFuY2hvcl90ZXh0Ijoic291cmNlIiwiY2Fub25pY2FsX3NvdXJjZV9pZCI6bnVsbCwiZnJhZ21lbnQiOm51bGwsImhyZWYiOiJCZXRhIiwia2luZCI6ImlubGluZSIsIm9yaWdpbnMiOlt7ImxvY2F0b3IiOiIkIiwibG9jYXRvcl9raW5kIjoid2lraXRleHQiLCJub3JtYWxpemVkX2ZpZWxkIjpudWxsLCJub3JtYWxpemVkX3NoYTI1NiI6bnVsbCwibm9ybWFsaXplZF9zdGFydCI6bnVsbCwibm9ybWFsaXplZF9zdG9wIjpudWxsLCJwYXJzZXJfdmVyc2lvbiI6ImFyY2hpdnVtX3N0cnVjdHVyZS52Mi9td3BhcnNlcmZyb21oZWxsLTAuNy4yL2JlYXV0aWZ1bHNvdXAtaHRtbC5wYXJzZXIiLCJyYXdfc2hhMjU2IjoiNmJmOWZhOGZjMjIwZDI0YzE5MjI5NTI5MDgxNDYwYWNlYWQ3NDkwZDkxNzAxOTNiNTQzZTgxNTkwYWU4MzQzMCIsInN0YXJ0IjoxMjIsInN0b3AiOjEzN31dLCJyZXZpc2lvbl9pZCI6bnVsbCwic3RhcnQiOjcsInN0b3AiOjEzLCJ0YXJnZXRfdGl0bGUiOiJCZXRhIn1dLCJsaXN0X2RlcHRoIjpudWxsLCJsaXN0X2lkIjpudWxsLCJvcmlnaW5zIjpbeyJsb2NhdG9yIjoiJCIsImxvY2F0b3Jfa2luZCI6Indpa2l0ZXh0Iiwibm9ybWFsaXplZF9maWVsZCI6bnVsbCwibm9ybWFsaXplZF9zaGEyNTYiOm51bGwsIm5vcm1hbGl6ZWRfc3RhcnQiOm51bGwsIm5vcm1hbGl6ZWRfc3RvcCI6bnVsbCwicGFyc2VyX3ZlcnNpb24iOiJhcmNoaXZ1bV9zdHJ1Y3R1cmUudjIvbXdwYXJzZXJmcm9taGVsbC0wLjcuMi9iZWF1dGlmdWxzb3VwLWh0bWwucGFyc2VyIiwicmF3X3NoYTI1NiI6IjZiZjlmYThmYzIyMGQyNGMxOTIyOTUyOTA4MTQ2MGFjZWFkNzQ5MGQ5MTcwMTkzYjU0M2U4MTU5MGFlODM0MzAiLCJzdGFydCI6MTE1LCJzdG9wIjoxNDR9XSwic2VjdGlvbl9pZCI6bnVsbCwidGFibGUiOm51bGwsInRleHQiOiJTZWNvbmQgc291cmNlLiJ9XSwiY2F0ZWdvcmllcyI6W10sImNvbnRlbnRfc3RhdHVzIjoicGFydGlhbCIsImNvbnRleHRfZWRnZXMiOlt7ImNvbnRleHRfaWQiOiJjb250ZXh0OjAiLCJvcmlnaW5zIjpbXSwicmVsYXRpb24iOiJhcHBsaWVzIiwic3ViamVjdCI6eyJzdGFydCI6bnVsbCwic3RvcCI6bnVsbCwidGFyZ2V0X2lkIjoiYmxvY2s6MCIsInRhcmdldF9raW5kIjoiYmxvY2sifX0seyJjb250ZXh0X2lkIjoiY29udGV4dDowIiwib3JpZ2lucyI6W10sInJlbGF0aW9uIjoiYXBwbGllcyIsInN1YmplY3QiOnsic3RhcnQiOm51bGwsInN0b3AiOm51bGwsInRhcmdldF9pZCI6ImJsb2NrOjEiLCJ0YXJnZXRfa2luZCI6ImJsb2NrIn19LHsiY29udGV4dF9pZCI6ImNvbnRleHQ6MSIsIm9yaWdpbnMiOltdLCJyZWxhdGlvbiI6ImFwcGxpZXMiLCJzdWJqZWN0Ijp7InN0YXJ0IjpudWxsLCJzdG9wIjpudWxsLCJ0YXJnZXRfaWQiOiJibG9jazoyIiwidGFyZ2V0X2tpbmQiOiJibG9jayJ9fSx7ImNvbnRleHRfaWQiOiJjb250ZXh0OjEiLCJvcmlnaW5zIjpbXSwicmVsYXRpb24iOiJhcHBsaWVzIiwic3ViamVjdCI6eyJzdGFydCI6bnVsbCwic3RvcCI6bnVsbCwidGFyZ2V0X2lkIjoiYmxvY2s6MyIsInRhcmdldF9raW5kIjoiYmxvY2sifX1dLCJjb250ZXh0X3dhcm5pbmdzIjpbIlJhdyByZXZpc2lvbiB3aWtpdGV4dCBpcyBub3QgcmVuZGVyZWQgSFRNTDsgdGVtcGxhdGUgaW52b2NhdGlvbnMgYW5kIGFyZ3VtZW50cyByZW1haW4gdW5leHBhbmRlZC4iLCJUZW1wbGF0ZS1nZW5lcmF0ZWQgZmllbGRzLCBjYXRlZ29yaWVzLCBsaW5rcywgbm90aWNlcyBhbmQgY29uZGl0aW9uYWwgY29udGV4dCBhcmUgdW5rbm93bjsgbWF0ZXJpYWwgdXNlcyBkZXBlbmRpbmcgb24gdGhlbSByZW1haW4gdW5yZXNvbHZlZC4iXSwiY29udGV4dHMiOlt7ImlkIjoiY29udGV4dDowIiwia2luZCI6InNvdXJjZV9yZWZlcmVuY2UiLCJvcmlnaW5zIjpbeyJsb2NhdG9yIjoiJCIsImxvY2F0b3Jfa2luZCI6Indpa2l0ZXh0Iiwibm9ybWFsaXplZF9maWVsZCI6bnVsbCwibm9ybWFsaXplZF9zaGEyNTYiOm51bGwsIm5vcm1hbGl6ZWRfc3RhcnQiOm51bGwsIm5vcm1hbGl6ZWRfc3RvcCI6bnVsbCwicGFyc2VyX3ZlcnNpb24iOiJhcmNoaXZ1bV9zdHJ1Y3R1cmUudjIvbXdwYXJzZXJmcm9taGVsbC0wLjcuMi9iZWF1dGlmdWxzb3VwLWh0bWwucGFyc2VyIiwicmF3X3NoYTI1NiI6IjZiZjlmYThmYzIyMGQyNGMxOTIyOTUyOTA4MTQ2MGFjZWFkNzQ5MGQ5MTcwMTkzYjU0M2U4MTU5MGFlODM0MzAiLCJzdGFydCI6MTEsInN0b3AiOjcwfV0sInNjb3BlIjpbeyJzdGFydCI6bnVsbCwic3RvcCI6bnVsbCwidGFyZ2V0X2lkIjoiYmxvY2s6MCIsInRhcmdldF9raW5kIjoiYmxvY2sifSx7InN0YXJ0IjpudWxsLCJzdG9wIjpudWxsLCJ0YXJnZXRfaWQiOiJibG9jazoxIiwidGFyZ2V0X2tpbmQiOiJibG9jayJ9XSwidGV4dCI6InNhbWUifSx7ImlkIjoiY29udGV4dDoxIiwia2luZCI6InNvdXJjZV9yZWZlcmVuY2UiLCJvcmlnaW5zIjpbeyJsb2NhdG9yIjoiJCIsImxvY2F0b3Jfa2luZCI6Indpa2l0ZXh0Iiwibm9ybWFsaXplZF9maWVsZCI6bnVsbCwibm9ybWFsaXplZF9zaGEyNTYiOm51bGwsIm5vcm1hbGl6ZWRfc3RhcnQiOm51bGwsIm5vcm1hbGl6ZWRfc3RvcCI6bnVsbCwicGFyc2VyX3ZlcnNpb24iOiJhcmNoaXZ1bV9zdHJ1Y3R1cmUudjIvbXdwYXJzZXJmcm9taGVsbC0wLjcuMi9iZWF1dGlmdWxzb3VwLWh0bWwucGFyc2VyIiwicmF3X3NoYTI1NiI6IjZiZjlmYThmYzIyMGQyNGMxOTIyOTUyOTA4MTQ2MGFjZWFkNzQ5MGQ5MTcwMTkzYjU0M2U4MTU5MGFlODM0MzAiLCJzdGFydCI6ODUsInN0b3AiOjE0NH1dLCJzY29wZSI6W3sic3RhcnQiOm51bGwsInN0b3AiOm51bGwsInRhcmdldF9pZCI6ImJsb2NrOjIiLCJ0YXJnZXRfa2luZCI6ImJsb2NrIn0seyJzdGFydCI6bnVsbCwic3RvcCI6bnVsbCwidGFyZ2V0X2lkIjoiYmxvY2s6MyIsInRhcmdldF9raW5kIjoiYmxvY2sifV0sInRleHQiOiJzYW1lIn1dLCJmaWVsZHMiOltdLCJoZWFkaW5ncyI6W10sImlkZW50aXR5Ijp7ImFsaWFzZXMiOltdLCJjYW5vbmljYWxfdGl0bGUiOiJGaWN0aW9uYWwgcmVmZXJlbmNlIGF1ZGl0IiwiY2Fub25pY2FsX3VybCI6Imh0dHBzOi8vd2FyY3JhZnQud2lraS5nZy93aWtpL0ZpY3Rpb25hbF9yZWZlcmVuY2VfYXVkaXQiLCJsYW5ndWFnZSI6ImVuIiwibGVnYWN5X3JldmlzaW9uX2lkIjpudWxsLCJsZWdhY3lfc291cmNlX2lkIjpudWxsLCJwYWdlX2lkIjoxMDAxLCJyZXZpc2lvbl9pZCI6MjAwMiwicmV2aXNpb25fc2hhMSI6bnVsbCwicmV2aXNpb25fdGltZXN0YW1wIjpudWxsLCJ3aWtpX2lkIjoid2FyY3JhZnQtZW4ifSwibWlzc2luZ19jYXBhYmlsaXRpZXMiOlsidGVtcGxhdGVfZXhwYW5zaW9uIiwicmVuZGVyZWRfY29uZGl0aW9uYWxfY29udGV4dCIsInRlbXBsYXRlX2dlbmVyYXRlZF9jYXRlZ29yaWVzX2FuZF9saW5rcyJdLCJub3JtYWxpemF0aW9uX3ZlcnNpb24iOiJzb3VyY2Vfbm9ybWFsaXphdGlvbi52MSIsInBhcnNlcl92ZXJzaW9uIjoiYXJjaGl2dW1fc3RydWN0dXJlLnYyL213cGFyc2VyZnJvbWhlbGwtMC43LjIvYmVhdXRpZnVsc291cC1odG1sLnBhcnNlciIsInJhd19vYmplY3RfcmVmcyI6WyI2YmY5ZmE4ZmMyMjBkMjRjMTkyMjk1MjkwODE0NjBhY2VhZDc0OTBkOTE3MDE5M2I1NDNlODE1OTBhZTgzNDMwIl0sInJlZmVyZW5jZXMiOlt7ImlkIjoicmVmZXJlbmNlOjAiLCJsYWJlbCI6IkZpcnN0IHNvdXJjZS4iLCJvcmlnaW5zIjpbeyJsb2NhdG9yIjoiJCIsImxvY2F0b3Jfa2luZCI6Indpa2l0ZXh0Iiwibm9ybWFsaXplZF9maWVsZCI6bnVsbCwibm9ybWFsaXplZF9zaGEyNTYiOm51bGwsIm5vcm1hbGl6ZWRfc3RhcnQiOm51bGwsIm5vcm1hbGl6ZWRfc3RvcCI6bnVsbCwicGFyc2VyX3ZlcnNpb24iOiJhcmNoaXZ1bV9zdHJ1Y3R1cmUudjIvbXdwYXJzZXJmcm9taGVsbC0wLjcuMi9iZWF1dGlmdWxzb3VwLWh0bWwucGFyc2VyIiwicmF3X3NoYTI1NiI6IjZiZjlmYThmYzIyMGQyNGMxOTIyOTUyOTA4MTQ2MGFjZWFkNzQ5MGQ5MTcwMTkzYjU0M2U4MTU5MGFlODM0MzAiLCJzdGFydCI6MTEsInN0b3AiOjcwfV0sInRhcmdldHMiOlsic2FtZSIsImJsb2NrOjMiXSwidGV4dCI6IkZpcnN0IHNvdXJjZS4ifSx7ImlkIjoicmVmZXJlbmNlOjEiLCJsYWJlbCI6IlNlY29uZCBzb3VyY2UuIiwib3JpZ2lucyI6W3sibG9jYXRvciI6IiQiLCJsb2NhdG9yX2tpbmQiOiJ3aWtpdGV4dCIsIm5vcm1hbGl6ZWRfZmllbGQiOm51bGwsIm5vcm1hbGl6ZWRfc2hhMjU2IjpudWxsLCJub3JtYWxpemVkX3N0YXJ0IjpudWxsLCJub3JtYWxpemVkX3N0b3AiOm51bGwsInBhcnNlcl92ZXJzaW9uIjoiYXJjaGl2dW1fc3RydWN0dXJlLnYyL213cGFyc2VyZnJvbWhlbGwtMC43LjIvYmVhdXRpZnVsc291cC1odG1sLnBhcnNlciIsInJhd19zaGEyNTYiOiI2YmY5ZmE4ZmMyMjBkMjRjMTkyMjk1MjkwODE0NjBhY2VhZDc0OTBkOTE3MDE5M2I1NDNlODE1OTBhZTgzNDMwIiwic3RhcnQiOjg1LCJzdG9wIjoxNDR9XSwidGFyZ2V0cyI6WyJzYW1lIiwiYmxvY2s6MyJdLCJ0ZXh0IjoiU2Vjb25kIHNvdXJjZS4ifV0sInNjaGVtYV92ZXJzaW9uIjoic291cmNlX2NhcHR1cmUudjEiLCJ2ZXJzaW9uX21hcmtlcnMiOltdfQ==",
+        "objects/raw/6b/6bf9fa8fc220d24c19229529081460acead7490d9170193b543e81590ae83430.bin": "Rmlyc3QgY2xhaW08cmVmIG5hbWU9InNhbWUiIGdyb3VwPSJub3RlIj5GaXJzdCBbW0FscGhhfHNvdXJjZV1dLjwvcmVmPi4KClNlY29uZCBjbGFpbTxyZWYgbmFtZT0ic2FtZSIgZ3JvdXA9ImNpdGUiPlNlY29uZCBbW0JldGF8c291cmNlXV0uPC9yZWY+Lg==",
+        "objects/views/77/7733d0ddad205a66e01934d46541dc902cdffbb479933922a4463c15f950282c.json": "eyJjYXB0dXJlX2RpZ2VzdHMiOlsiMGMzZjg1ZmE4ODg2OTg2MTRiYTIxZDc0OTVhYWQ5NzBhODk5MDM2NjUwNzQ5NDU4NzIxMmEwMzc1YzgxMjZjZiJdLCJpbnRlcnByZXRhdGlvbl9wb2xpY3lfdmVyc2lvbiI6InNvdXJjZV9pbnRlcnByZXRhdGlvbi52MSIsImxlZ2FjeV9yZXNvbHZlcnMiOltdLCJwYXJzZXJfcG9saWN5X3ZlcnNpb24iOiJzb3VyY2VfcmVhZGVyLnYxIiwic2NoZW1hX3ZlcnNpb24iOiJzb3VyY2Vfdmlldy52MSJ9",
+        "policy.json": "eyJhY3F1aXNpdGlvbl9tb2RlIjoicmV2aXNpb25fd2lraXRleHQiLCJiYXNlX3ZpZXciOiI3NzMzZDBkZGFkMjA1YTY2ZTAxOTM0ZDQ2NTQxZGM5MDJjZGZmYmI0Nzk5MzM5MjJhNDQ2M2MxNWY5NTAyODJjIiwiYmluZGluZ3MiOnt9LCJkZWFkbGluZSI6bnVsbCwiZ3VpZGVfc291cmNlX29ic2VydmF0aW9ucyI6Imd1aWRlX3NvdXJjZV9vYnNlcnZhdGlvbnMudjEiLCJsaXZlIjpmYWxzZSwibWF4X2FjdGlvbnMiOjIwMCwibWF4X3NvdXJjZV9hdHRlbXB0cyI6NTAsInJlYWRfY2FwIjo2MDAwLCJ3aWtpX2lkIjoid2FyY3JhZnQtZW4iLCJ3aWtpX29yaWdpbiI6Imh0dHBzOi8vd2FyY3JhZnQud2lraS5nZyJ9Cg==",
+        "results/frozen-context.json": "eyJhZnRlcl92aWV3IjoiNzczM2QwZGRhZDIwNWE2NmUwMTkzNGQ0NjU0MWRjOTAyY2RmZmJiNDc5OTMzOTIyYTQ0NjNjMTVmOTUwMjgyYyIsImJlZm9yZV9yZWdpc3RyeSI6IjQ5YzU3MmYyOWYxMjYwMzY1Y2MyNjA3MGU2MWQwOTljMDlmMmZmNDlhYmI3YWNiNmNiZmViNjA1MTlhOWRhNjkiLCJiZWZvcmVfdmlldyI6Ijc3MzNkMGRkYWQyMDVhNjZlMDE5MzRkNDY1NDFkYzkwMmNkZmZiYjQ3OTkzMzkyMmE0NDYzYzE1Zjk1MDI4MmMiLCJjYW5kaWRhdGVzIjp7fSwiZWZmZWN0c19oYXNoIjoiNWFjMTBmYTMwZDc3NTNlZTFlZGM0NWE1NGI2ZTU2Zjk1YTY1YmM1ZGJkZTRjYmEzMmRkNTBlZTFlOTU0OTZlNyIsImZpbmdlcnByaW50IjoiNzZkNzAzNWJjMTZlYWI5YzcyMjU2NjdjMjI2MzA3MmFjYzc5ZGY5YTdlYzczNmI2NjhjMDc1MzFjNmM0OGU3MSIsImlzc3VlZF9yZWNvcmRzIjp7ImV2LTVlYTJlNGQxZDMwMCI6eyJibG9ja19jb3VudCI6MSwiYmxvY2tfaWRzIjpbImJsb2NrOjMiXSwiY29udGV4dF9oYW5kbGUiOiJjdHgtZWRiMTIzMDc3MDA2IiwiY29udGV4dF9oYW5kbGVzIjpbXSwiZG9jdW1lbnRfaWQiOiJkb2MtMGMzZjg1ZmE4ODg2IiwiZW5kIjoxNCwiZXZpZGVuY2VfaWQiOiJldi01ZWEyZTRkMWQzMDAiLCJoZWFkaW5ncyI6W10sImtpbmQiOiJzb3VyY2VfcmVmZXJlbmNlIiwibGlua3MiOlt7ImtpbmQiOiJpbmxpbmUiLCJ0ZXh0Ijoic291cmNlIiwidXJsIjoiaHR0cHM6Ly93YXJjcmFmdC53aWtpLmdnL3dpa2kvQmV0YSJ9XSwibGlua3NfY29tcGxldGUiOnRydWUsIm1lbWJlcl9saXN0X2NvbXBsZXRlIjp0cnVlLCJwaGFzZSI6W10sInBvaW50ZXIiOm51bGwsInBvaW50ZXJfc3RhdHVzIjoiY29udGV4dF9vbmx5Iiwic3RhcnQiOjAsInRhcmdldHMiOlsic2FtZSIsImJsb2NrOjMiXSwidGV4dCI6IlNlY29uZCBzb3VyY2UuIiwidW5hdmFpbGFibGUiOmZhbHNlLCJ1cmwiOiJodHRwczovL3dhcmNyYWZ0Lndpa2kuZ2cvd2lraS9GaWN0aW9uYWxfcmVmZXJlbmNlX2F1ZGl0In19LCJyZWdpc3RyeV9zdGF0ZSI6eyJlbnRyaWVzIjpbXSwic2NoZW1hX3ZlcnNpb24iOiJlbnRpdHlfcmVnaXN0cnkudjEifSwicmVxdWVzdCI6eyJhcmd1bWVudHMiOnsiaGFuZGxlIjoiY3R4LWVkYjEyMzA3NzAwNiIsIm1heF9jaGFycyI6NjAwMCwic3RhcnQiOjB9LCJuYW1lIjoicmVhZF9jb250ZXh0IiwicGVybWlzc2lvbl9lcnJvciI6bnVsbCwicm9sZSI6InNvdXJjZS1yZXNlYXJjaCJ9LCJyZXN1bHQiOnsibmV4dF9zdGFydCI6bnVsbCwibm90ZSI6Ik9yaWdpbmFsIHNhdmVkIGNvbnRleHQ7IG9wZW4gaXRzIGJsb2NrIElEcyBmb3IgYW4gZXhhY3Qgc291cmNlIHBhc3NhZ2UuIiwidW5pdHMiOlt7ImJsb2NrX2NvdW50IjoxLCJibG9ja19pZHMiOlsiYmxvY2s6MyJdLCJjb250ZXh0X2hhbmRsZSI6ImN0eC1lZGIxMjMwNzcwMDYiLCJjb250ZXh0X2hhbmRsZXMiOltdLCJkb2N1bWVudF9pZCI6ImRvYy0wYzNmODVmYTg4ODYiLCJlbmQiOjE0LCJldmlkZW5jZV9pZCI6ImV2LTVlYTJlNGQxZDMwMCIsImhlYWRpbmdzIjpbXSwia2luZCI6InNvdXJjZV9yZWZlcmVuY2UiLCJsaW5rcyI6W3sia2luZCI6ImlubGluZSIsInRleHQiOiJzb3VyY2UiLCJ1cmwiOiJodHRwczovL3dhcmNyYWZ0Lndpa2kuZ2cvd2lraS9CZXRhIn1dLCJsaW5rc19jb21wbGV0ZSI6dHJ1ZSwibWVtYmVyX2xpc3RfY29tcGxldGUiOnRydWUsInBoYXNlIjpbXSwicG9pbnRlcl9zdGF0dXMiOiJjb250ZXh0X29ubHkiLCJzdGFydCI6MCwidGFyZ2V0cyI6WyJzYW1lIiwiYmxvY2s6MyJdLCJ0ZXh0IjoiU2Vjb25kIHNvdXJjZS4iLCJ1bmF2YWlsYWJsZSI6ZmFsc2UsInVybCI6Imh0dHBzOi8vd2FyY3JhZnQud2lraS5nZy93aWtpL0ZpY3Rpb25hbF9yZWZlcmVuY2VfYXVkaXQifV0sInVucmVhZCI6MH0sInJlc3VsdF9oYXNoIjoiZWQ5MmNjZDdiOWE3Y2QxYzlhNTc1N2Q2N2E3YmI1ZDBmMTRkNGNkNGQ4ZThlM2RlOGE0NjRmYTYwMTcxYTUxYiIsInNjaGVtYV92ZXJzaW9uIjoic291cmNlX3Rvb2xfcmVzdWx0LnYxIiwic3RhdHVzIjoiY29tcGxldGVkIn0K",
+        "results/frozen-source.json": "eyJhZnRlcl92aWV3IjoiNzczM2QwZGRhZDIwNWE2NmUwMTkzNGQ0NjU0MWRjOTAyY2RmZmJiNDc5OTMzOTIyYTQ0NjNjMTVmOTUwMjgyYyIsImJlZm9yZV9yZWdpc3RyeSI6IjQ5YzU3MmYyOWYxMjYwMzY1Y2MyNjA3MGU2MWQwOTljMDlmMmZmNDlhYmI3YWNiNmNiZmViNjA1MTlhOWRhNjkiLCJiZWZvcmVfdmlldyI6Ijc3MzNkMGRkYWQyMDVhNjZlMDE5MzRkNDY1NDFkYzkwMmNkZmZiYjQ3OTkzMzkyMmE0NDYzYzE1Zjk1MDI4MmMiLCJjYW5kaWRhdGVzIjp7fSwiZWZmZWN0c19oYXNoIjoiMWQ4MGYwZGE0OTdmNmIxN2VhYzI5OWE1ZGRkYmY2MTRjNWJhY2MzM2FkNjdkOTBjMjFlODhjMjZhNTE0ZDYyYiIsImZpbmdlcnByaW50IjoiMDRmOTczNzc0YWI0MDU4Y2NhYzhlODFjMDQwMWRlYTZiNzU1Yjg0MzYxOGQ0MmVkODQyYTM4ZjliMjI3YzYzZSIsImlzc3VlZF9yZWNvcmRzIjp7ImV2LTEyYmMwYjA4ZTVjOSI6eyJibG9ja19pZCI6ImJsb2NrOjAiLCJibG9ja19pbmRleCI6MCwiY29udGVudF9zdGF0dXMiOiJwYXJ0aWFsIiwiY29udGV4dF9oYW5kbGVzIjpbImN0eC1lZGIxMjMwNzcwMDYiXSwiY29udGV4dF9zcGFucyI6W3siY29udGV4dF9oYW5kbGUiOiJjdHgtZWRiMTIzMDc3MDA2IiwiY292ZXJzX2V4Y2VycHQiOnRydWUsImVuZCI6MTIsImtpbmQiOiJzb3VyY2VfcmVmZXJlbmNlIiwic3RhcnQiOjAsInRleHQiOiJzYW1lIiwidGV4dF90cnVuY2F0ZWQiOmZhbHNlfV0sImRvY3VtZW50X2lkIjoiZG9jLTBjM2Y4NWZhODg4NiIsImVuZCI6MTIsImV2aWRlbmNlX2lkIjoiZXYtMTJiYzBiMDhlNWM5IiwiaGVhZGluZ19pZHMiOltdLCJoZWFkaW5ncyI6W10sImtpbmQiOiJwYXJhZ3JhcGgiLCJwaGFzZSI6W10sInBvaW50ZXIiOnsiZXhjZXJwdF9oYXNoIjoic2hhMjU2OjFkYTIxYmNmMGJlOWU4MDExNzM3ZmYzODJhYzU2YTQ5NzI2NWE2ZWNmNWQ1Y2EyOGE5MTc0OWRlZDgzNDc2MjYiLCJsb2NhdG9yIjoiY2FwdHVyZTowYzNmODVmYTg4ODY5ODYxNGJhMjFkNzQ5NWFhZDk3MGE4OTkwMzY2NTA3NDk0NTg3MjEyYTAzNzVjODEyNmNmL2Jsb2NrOjA6MDoxMiIsInJldmlzaW9uX2lkIjoibXc6MjAwMiIsInNvdXJjZV9pZCI6Im13OndhcmNyYWZ0LWVuOjEwMDEifSwicG9pbnRlcl9zdGF0dXMiOiJyZXNvbHZlZCIsInJhd19tYXRjaF9zdGF0dXMiOiJyZXRhaW5lZF9jYXB0dXJlIiwic3RhcnQiOjAsInRhYmxlIjpudWxsLCJ0ZXh0IjoiRmlyc3QgY2xhaW0uIiwidXJsIjoiaHR0cHM6Ly93YXJjcmFmdC53aWtpLmdnL3dpa2kvRmljdGlvbmFsX3JlZmVyZW5jZV9hdWRpdCJ9fSwicmVnaXN0cnlfc3RhdGUiOnsiZW50cmllcyI6W10sInNjaGVtYV92ZXJzaW9uIjoiZW50aXR5X3JlZ2lzdHJ5LnYxIn0sInJlcXVlc3QiOnsiYXJndW1lbnRzIjp7ImRvY3VtZW50X2lkIjoiZG9jLTBjM2Y4NWZhODg4NiIsIm1heF9jaGFycyI6NjAwMCwic2VsZWN0aW9uIjoiYmxvY2s6MCIsInN0YXJ0IjowfSwibmFtZSI6InJlYWRfc291cmNlIiwicGVybWlzc2lvbl9lcnJvciI6bnVsbCwicm9sZSI6InNvdXJjZS1yZXNlYXJjaCJ9LCJyZXN1bHQiOnsiY29udGVudF9zdGF0dXMiOiJwYXJ0aWFsIiwiZG9jdW1lbnRfaWQiOiJkb2MtMGMzZjg1ZmE4ODg2IiwiZmllbGRfaW52ZW50b3J5Ijp7Iml0ZW1zIjpbXSwibmV4dF9zdGFydCI6bnVsbCwicmVzdWx0X2NvbXBsZXRlIjp0cnVlLCJ0b3RhbCI6MH0sImxpbWl0YXRpb25zIjpbIlJhdyByZXZpc2lvbiB3aWtpdGV4dCBpcyBub3QgcmVuZGVyZWQgSFRNTDsgdGVtcGxhdGUgaW52b2NhdGlvbnMgYW5kIGFyZ3VtZW50cyByZW1haW4gdW5leHBhbmRlZC4iLCJUZW1wbGF0ZS1nZW5lcmF0ZWQgZmllbGRzLCBjYXRlZ29yaWVzLCBsaW5rcywgbm90aWNlcyBhbmQgY29uZGl0aW9uYWwgY29udGV4dCBhcmUgdW5rbm93bjsgbWF0ZXJpYWwgdXNlcyBkZXBlbmRpbmcgb24gdGhlbSByZW1haW4gdW5yZXNvbHZlZC4iXSwibWlzc2luZ19jYXBhYmlsaXRpZXMiOlsidGVtcGxhdGVfZXhwYW5zaW9uIiwicmVuZGVyZWRfY29uZGl0aW9uYWxfY29udGV4dCIsInRlbXBsYXRlX2dlbmVyYXRlZF9jYXRlZ29yaWVzX2FuZF9saW5rcyJdLCJuZXh0X3N0YXJ0IjpudWxsLCJ1bml0cyI6W3siYmxvY2tfaWQiOiJibG9jazowIiwiYmxvY2tfaW5kZXgiOjAsImNvbnRlbnRfc3RhdHVzIjoicGFydGlhbCIsImNvbnRleHRfaGFuZGxlcyI6WyJjdHgtZWRiMTIzMDc3MDA2Il0sImNvbnRleHRfc3BhbnMiOlt7ImNvbnRleHRfaGFuZGxlIjoiY3R4LWVkYjEyMzA3NzAwNiIsImNvdmVyc19leGNlcnB0Ijp0cnVlLCJlbmQiOjEyLCJraW5kIjoic291cmNlX3JlZmVyZW5jZSIsInN0YXJ0IjowLCJ0ZXh0Ijoic2FtZSIsInRleHRfdHJ1bmNhdGVkIjpmYWxzZX1dLCJkb2N1bWVudF9pZCI6ImRvYy0wYzNmODVmYTg4ODYiLCJlbmQiOjEyLCJldmlkZW5jZV9pZCI6ImV2LTEyYmMwYjA4ZTVjOSIsImhlYWRpbmdfaWRzIjpbXSwiaGVhZGluZ3MiOltdLCJraW5kIjoicGFyYWdyYXBoIiwicGhhc2UiOltdLCJwb2ludGVyX3N0YXR1cyI6InJlc29sdmVkIiwicmF3X21hdGNoX3N0YXR1cyI6InJldGFpbmVkX2NhcHR1cmUiLCJzdGFydCI6MCwidGFibGUiOm51bGwsInRleHQiOiJGaXJzdCBjbGFpbS4iLCJ1cmwiOiJodHRwczovL3dhcmNyYWZ0Lndpa2kuZ2cvd2lraS9GaWN0aW9uYWxfcmVmZXJlbmNlX2F1ZGl0In1dLCJ1bnJlYWQiOjB9LCJyZXN1bHRfaGFzaCI6ImMzMWRiMzczYzc0YjAzM2Y4ZDVmOWEwZTA5ODE1NjJhYThkNmY2ODUxZjdhYjJjNDRmMjM4MDM5MzdiZmQ0ZWMiLCJzY2hlbWFfdmVyc2lvbiI6InNvdXJjZV90b29sX3Jlc3VsdC52MSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9Cg=="
+      }
+    },
+    "selector_name": {
+      "source": "A claim<ref name='cite:[\"named\",\"note\",\"same\"]'>An old [[Alpha|note]].</ref>.",
+      "capture": {
+        "schema_version": "source_capture.v1",
+        "identity": {
+          "wiki_id": "warcraft-en",
+          "language": "en",
+          "page_id": 1001,
+          "canonical_title": "Fictional reference audit",
+          "canonical_url": "https://warcraft.wiki.gg/wiki/Fictional_reference_audit",
+          "revision_id": 2002,
+          "revision_timestamp": null,
+          "revision_sha1": null,
+          "aliases": [],
+          "legacy_source_id": null,
+          "legacy_revision_id": null
+        },
+        "acquisition_format": "revision_wikitext",
+        "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser",
+        "normalization_version": "source_normalization.v1",
+        "content_status": "partial",
+        "context_warnings": [
+          "Raw revision wikitext is not rendered HTML; template invocations and arguments remain unexpanded.",
+          "Template-generated fields, categories, links, notices and conditional context are unknown; material uses depending on them remain unresolved."
+        ],
+        "missing_capabilities": [
+          "template_expansion",
+          "rendered_conditional_context",
+          "template_generated_categories_and_links"
+        ],
+        "headings": [],
+        "blocks": [
+          {
+            "id": "block:0",
+            "index": 0,
+            "kind": "paragraph",
+            "section_id": null,
+            "text": "A claim.",
+            "links": [],
+            "annotations": [],
+            "table": null,
+            "list_id": null,
+            "list_depth": null,
+            "origins": [
+              {
+                "raw_sha256": "517c61a84587cf4b72f4409c96ae5d328aafb5a619fc6d91619d202ac4ffcb51",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 0,
+                "stop": 77,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ]
+          },
+          {
+            "id": "block:1",
+            "index": 1,
+            "kind": "reference",
+            "section_id": null,
+            "text": "An old note.",
+            "links": [
+              {
+                "anchor_text": "note",
+                "href": "Alpha",
+                "target_title": "Alpha",
+                "fragment": null,
+                "revision_id": null,
+                "kind": "inline",
+                "start": 7,
+                "stop": 11,
+                "origins": [
+                  {
+                    "raw_sha256": "517c61a84587cf4b72f4409c96ae5d328aafb5a619fc6d91619d202ac4ffcb51",
+                    "locator_kind": "wikitext",
+                    "locator": "$",
+                    "start": 55,
+                    "stop": 69,
+                    "normalized_field": null,
+                    "normalized_start": null,
+                    "normalized_stop": null,
+                    "normalized_sha256": null,
+                    "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+                  }
+                ],
+                "canonical_source_id": null
+              }
+            ],
+            "annotations": [],
+            "table": null,
+            "list_id": null,
+            "list_depth": null,
+            "origins": [
+              {
+                "raw_sha256": "517c61a84587cf4b72f4409c96ae5d328aafb5a619fc6d91619d202ac4ffcb51",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 48,
+                "stop": 76,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ]
+          }
+        ],
+        "fields": [],
+        "categories": [],
+        "version_markers": [],
+        "references": [
+          {
+            "id": "reference:0",
+            "label": "An old note.",
+            "text": "An old note.",
+            "targets": [
+              "cite:[\"named\",\"note\",\"same\"]",
+              "block:1"
+            ],
+            "origins": [
+              {
+                "raw_sha256": "517c61a84587cf4b72f4409c96ae5d328aafb5a619fc6d91619d202ac4ffcb51",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 7,
+                "stop": 76,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ]
+          }
+        ],
+        "contexts": [
+          {
+            "id": "context:0",
+            "kind": "source_reference",
+            "text": "cite:[\"named\",\"note\",\"same\"]",
+            "origins": [
+              {
+                "raw_sha256": "517c61a84587cf4b72f4409c96ae5d328aafb5a619fc6d91619d202ac4ffcb51",
+                "locator_kind": "wikitext",
+                "locator": "$",
+                "start": 7,
+                "stop": 76,
+                "normalized_field": null,
+                "normalized_start": null,
+                "normalized_stop": null,
+                "normalized_sha256": null,
+                "parser_version": "archivum_structure.v2/mwparserfromhell-0.7.2/beautifulsoup-html.parser"
+              }
+            ],
+            "scope": [
+              {
+                "target_kind": "block",
+                "target_id": "block:0",
+                "start": null,
+                "stop": null
+              },
+              {
+                "target_kind": "block",
+                "target_id": "block:1",
+                "start": null,
+                "stop": null
+              }
+            ]
+          }
+        ],
+        "context_edges": [
+          {
+            "subject": {
+              "target_kind": "block",
+              "target_id": "block:0",
+              "start": null,
+              "stop": null
+            },
+            "context_id": "context:0",
+            "relation": "applies",
+            "origins": []
+          },
+          {
+            "subject": {
+              "target_kind": "block",
+              "target_id": "block:1",
+              "start": null,
+              "stop": null
+            },
+            "context_id": "context:0",
+            "relation": "applies",
+            "origins": []
+          }
+        ],
+        "raw_object_refs": [
+          "517c61a84587cf4b72f4409c96ae5d328aafb5a619fc6d91619d202ac4ffcb51"
+        ]
+      },
+      "capture_digest": "a3ebdbf334c61fc406ccc82c1d4763f5310d3d67fbc939bb77b48ae85270fa4b",
+      "view": {
+        "schema_version": "source_view.v1",
+        "capture_digests": [
+          "a3ebdbf334c61fc406ccc82c1d4763f5310d3d67fbc939bb77b48ae85270fa4b"
+        ],
+        "parser_policy_version": "source_reader.v1",
+        "interpretation_policy_version": "source_interpretation.v1",
+        "legacy_resolvers": []
+      },
+      "view_digest": "5b2271810f44d8d60de4dd4d2029c4519d48e873da8a802d2acfc93b7f45f3d7",
+      "document": "doc-a3ebdbf334c6",
+      "source_result": {
+        "document_id": "doc-a3ebdbf334c6",
+        "units": [
+          {
+            "block_index": 0,
+            "block_id": "block:0",
+            "text": "A claim.",
+            "headings": [],
+            "heading_ids": [],
+            "kind": "paragraph",
+            "phase": [],
+            "context_handles": [
+              "ctx-3e92fc55a390"
+            ],
+            "raw_match_status": "retained_capture",
+            "table": null,
+            "document_id": "doc-a3ebdbf334c6",
+            "start": 0,
+            "end": 8,
+            "url": "https://warcraft.wiki.gg/wiki/Fictional_reference_audit",
+            "pointer_status": "resolved",
+            "context_spans": [
+              {
+                "context_handle": "ctx-3e92fc55a390",
+                "kind": "source_reference",
+                "text": "cite:[\"named\",\"note\",\"same\"]",
+                "text_truncated": false,
+                "start": 0,
+                "end": 8,
+                "covers_excerpt": true
+              }
+            ],
+            "content_status": "partial",
+            "evidence_id": "ev-d96ff5e59e38"
+          }
+        ],
+        "next_start": null,
+        "unread": 0,
+        "limitations": [
+          "Raw revision wikitext is not rendered HTML; template invocations and arguments remain unexpanded.",
+          "Template-generated fields, categories, links, notices and conditional context are unknown; material uses depending on them remain unresolved."
+        ],
+        "content_status": "partial",
+        "missing_capabilities": [
+          "template_expansion",
+          "rendered_conditional_context",
+          "template_generated_categories_and_links"
+        ],
+        "field_inventory": {
+          "items": [],
+          "total": 0,
+          "next_start": null,
+          "result_complete": true
+        }
+      },
+      "context_result": {
+        "units": [
+          {
+            "document_id": "doc-a3ebdbf334c6",
+            "context_handle": "ctx-3e92fc55a390",
+            "kind": "source_reference",
+            "text": "An old note.",
+            "evidence_id": "ev-2151f01564f3",
+            "start": 0,
+            "end": 12,
+            "pointer_status": "context_only",
+            "context_handles": [],
+            "phase": [],
+            "headings": [],
+            "block_ids": [
+              "block:1"
+            ],
+            "block_count": 1,
+            "member_list_complete": true,
+            "targets": [
+              "cite:[\"named\",\"note\",\"same\"]",
+              "block:1"
+            ],
+            "links": [
+              {
+                "text": "note",
+                "url": "https://warcraft.wiki.gg/wiki/Alpha",
+                "kind": "inline"
+              }
+            ],
+            "links_complete": true,
+            "unavailable": false,
+            "url": "https://warcraft.wiki.gg/wiki/Fictional_reference_audit"
+          }
+        ],
+        "unread": 0,
+        "next_start": null,
+        "note": "Original saved context; open its block IDs for an exact source passage."
+      },
+      "pointer": {
+        "source_id": "mw:warcraft-en:1001",
+        "locator": "capture:a3ebdbf334c61fc406ccc82c1d4763f5310d3d67fbc939bb77b48ae85270fa4b/block:0:0:8",
+        "revision_id": "mw:2002",
+        "excerpt_hash": "sha256:f3fa612a6e04172bd4227beb7b9cf290784d05bc5181e1ddb985ccc01e3aa10c"
+      },
+      "files": {
+        "action-state.json": "eyJhdHRlbXB0cyI6Mn0K",
+        "journal-lock/.research.lock": "MA==",
+        "objects/captures/a3/a3ebdbf334c61fc406ccc82c1d4763f5310d3d67fbc939bb77b48ae85270fa4b.json": "eyJhY3F1aXNpdGlvbl9mb3JtYXQiOiJyZXZpc2lvbl93aWtpdGV4dCIsImJsb2NrcyI6W3siYW5ub3RhdGlvbnMiOltdLCJpZCI6ImJsb2NrOjAiLCJpbmRleCI6MCwia2luZCI6InBhcmFncmFwaCIsImxpbmtzIjpbXSwibGlzdF9kZXB0aCI6bnVsbCwibGlzdF9pZCI6bnVsbCwib3JpZ2lucyI6W3sibG9jYXRvciI6IiQiLCJsb2NhdG9yX2tpbmQiOiJ3aWtpdGV4dCIsIm5vcm1hbGl6ZWRfZmllbGQiOm51bGwsIm5vcm1hbGl6ZWRfc2hhMjU2IjpudWxsLCJub3JtYWxpemVkX3N0YXJ0IjpudWxsLCJub3JtYWxpemVkX3N0b3AiOm51bGwsInBhcnNlcl92ZXJzaW9uIjoiYXJjaGl2dW1fc3RydWN0dXJlLnYyL213cGFyc2VyZnJvbWhlbGwtMC43LjIvYmVhdXRpZnVsc291cC1odG1sLnBhcnNlciIsInJhd19zaGEyNTYiOiI1MTdjNjFhODQ1ODdjZjRiNzJmNDQwOWM5NmFlNWQzMjhhYWZiNWE2MTlmYzZkOTE2MTlkMjAyYWM0ZmZjYjUxIiwic3RhcnQiOjAsInN0b3AiOjc3fV0sInNlY3Rpb25faWQiOm51bGwsInRhYmxlIjpudWxsLCJ0ZXh0IjoiQSBjbGFpbS4ifSx7ImFubm90YXRpb25zIjpbXSwiaWQiOiJibG9jazoxIiwiaW5kZXgiOjEsImtpbmQiOiJyZWZlcmVuY2UiLCJsaW5rcyI6W3siYW5jaG9yX3RleHQiOiJub3RlIiwiY2Fub25pY2FsX3NvdXJjZV9pZCI6bnVsbCwiZnJhZ21lbnQiOm51bGwsImhyZWYiOiJBbHBoYSIsImtpbmQiOiJpbmxpbmUiLCJvcmlnaW5zIjpbeyJsb2NhdG9yIjoiJCIsImxvY2F0b3Jfa2luZCI6Indpa2l0ZXh0Iiwibm9ybWFsaXplZF9maWVsZCI6bnVsbCwibm9ybWFsaXplZF9zaGEyNTYiOm51bGwsIm5vcm1hbGl6ZWRfc3RhcnQiOm51bGwsIm5vcm1hbGl6ZWRfc3RvcCI6bnVsbCwicGFyc2VyX3ZlcnNpb24iOiJhcmNoaXZ1bV9zdHJ1Y3R1cmUudjIvbXdwYXJzZXJmcm9taGVsbC0wLjcuMi9iZWF1dGlmdWxzb3VwLWh0bWwucGFyc2VyIiwicmF3X3NoYTI1NiI6IjUxN2M2MWE4NDU4N2NmNGI3MmY0NDA5Yzk2YWU1ZDMyOGFhZmI1YTYxOWZjNmQ5MTYxOWQyMDJhYzRmZmNiNTEiLCJzdGFydCI6NTUsInN0b3AiOjY5fV0sInJldmlzaW9uX2lkIjpudWxsLCJzdGFydCI6Nywic3RvcCI6MTEsInRhcmdldF90aXRsZSI6IkFscGhhIn1dLCJsaXN0X2RlcHRoIjpudWxsLCJsaXN0X2lkIjpudWxsLCJvcmlnaW5zIjpbeyJsb2NhdG9yIjoiJCIsImxvY2F0b3Jfa2luZCI6Indpa2l0ZXh0Iiwibm9ybWFsaXplZF9maWVsZCI6bnVsbCwibm9ybWFsaXplZF9zaGEyNTYiOm51bGwsIm5vcm1hbGl6ZWRfc3RhcnQiOm51bGwsIm5vcm1hbGl6ZWRfc3RvcCI6bnVsbCwicGFyc2VyX3ZlcnNpb24iOiJhcmNoaXZ1bV9zdHJ1Y3R1cmUudjIvbXdwYXJzZXJmcm9taGVsbC0wLjcuMi9iZWF1dGlmdWxzb3VwLWh0bWwucGFyc2VyIiwicmF3X3NoYTI1NiI6IjUxN2M2MWE4NDU4N2NmNGI3MmY0NDA5Yzk2YWU1ZDMyOGFhZmI1YTYxOWZjNmQ5MTYxOWQyMDJhYzRmZmNiNTEiLCJzdGFydCI6NDgsInN0b3AiOjc2fV0sInNlY3Rpb25faWQiOm51bGwsInRhYmxlIjpudWxsLCJ0ZXh0IjoiQW4gb2xkIG5vdGUuIn1dLCJjYXRlZ29yaWVzIjpbXSwiY29udGVudF9zdGF0dXMiOiJwYXJ0aWFsIiwiY29udGV4dF9lZGdlcyI6W3siY29udGV4dF9pZCI6ImNvbnRleHQ6MCIsIm9yaWdpbnMiOltdLCJyZWxhdGlvbiI6ImFwcGxpZXMiLCJzdWJqZWN0Ijp7InN0YXJ0IjpudWxsLCJzdG9wIjpudWxsLCJ0YXJnZXRfaWQiOiJibG9jazowIiwidGFyZ2V0X2tpbmQiOiJibG9jayJ9fSx7ImNvbnRleHRfaWQiOiJjb250ZXh0OjAiLCJvcmlnaW5zIjpbXSwicmVsYXRpb24iOiJhcHBsaWVzIiwic3ViamVjdCI6eyJzdGFydCI6bnVsbCwic3RvcCI6bnVsbCwidGFyZ2V0X2lkIjoiYmxvY2s6MSIsInRhcmdldF9raW5kIjoiYmxvY2sifX1dLCJjb250ZXh0X3dhcm5pbmdzIjpbIlJhdyByZXZpc2lvbiB3aWtpdGV4dCBpcyBub3QgcmVuZGVyZWQgSFRNTDsgdGVtcGxhdGUgaW52b2NhdGlvbnMgYW5kIGFyZ3VtZW50cyByZW1haW4gdW5leHBhbmRlZC4iLCJUZW1wbGF0ZS1nZW5lcmF0ZWQgZmllbGRzLCBjYXRlZ29yaWVzLCBsaW5rcywgbm90aWNlcyBhbmQgY29uZGl0aW9uYWwgY29udGV4dCBhcmUgdW5rbm93bjsgbWF0ZXJpYWwgdXNlcyBkZXBlbmRpbmcgb24gdGhlbSByZW1haW4gdW5yZXNvbHZlZC4iXSwiY29udGV4dHMiOlt7ImlkIjoiY29udGV4dDowIiwia2luZCI6InNvdXJjZV9yZWZlcmVuY2UiLCJvcmlnaW5zIjpbeyJsb2NhdG9yIjoiJCIsImxvY2F0b3Jfa2luZCI6Indpa2l0ZXh0Iiwibm9ybWFsaXplZF9maWVsZCI6bnVsbCwibm9ybWFsaXplZF9zaGEyNTYiOm51bGwsIm5vcm1hbGl6ZWRfc3RhcnQiOm51bGwsIm5vcm1hbGl6ZWRfc3RvcCI6bnVsbCwicGFyc2VyX3ZlcnNpb24iOiJhcmNoaXZ1bV9zdHJ1Y3R1cmUudjIvbXdwYXJzZXJmcm9taGVsbC0wLjcuMi9iZWF1dGlmdWxzb3VwLWh0bWwucGFyc2VyIiwicmF3X3NoYTI1NiI6IjUxN2M2MWE4NDU4N2NmNGI3MmY0NDA5Yzk2YWU1ZDMyOGFhZmI1YTYxOWZjNmQ5MTYxOWQyMDJhYzRmZmNiNTEiLCJzdGFydCI6Nywic3RvcCI6NzZ9XSwic2NvcGUiOlt7InN0YXJ0IjpudWxsLCJzdG9wIjpudWxsLCJ0YXJnZXRfaWQiOiJibG9jazowIiwidGFyZ2V0X2tpbmQiOiJibG9jayJ9LHsic3RhcnQiOm51bGwsInN0b3AiOm51bGwsInRhcmdldF9pZCI6ImJsb2NrOjEiLCJ0YXJnZXRfa2luZCI6ImJsb2NrIn1dLCJ0ZXh0IjoiY2l0ZTpbXCJuYW1lZFwiLFwibm90ZVwiLFwic2FtZVwiXSJ9XSwiZmllbGRzIjpbXSwiaGVhZGluZ3MiOltdLCJpZGVudGl0eSI6eyJhbGlhc2VzIjpbXSwiY2Fub25pY2FsX3RpdGxlIjoiRmljdGlvbmFsIHJlZmVyZW5jZSBhdWRpdCIsImNhbm9uaWNhbF91cmwiOiJodHRwczovL3dhcmNyYWZ0Lndpa2kuZ2cvd2lraS9GaWN0aW9uYWxfcmVmZXJlbmNlX2F1ZGl0IiwibGFuZ3VhZ2UiOiJlbiIsImxlZ2FjeV9yZXZpc2lvbl9pZCI6bnVsbCwibGVnYWN5X3NvdXJjZV9pZCI6bnVsbCwicGFnZV9pZCI6MTAwMSwicmV2aXNpb25faWQiOjIwMDIsInJldmlzaW9uX3NoYTEiOm51bGwsInJldmlzaW9uX3RpbWVzdGFtcCI6bnVsbCwid2lraV9pZCI6IndhcmNyYWZ0LWVuIn0sIm1pc3NpbmdfY2FwYWJpbGl0aWVzIjpbInRlbXBsYXRlX2V4cGFuc2lvbiIsInJlbmRlcmVkX2NvbmRpdGlvbmFsX2NvbnRleHQiLCJ0ZW1wbGF0ZV9nZW5lcmF0ZWRfY2F0ZWdvcmllc19hbmRfbGlua3MiXSwibm9ybWFsaXphdGlvbl92ZXJzaW9uIjoic291cmNlX25vcm1hbGl6YXRpb24udjEiLCJwYXJzZXJfdmVyc2lvbiI6ImFyY2hpdnVtX3N0cnVjdHVyZS52Mi9td3BhcnNlcmZyb21oZWxsLTAuNy4yL2JlYXV0aWZ1bHNvdXAtaHRtbC5wYXJzZXIiLCJyYXdfb2JqZWN0X3JlZnMiOlsiNTE3YzYxYTg0NTg3Y2Y0YjcyZjQ0MDljOTZhZTVkMzI4YWFmYjVhNjE5ZmM2ZDkxNjE5ZDIwMmFjNGZmY2I1MSJdLCJyZWZlcmVuY2VzIjpbeyJpZCI6InJlZmVyZW5jZTowIiwibGFiZWwiOiJBbiBvbGQgbm90ZS4iLCJvcmlnaW5zIjpbeyJsb2NhdG9yIjoiJCIsImxvY2F0b3Jfa2luZCI6Indpa2l0ZXh0Iiwibm9ybWFsaXplZF9maWVsZCI6bnVsbCwibm9ybWFsaXplZF9zaGEyNTYiOm51bGwsIm5vcm1hbGl6ZWRfc3RhcnQiOm51bGwsIm5vcm1hbGl6ZWRfc3RvcCI6bnVsbCwicGFyc2VyX3ZlcnNpb24iOiJhcmNoaXZ1bV9zdHJ1Y3R1cmUudjIvbXdwYXJzZXJmcm9taGVsbC0wLjcuMi9iZWF1dGlmdWxzb3VwLWh0bWwucGFyc2VyIiwicmF3X3NoYTI1NiI6IjUxN2M2MWE4NDU4N2NmNGI3MmY0NDA5Yzk2YWU1ZDMyOGFhZmI1YTYxOWZjNmQ5MTYxOWQyMDJhYzRmZmNiNTEiLCJzdGFydCI6Nywic3RvcCI6NzZ9XSwidGFyZ2V0cyI6WyJjaXRlOltcIm5hbWVkXCIsXCJub3RlXCIsXCJzYW1lXCJdIiwiYmxvY2s6MSJdLCJ0ZXh0IjoiQW4gb2xkIG5vdGUuIn1dLCJzY2hlbWFfdmVyc2lvbiI6InNvdXJjZV9jYXB0dXJlLnYxIiwidmVyc2lvbl9tYXJrZXJzIjpbXX0=",
+        "objects/raw/51/517c61a84587cf4b72f4409c96ae5d328aafb5a619fc6d91619d202ac4ffcb51.bin": "QSBjbGFpbTxyZWYgbmFtZT0nY2l0ZTpbIm5hbWVkIiwibm90ZSIsInNhbWUiXSc+QW4gb2xkIFtbQWxwaGF8bm90ZV1dLjwvcmVmPi4=",
+        "objects/views/5b/5b2271810f44d8d60de4dd4d2029c4519d48e873da8a802d2acfc93b7f45f3d7.json": "eyJjYXB0dXJlX2RpZ2VzdHMiOlsiYTNlYmRiZjMzNGM2MWZjNDA2Y2NjODJjMWQ0NzYzZjUzMTBkM2Q2N2ZiYzkzOWJiNzdiNDhhZTg1MjcwZmE0YiJdLCJpbnRlcnByZXRhdGlvbl9wb2xpY3lfdmVyc2lvbiI6InNvdXJjZV9pbnRlcnByZXRhdGlvbi52MSIsImxlZ2FjeV9yZXNvbHZlcnMiOltdLCJwYXJzZXJfcG9saWN5X3ZlcnNpb24iOiJzb3VyY2VfcmVhZGVyLnYxIiwic2NoZW1hX3ZlcnNpb24iOiJzb3VyY2Vfdmlldy52MSJ9",
+        "policy.json": "eyJhY3F1aXNpdGlvbl9tb2RlIjoicmV2aXNpb25fd2lraXRleHQiLCJiYXNlX3ZpZXciOiI1YjIyNzE4MTBmNDRkOGQ2MGRlNGRkNGQyMDI5YzQ1MTlkNDhlODczZGE4YTgwMmQyYWNmYzkzYjdmNDVmM2Q3IiwiYmluZGluZ3MiOnt9LCJkZWFkbGluZSI6bnVsbCwiZ3VpZGVfc291cmNlX29ic2VydmF0aW9ucyI6Imd1aWRlX3NvdXJjZV9vYnNlcnZhdGlvbnMudjEiLCJsaXZlIjpmYWxzZSwibWF4X2FjdGlvbnMiOjIwMCwibWF4X3NvdXJjZV9hdHRlbXB0cyI6NTAsInJlYWRfY2FwIjo2MDAwLCJ3aWtpX2lkIjoid2FyY3JhZnQtZW4iLCJ3aWtpX29yaWdpbiI6Imh0dHBzOi8vd2FyY3JhZnQud2lraS5nZyJ9Cg==",
+        "results/frozen-context.json": "eyJhZnRlcl92aWV3IjoiNWIyMjcxODEwZjQ0ZDhkNjBkZTRkZDRkMjAyOWM0NTE5ZDQ4ZTg3M2RhOGE4MDJkMmFjZmM5M2I3ZjQ1ZjNkNyIsImJlZm9yZV9yZWdpc3RyeSI6IjQ5YzU3MmYyOWYxMjYwMzY1Y2MyNjA3MGU2MWQwOTljMDlmMmZmNDlhYmI3YWNiNmNiZmViNjA1MTlhOWRhNjkiLCJiZWZvcmVfdmlldyI6IjViMjI3MTgxMGY0NGQ4ZDYwZGU0ZGQ0ZDIwMjljNDUxOWQ0OGU4NzNkYThhODAyZDJhY2ZjOTNiN2Y0NWYzZDciLCJjYW5kaWRhdGVzIjp7fSwiZWZmZWN0c19oYXNoIjoiNGM4ZTE5OWY5NDdjMGJhM2E2NjgyMzBhMTczMGJmNmJiZjlmYjAzMmYwZmIyOGMxM2EyYzk3ZWQ2YjhiNGMwNSIsImZpbmdlcnByaW50IjoiNmYyZDRkN2NmMmEzYWVhYmNjNzA5NDk4NWEzYjRiNTJlZGJjN2JkZmYwY2I2MzU1NmYwZjhlNzhjYjBkOTJiOSIsImlzc3VlZF9yZWNvcmRzIjp7ImV2LTIxNTFmMDE1NjRmMyI6eyJibG9ja19jb3VudCI6MSwiYmxvY2tfaWRzIjpbImJsb2NrOjEiXSwiY29udGV4dF9oYW5kbGUiOiJjdHgtM2U5MmZjNTVhMzkwIiwiY29udGV4dF9oYW5kbGVzIjpbXSwiZG9jdW1lbnRfaWQiOiJkb2MtYTNlYmRiZjMzNGM2IiwiZW5kIjoxMiwiZXZpZGVuY2VfaWQiOiJldi0yMTUxZjAxNTY0ZjMiLCJoZWFkaW5ncyI6W10sImtpbmQiOiJzb3VyY2VfcmVmZXJlbmNlIiwibGlua3MiOlt7ImtpbmQiOiJpbmxpbmUiLCJ0ZXh0Ijoibm90ZSIsInVybCI6Imh0dHBzOi8vd2FyY3JhZnQud2lraS5nZy93aWtpL0FscGhhIn1dLCJsaW5rc19jb21wbGV0ZSI6dHJ1ZSwibWVtYmVyX2xpc3RfY29tcGxldGUiOnRydWUsInBoYXNlIjpbXSwicG9pbnRlciI6bnVsbCwicG9pbnRlcl9zdGF0dXMiOiJjb250ZXh0X29ubHkiLCJzdGFydCI6MCwidGFyZ2V0cyI6WyJjaXRlOltcIm5hbWVkXCIsXCJub3RlXCIsXCJzYW1lXCJdIiwiYmxvY2s6MSJdLCJ0ZXh0IjoiQW4gb2xkIG5vdGUuIiwidW5hdmFpbGFibGUiOmZhbHNlLCJ1cmwiOiJodHRwczovL3dhcmNyYWZ0Lndpa2kuZ2cvd2lraS9GaWN0aW9uYWxfcmVmZXJlbmNlX2F1ZGl0In19LCJyZWdpc3RyeV9zdGF0ZSI6eyJlbnRyaWVzIjpbXSwic2NoZW1hX3ZlcnNpb24iOiJlbnRpdHlfcmVnaXN0cnkudjEifSwicmVxdWVzdCI6eyJhcmd1bWVudHMiOnsiaGFuZGxlIjoiY3R4LTNlOTJmYzU1YTM5MCIsIm1heF9jaGFycyI6NjAwMCwic3RhcnQiOjB9LCJuYW1lIjoicmVhZF9jb250ZXh0IiwicGVybWlzc2lvbl9lcnJvciI6bnVsbCwicm9sZSI6InNvdXJjZS1yZXNlYXJjaCJ9LCJyZXN1bHQiOnsibmV4dF9zdGFydCI6bnVsbCwibm90ZSI6Ik9yaWdpbmFsIHNhdmVkIGNvbnRleHQ7IG9wZW4gaXRzIGJsb2NrIElEcyBmb3IgYW4gZXhhY3Qgc291cmNlIHBhc3NhZ2UuIiwidW5pdHMiOlt7ImJsb2NrX2NvdW50IjoxLCJibG9ja19pZHMiOlsiYmxvY2s6MSJdLCJjb250ZXh0X2hhbmRsZSI6ImN0eC0zZTkyZmM1NWEzOTAiLCJjb250ZXh0X2hhbmRsZXMiOltdLCJkb2N1bWVudF9pZCI6ImRvYy1hM2ViZGJmMzM0YzYiLCJlbmQiOjEyLCJldmlkZW5jZV9pZCI6ImV2LTIxNTFmMDE1NjRmMyIsImhlYWRpbmdzIjpbXSwia2luZCI6InNvdXJjZV9yZWZlcmVuY2UiLCJsaW5rcyI6W3sia2luZCI6ImlubGluZSIsInRleHQiOiJub3RlIiwidXJsIjoiaHR0cHM6Ly93YXJjcmFmdC53aWtpLmdnL3dpa2kvQWxwaGEifV0sImxpbmtzX2NvbXBsZXRlIjp0cnVlLCJtZW1iZXJfbGlzdF9jb21wbGV0ZSI6dHJ1ZSwicGhhc2UiOltdLCJwb2ludGVyX3N0YXR1cyI6ImNvbnRleHRfb25seSIsInN0YXJ0IjowLCJ0YXJnZXRzIjpbImNpdGU6W1wibmFtZWRcIixcIm5vdGVcIixcInNhbWVcIl0iLCJibG9jazoxIl0sInRleHQiOiJBbiBvbGQgbm90ZS4iLCJ1bmF2YWlsYWJsZSI6ZmFsc2UsInVybCI6Imh0dHBzOi8vd2FyY3JhZnQud2lraS5nZy93aWtpL0ZpY3Rpb25hbF9yZWZlcmVuY2VfYXVkaXQifV0sInVucmVhZCI6MH0sInJlc3VsdF9oYXNoIjoiYmQxYzdkNDY2ZGQxMGMxYmRjMmQxMDk0ZTZlMjRlZjFkZmRiODNjZDU3ZmI3ZDgwNzhhZjUxY2MwYTAwYTI4YSIsInNjaGVtYV92ZXJzaW9uIjoic291cmNlX3Rvb2xfcmVzdWx0LnYxIiwic3RhdHVzIjoiY29tcGxldGVkIn0K",
+        "results/frozen-source.json": "eyJhZnRlcl92aWV3IjoiNWIyMjcxODEwZjQ0ZDhkNjBkZTRkZDRkMjAyOWM0NTE5ZDQ4ZTg3M2RhOGE4MDJkMmFjZmM5M2I3ZjQ1ZjNkNyIsImJlZm9yZV9yZWdpc3RyeSI6IjQ5YzU3MmYyOWYxMjYwMzY1Y2MyNjA3MGU2MWQwOTljMDlmMmZmNDlhYmI3YWNiNmNiZmViNjA1MTlhOWRhNjkiLCJiZWZvcmVfdmlldyI6IjViMjI3MTgxMGY0NGQ4ZDYwZGU0ZGQ0ZDIwMjljNDUxOWQ0OGU4NzNkYThhODAyZDJhY2ZjOTNiN2Y0NWYzZDciLCJjYW5kaWRhdGVzIjp7fSwiZWZmZWN0c19oYXNoIjoiZjIwYTY4MmRmNGM1OTljZWZmZjAwNmQwYjIzZGYwYzJlZjMzYTRjODdkNGNkMTVmM2M2ZWIyMTUwZDAyMTdlOSIsImZpbmdlcnByaW50IjoiZGNiNWU5NDkxOGQxN2MzMGVlOGM5ZDQ2NzA0NDA3ZjFiZDY1N2NkMWVmODUzMjExNzBkNDU5MjBlMTJkYzEzMyIsImlzc3VlZF9yZWNvcmRzIjp7ImV2LWQ5NmZmNWU1OWUzOCI6eyJibG9ja19pZCI6ImJsb2NrOjAiLCJibG9ja19pbmRleCI6MCwiY29udGVudF9zdGF0dXMiOiJwYXJ0aWFsIiwiY29udGV4dF9oYW5kbGVzIjpbImN0eC0zZTkyZmM1NWEzOTAiXSwiY29udGV4dF9zcGFucyI6W3siY29udGV4dF9oYW5kbGUiOiJjdHgtM2U5MmZjNTVhMzkwIiwiY292ZXJzX2V4Y2VycHQiOnRydWUsImVuZCI6OCwia2luZCI6InNvdXJjZV9yZWZlcmVuY2UiLCJzdGFydCI6MCwidGV4dCI6ImNpdGU6W1wibmFtZWRcIixcIm5vdGVcIixcInNhbWVcIl0iLCJ0ZXh0X3RydW5jYXRlZCI6ZmFsc2V9XSwiZG9jdW1lbnRfaWQiOiJkb2MtYTNlYmRiZjMzNGM2IiwiZW5kIjo4LCJldmlkZW5jZV9pZCI6ImV2LWQ5NmZmNWU1OWUzOCIsImhlYWRpbmdfaWRzIjpbXSwiaGVhZGluZ3MiOltdLCJraW5kIjoicGFyYWdyYXBoIiwicGhhc2UiOltdLCJwb2ludGVyIjp7ImV4Y2VycHRfaGFzaCI6InNoYTI1NjpmM2ZhNjEyYTZlMDQxNzJiZDQyMjdiZWI3YjljZjI5MDc4NGQwNWJjNTE4MWUxZGRiOTg1Y2NjMDFlM2FhMTBjIiwibG9jYXRvciI6ImNhcHR1cmU6YTNlYmRiZjMzNGM2MWZjNDA2Y2NjODJjMWQ0NzYzZjUzMTBkM2Q2N2ZiYzkzOWJiNzdiNDhhZTg1MjcwZmE0Yi9ibG9jazowOjA6OCIsInJldmlzaW9uX2lkIjoibXc6MjAwMiIsInNvdXJjZV9pZCI6Im13OndhcmNyYWZ0LWVuOjEwMDEifSwicG9pbnRlcl9zdGF0dXMiOiJyZXNvbHZlZCIsInJhd19tYXRjaF9zdGF0dXMiOiJyZXRhaW5lZF9jYXB0dXJlIiwic3RhcnQiOjAsInRhYmxlIjpudWxsLCJ0ZXh0IjoiQSBjbGFpbS4iLCJ1cmwiOiJodHRwczovL3dhcmNyYWZ0Lndpa2kuZ2cvd2lraS9GaWN0aW9uYWxfcmVmZXJlbmNlX2F1ZGl0In19LCJyZWdpc3RyeV9zdGF0ZSI6eyJlbnRyaWVzIjpbXSwic2NoZW1hX3ZlcnNpb24iOiJlbnRpdHlfcmVnaXN0cnkudjEifSwicmVxdWVzdCI6eyJhcmd1bWVudHMiOnsiZG9jdW1lbnRfaWQiOiJkb2MtYTNlYmRiZjMzNGM2IiwibWF4X2NoYXJzIjo2MDAwLCJzZWxlY3Rpb24iOiJibG9jazowIiwic3RhcnQiOjB9LCJuYW1lIjoicmVhZF9zb3VyY2UiLCJwZXJtaXNzaW9uX2Vycm9yIjpudWxsLCJyb2xlIjoic291cmNlLXJlc2VhcmNoIn0sInJlc3VsdCI6eyJjb250ZW50X3N0YXR1cyI6InBhcnRpYWwiLCJkb2N1bWVudF9pZCI6ImRvYy1hM2ViZGJmMzM0YzYiLCJmaWVsZF9pbnZlbnRvcnkiOnsiaXRlbXMiOltdLCJuZXh0X3N0YXJ0IjpudWxsLCJyZXN1bHRfY29tcGxldGUiOnRydWUsInRvdGFsIjowfSwibGltaXRhdGlvbnMiOlsiUmF3IHJldmlzaW9uIHdpa2l0ZXh0IGlzIG5vdCByZW5kZXJlZCBIVE1MOyB0ZW1wbGF0ZSBpbnZvY2F0aW9ucyBhbmQgYXJndW1lbnRzIHJlbWFpbiB1bmV4cGFuZGVkLiIsIlRlbXBsYXRlLWdlbmVyYXRlZCBmaWVsZHMsIGNhdGVnb3JpZXMsIGxpbmtzLCBub3RpY2VzIGFuZCBjb25kaXRpb25hbCBjb250ZXh0IGFyZSB1bmtub3duOyBtYXRlcmlhbCB1c2VzIGRlcGVuZGluZyBvbiB0aGVtIHJlbWFpbiB1bnJlc29sdmVkLiJdLCJtaXNzaW5nX2NhcGFiaWxpdGllcyI6WyJ0ZW1wbGF0ZV9leHBhbnNpb24iLCJyZW5kZXJlZF9jb25kaXRpb25hbF9jb250ZXh0IiwidGVtcGxhdGVfZ2VuZXJhdGVkX2NhdGVnb3JpZXNfYW5kX2xpbmtzIl0sIm5leHRfc3RhcnQiOm51bGwsInVuaXRzIjpbeyJibG9ja19pZCI6ImJsb2NrOjAiLCJibG9ja19pbmRleCI6MCwiY29udGVudF9zdGF0dXMiOiJwYXJ0aWFsIiwiY29udGV4dF9oYW5kbGVzIjpbImN0eC0zZTkyZmM1NWEzOTAiXSwiY29udGV4dF9zcGFucyI6W3siY29udGV4dF9oYW5kbGUiOiJjdHgtM2U5MmZjNTVhMzkwIiwiY292ZXJzX2V4Y2VycHQiOnRydWUsImVuZCI6OCwia2luZCI6InNvdXJjZV9yZWZlcmVuY2UiLCJzdGFydCI6MCwidGV4dCI6ImNpdGU6W1wibmFtZWRcIixcIm5vdGVcIixcInNhbWVcIl0iLCJ0ZXh0X3RydW5jYXRlZCI6ZmFsc2V9XSwiZG9jdW1lbnRfaWQiOiJkb2MtYTNlYmRiZjMzNGM2IiwiZW5kIjo4LCJldmlkZW5jZV9pZCI6ImV2LWQ5NmZmNWU1OWUzOCIsImhlYWRpbmdfaWRzIjpbXSwiaGVhZGluZ3MiOltdLCJraW5kIjoicGFyYWdyYXBoIiwicGhhc2UiOltdLCJwb2ludGVyX3N0YXR1cyI6InJlc29sdmVkIiwicmF3X21hdGNoX3N0YXR1cyI6InJldGFpbmVkX2NhcHR1cmUiLCJzdGFydCI6MCwidGFibGUiOm51bGwsInRleHQiOiJBIGNsYWltLiIsInVybCI6Imh0dHBzOi8vd2FyY3JhZnQud2lraS5nZy93aWtpL0ZpY3Rpb25hbF9yZWZlcmVuY2VfYXVkaXQifV0sInVucmVhZCI6MH0sInJlc3VsdF9oYXNoIjoiN2M5YTg0MzljYzYzYjJiZmVjMjU0NWZmY2FhMTgzOTYwZWFkYzQ5NzcwNzRlNjEyMmI0NjA3MTZiNGJkOGNkYiIsInNjaGVtYV92ZXJzaW9uIjoic291cmNlX3Rvb2xfcmVzdWx0LnYxIiwic3RhdHVzIjoiY29tcGxldGVkIn0K"
+      }
+    }
+  }
+}

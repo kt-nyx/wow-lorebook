@@ -30,9 +30,9 @@ def test_heading_is_generic_keeps_thematic_titles() -> None:
         assert not _heading_is_generic(thematic), thematic
 
 
-def test_relabel_is_noop_without_openai(monkeypatch) -> None:
+def test_relabel_is_noop_without_codex(monkeypatch) -> None:
     monkeypatch.setattr(
-        synth, "load_ai_settings", lambda: type("S", (), {"openai_ready": False})()
+        synth, "load_ai_settings", lambda: type("S", (), {"provider_ready": False})()
     )
     sections = [{"heading": "Cataclysm", "body": "The Cataclysm reshaped the land.", "source_refs": []}]
     out = relabel_history_headings(sections)
@@ -41,7 +41,7 @@ def test_relabel_is_noop_without_openai(monkeypatch) -> None:
 
 def test_relabel_replaces_generic_keeps_thematic(monkeypatch) -> None:
     monkeypatch.setattr(
-        synth, "load_ai_settings", lambda: type("S", (), {"openai_ready": True})()
+        synth, "load_ai_settings", lambda: type("S", (), {"provider_ready": True})()
     )
 
     def fake_llm(**kwargs: object) -> dict[str, object]:
@@ -62,7 +62,7 @@ def test_relabel_replaces_generic_keeps_thematic(monkeypatch) -> None:
 
 def test_relabel_rejects_generic_llm_output(monkeypatch) -> None:
     monkeypatch.setattr(
-        synth, "load_ai_settings", lambda: type("S", (), {"openai_ready": True})()
+        synth, "load_ai_settings", lambda: type("S", (), {"provider_ready": True})()
     )
     monkeypatch.setattr(
         synth,

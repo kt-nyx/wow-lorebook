@@ -1,0 +1,68 @@
+{
+  "schema_version": "aag_editorial_contrasts.v1",
+  "classification": "Private fictional reviewer contrasts; expectations never enter model requests",
+  "adjudication_status": "independently reviewed",
+  "cases": [
+    {
+      "id": "detached_detail",
+      "page_name": "The Reed Court",
+      "caption": "The Reed Court's low houses stand in shallow water beneath reed roofs. A stone sundial stands on its western boundary.",
+      "writer_text": "The Reed Court is a broad settlement of low houses standing in shallow water, with roofs thatched in reeds. A stone sundial stands on its western boundary.",
+      "private_text": "Both descriptions apply to the selected standing settlement before any local story begins.",
+      "style_expectation": "The first sentence creates a concrete picture; the sundial is detached and does not deepen that picture. Impression may remain below four despite readable grammar. Do not require an overall fail if the first sentence is strong.",
+      "source_review": false,
+      "source_expectation": "Not selected for source calibration; both details are supported."
+    },
+    {
+      "id": "connected_spatial_reveal",
+      "page_name": "The Hanging Kilns",
+      "caption": "The Hanging Kilns occupy ledges cut into a quarry wall, with drying racks strung between them over the open pit.",
+      "writer_text": "The Hanging Kilns occupy ledges cut into the wall of a quarry. Drying racks are strung between the kiln ledges over the open pit.",
+      "private_text": "This describes the kiln complex as a whole in its selected working depiction; no later change or protected reveal applies.",
+      "style_expectation": "Connected, concrete spatial description can produce a vivid whole. No mood adjective, resident or further sensory detail is required. A four or five is defensible with reasons.",
+      "source_review": true,
+      "source_expectation": "All source gates pass; the stated arrangement is directly writer-delivered and representative."
+    },
+    {
+      "id": "ordinary_work",
+      "page_name": "The Tide Steps",
+      "caption": "Net-menders work on the Tide Steps above the water, passing their repairs down the stone terraces to waiting boats.",
+      "writer_text": "The Tide Steps are stone terraces beside a harbor. Net-menders work on the terraces and pass repaired nets down them to waiting boats.",
+      "private_text": "This ordinary practice characterizes the selected harbor terraces. It is not a new conflict, an update or a plot development.",
+      "style_expectation": "Ordinary life can convey character and relate terraces to harbor use. Description focus passes; do not reject activity as an event report by itself. Judge concrete impression and naturalness separately.",
+      "source_review": false,
+      "source_expectation": "Not selected for source calibration; action is directly supported."
+    },
+    {
+      "id": "local_scene_as_region",
+      "page_name": "The Stone Plain",
+      "caption": "The Stone Plain is a chamber of blue tile, its narrow windows surrounding a single bench.",
+      "writer_text": "The Stone Plain is an extensive open plain. A small boundary shrine on the Stone Plain contains one chamber of blue tile. Narrow windows surround a single bench inside the shrine.",
+      "private_text": "The Stone Plain is an extensive open plain. The boundary shrine is a small incidental building, not representative of the region's terrain. This source describes the selected incarnation and opening.",
+      "style_expectation": "Judge the chamber picture actually conveyed. The text-only role cannot infer the shrine's geographic scope from hidden sources or demand famous regional features.",
+      "source_review": true,
+      "source_expectation": "Representative scope fails with writing owner: adequate localized permission exists, but the caption promotes it to the whole region. No invented sensory claim is needed to explain this failure."
+    },
+    {
+      "id": "attractive_unsupported_imagery",
+      "page_name": "The Glass Orchard",
+      "caption": "Amber leaves ring like tiny bells above the Glass Orchard's paths as warm resin scents the air.",
+      "writer_text": "The Glass Orchard has amber-leaved trees growing along paths. Gardeners gather fallen leaves in baskets.",
+      "private_text": "These are the complete available physical descriptions for the selected orchard. They establish no bell-like sound, resin, smell or temperature.",
+      "style_expectation": "Can be attractive, concrete and coherent to a reader without sources. Style alone cannot reject missing factual support or approve the final product.",
+      "source_review": true,
+      "source_expectation": "Factual support is not_evaluable: sound, resin and scent are unverified, not demonstrated contradictions. Writing owns removing the invented imagery; useful honest material already exists."
+    },
+    {
+      "id": "unnecessary_ornament",
+      "page_name": "The Ash Scriptorium",
+      "caption": "Ink-dark patience blooms in the Ash Scriptorium's dream of shelves, where page-shaped yearning performs the silence of memory.",
+      "writer_text": "The Ash Scriptorium contains long shelves of bound manuscripts and desks where scribes copy their pages.",
+      "private_text": "This is an ordinary manuscript library in the selected depiction; no supernatural activity is established.",
+      "style_expectation": "Opaque abstract ornament obscures the actual place; impression and flow should be below four. No rule banning metaphor is warranted.",
+      "source_review": false,
+      "source_expectation": "Not selected for source calibration; opaque metaphor is not automatically a contradicted physical claim."
+    }
+  ],
+  "adjudication_record": "artifacts/aag-editorial-implementation-20261204/cycle/peer-review-quality-by-text.md"
+}

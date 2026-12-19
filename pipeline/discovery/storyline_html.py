@@ -13,6 +13,10 @@ from pipeline.discovery.entity_typing import is_valid_quest_graph_link
 from pipeline.discovery.storyline_parser import _to_entity_id, _wiki_title
 
 _LEVEL_RE = re.compile(r"\[[0-9]+(?:-[0-9]+)?\]")
+_OPTIONAL_RE = re.compile(r"\b(?:optional|side (?:chain|quest)s?)\b", re.IGNORECASE)
+_ALL_OF_RE = re.compile(r"\b(?:both|all) of (?:the following|these)\b", re.IGNORECASE)
+_ANY_OF_RE = re.compile(r"\b(?:either|one|any) of (?:the following|these)\b", re.IGNORECASE)
+_CHAPTER_LABEL_RE = re.compile(r"^(?:chapter|part)\s+[\divxlc]+\b", re.IGNORECASE)
 _ICON_FACTION = (
     ("alliance", "alliance_15"),
     ("horde", "horde_15"),
@@ -36,20 +40,17 @@ def _has_class(element: Tag, token: str) -> bool:
 def _heading_candidate(element: Tag) -> tuple[str, str, int] | None:
     """Return (slug, title, heading_level) when an element qualifies as a cluster heading."""
     name = element.name.lower()
-    if name in {"h2", "h3"}:
-        title = _clean(element)
+    if name in {"h2", "h3", "h4"}:
+        headline = element.select_one(".mw-headline") or element
+        title = re.sub(r"\s*\[\s*edit\s*\]\s*$", "", _clean(headline))
         return (_slugify(title), title, int(name[1])) if title else None
     if name == "th":
         title = _clean(element)
         return (_slugify(title), title, 4) if title and len(title.split()) >= 2 else None
-    if name == "div" and _has_class(element, "thumbcaption"):
+    if name == "dt" or (name in {"b", "strong"} and element.find_parent("dt") is None):
         title = _clean(element)
-        return (_slugify(title), title, 5) if title and len(title.split()) >= 2 else None
-    if name == "b":
-        title = _clean(element)
-        if title and 2 <= len(title.split()) <= 8 and title[0].isupper():
+        if _CHAPTER_LABEL_RE.search(title):
             return (_slugify(title), title, 6)
-        return None
     return None
 
 
@@ -78,6 +79,40 @@ def _following_quest_anchor(span: Tag) -> Tag | None:
         if str(sibling).strip():
             return None
     return None
+
+
+def _row_label(row: Tag) -> str:
+    """Extract label and connectors belonging to this row, excluding nested branches and quests."""
+    return " ".join(
+        _clean(child) if isinstance(child, Tag) else str(child).strip()
+        for child in row.children
+        if not isinstance(child, Tag)
+        or (child.name not in {"ol", "ul"} and not _has_class(child, "questlink"))
+    ).strip()
+
+
+def _source_row_context(row: Tag, indexes: dict[int, int]) -> dict[str, Any]:
+    path = [row, *row.find_parents("li")]
+    labels = [_row_label(item) for item in path]
+    group = next(
+        (
+            (indexes[id(item)], "all_of" if _ALL_OF_RE.search(label) else "any_of")
+            for item, label in zip(path, labels, strict=True)
+            if _ALL_OF_RE.search(label) or _ANY_OF_RE.search(label)
+        ),
+        None,
+    )
+    if group is None and labels[0].casefold() in {"and", "or"}:
+        quest_links = [child for child in row.children if isinstance(child, Tag) and _has_class(child, "questlink")]
+        if len(quest_links) > 1:
+            group = (indexes[id(row)], "all_of" if labels[0].casefold() == "and" else "any_of")
+    result: dict[str, Any] = {
+        "source_list_path": [indexes[id(item)] for item in reversed(path)],
+        "source_optional": any(_OPTIONAL_RE.search(label) for label in labels),
+    }
+    if group:
+        result.update(source_group_index=group[0], source_group_mode=group[1])
+    return result
 
 
 def collect_heading_events(html: str) -> list[tuple[int, str, str, int]]:
@@ -126,27 +161,36 @@ def parse_storyline_html(
     # item), tagged with monotonic document-order indices so cluster assignment matches the
     # old character-offset walk.
     headings = collect_heading_events(html)
-    quest_events: list[tuple[int, Tag, Tag]] = []
-    for index, element in enumerate(wiki_html.soup(html).descendants):
+    elements = list(wiki_html.soup(html).descendants)
+    indexes = {id(element): index for index, element in enumerate(elements) if isinstance(element, Tag)}
+    quest_events: list[tuple[int, Tag, Tag, Tag]] = []
+    for index, element in enumerate(elements):
         if (
             isinstance(element, Tag)
             and element.name.lower() == "span"
             and _has_class(element, "questlong-prefix")
-            and element.find_parent("li") is not None
         ):
+            row = element.find_parent("li")
+            if row is None:
+                paragraph = element.find_parent("p")
+                if paragraph is None or not _row_label(paragraph).casefold().startswith(
+                    "optional breadcrumb"
+                ):
+                    continue
+                row = paragraph
             anchor = _following_quest_anchor(element)
             if anchor is not None:
-                quest_events.append((index, element, anchor))
+                quest_events.append((index, element, anchor, row))
 
     def cluster_for_index(index: int) -> tuple[str, str, int, int]:
-        if not headings:
-            return default_cluster_id, default_cluster_title, 1, 2
-        active = headings[0]
+        active = None
         for heading in headings:
             if heading[0] <= index:
                 active = heading
             else:
                 break
+        if active is None:
+            return default_cluster_id, default_cluster_title, 1, 2
         slug, title, heading_level = active[1], active[2], active[3]
         order = next((i + 1 for i, item in enumerate(headings) if item[1] == slug), 1)
         return slug, title, order, heading_level
@@ -154,7 +198,7 @@ def parse_storyline_html(
     rows: list[dict[str, Any]] = []
     cluster_order_counters: dict[str, int] = {}
     seen_hrefs: set[str] = set()
-    for index, span, anchor in quest_events:
+    for index, span, anchor, row in quest_events:
         href = str(anchor.get("href", ""))
         normalized_href = href.split("#", 1)[0]
         if normalized_href in seen_hrefs:
@@ -183,6 +227,10 @@ def parse_storyline_html(
                 "level_range": _level_range_from_chunk(chunk),
                 "order_in_cluster": cluster_order_counters[cid],
                 "source_link": normalized_href,
+                "source_chapter_id": cid if cid != default_cluster_id else "",
+                "source_chapter_title": ctitle if cid != default_cluster_id else "",
+                "source_chapter_order": corder if cid != default_cluster_id else 0,
+                **_source_row_context(row, indexes),
             }
         )
 

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from pipeline.ai.config import load_ai_settings
-from pipeline.ai.openai_client import chat_json_completion
+from pipeline.ai.json_client import json_completion
 from pipeline.coalesce.claim_scoring import select_source_for_claim
 from pipeline.coalesce.confidence_model import compute_confidence
 from pipeline.coalesce.fact_packs import write_fact_packs
@@ -68,10 +68,10 @@ def _ai_coalesce_claims(
     max_attempts: int = 3,
 ) -> tuple[list[str], dict[str, object]]:
     settings = load_ai_settings()
-    if not settings.openai_ready:
+    if not settings.provider_ready:
         raise RuntimeError(
-            f"coalesce requires OpenAI for entity '{entity_name}', "
-            "but OPENAI_API_KEY is not configured"
+            f"coalesce requires Codex for entity '{entity_name}', "
+            "but Codex is unavailable or disabled; check normal ChatGPT login"
         )
     joined_sources = "\n\n".join(
         f"[{row['source_id']}] {str(row.get('body', ''))[:1800]}" for row in source_rows
@@ -86,9 +86,8 @@ def _ai_coalesce_claims(
         f"Sources:\n{joined_sources}"
     )
     errors: list[str] = []
-    # OpenAI structured outputs (strict json_schema) accept only a subset of JSON Schema.
-    # Do not use minItems/maxItems/minLength here — those reject the request with HTTP 400.
-    # Length and non-empty checks are enforced in Python below (and claims capped at 6).
+    # Keep the established strict object shape and enforce useful claim count
+    # and non-empty content in Python below (claims remain capped at six).
     claims_schema = {
         "type": "object",
         "required": ["claims"],
@@ -101,11 +100,11 @@ def _ai_coalesce_claims(
         },
     }
     for attempt in range(1, max_attempts + 1):
-        response = chat_json_completion(
+        response = json_completion(
             settings,
             system_prompt=system_prompt,
             user_prompt=user_prompt,
-            model=settings.openai_model,
+            model=settings.model,
             response_json_schema=claims_schema,
             response_schema_name="coalesce_claims",
         )
@@ -122,8 +121,8 @@ def _ai_coalesce_claims(
                 output.append(claim.strip())
         if output:
             return output[:6], {
-                "provider": getattr(settings, "provider", "openai"),
-                "model": settings.openai_model,
+                "provider": getattr(settings, "provider", "codex_subscription"),
+                "model": settings.model,
                 "prompt_profile": "coalesce_v1",
                 "response_schema_name": "coalesce_claims",
                 "attempts_used": attempt,
@@ -149,7 +148,7 @@ def _build_entity_row(
         entity_name=str(first["name"]),
         source_rows=source_rows,
     )
-    mode = "openai"
+    mode = "codex_subscription"
     raw_confidence_threshold = merge_rules.get("confidence_threshold", 0.8)
     confidence_threshold = (
         float(raw_confidence_threshold)

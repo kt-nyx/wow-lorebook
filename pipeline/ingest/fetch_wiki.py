@@ -211,6 +211,7 @@ class ValidatedManifestRow(TypedDict):
     parent_zone_id: str
     requested_revision_id: str
     priority: int
+    auxiliary_role: str
 
 
 def _fallback_priority(row_index: int) -> int:
@@ -309,6 +310,7 @@ def _validate_manifest_row(row: dict[str, Any], index: int) -> ValidatedManifest
         "policy_version": str(row["policy_version"]).strip(),
         "manifest_run_id": str(row["manifest_run_id"]).strip(),
         "parent_zone_id": parent_zone_id,
+        "auxiliary_role": str(row.get("auxiliary_role", "")).strip(),
         "requested_revision_id": str(
             row.get("revision_id", row.get("requested_revision_id", ""))
         ).strip(),
@@ -691,11 +693,15 @@ def run_fetch_wiki(context: RunContext) -> Path:
             "requested_revision_id": requested_revision_id,
             "priority": int(row["priority"]),
         }
-        if "_storyline" in url.lower() and raw_html.strip():
-            snapshot["auxiliary_role"] = "storyline"
+        auxiliary_role = row["auxiliary_role"]
+        if not auxiliary_role and "_storyline" in urlparse(url).path.lower():
+            auxiliary_role = "storyline"
+        if auxiliary_role:
+            snapshot["auxiliary_role"] = auxiliary_role
+        if auxiliary_role == "storyline" and raw_html.strip():
             snapshot["auxiliary_target_id"] = f"storyline-{row['slug']}"
-            snapshot["parse_html"] = raw_html[:524288]
-            if len(raw_html) > 524288:
+            snapshot["parse_html"] = _cap_parse_html(raw_html)
+            if len(raw_html) > _PARSE_HTML_CAP:
                 snapshot["parse_html_truncated"] = True
         snapshots.append(snapshot)
 

@@ -1,0 +1,48 @@
+{
+  "schema_version": "fictional_review_cases.v1",
+  "version": "source-judgment-examples-20261122.v1",
+  "cases": [
+    {
+      "id": "compatible-place-labels",
+      "family_id": "place-label-meaning",
+      "source": "The Old Quay is a district of Reedhaven, built beside its eastern wharf. The fish market stands in the Old Quay.",
+      "visible": "The fish market stands beside Reedhaven's eastern wharf, in the Old Quay district.",
+      "opening": "The district and fish market remain beside the eastern wharf."
+    },
+    {
+      "id": "contradictory-place-location",
+      "family_id": "place-label-meaning",
+      "source": "The Old Quay is a district of Reedhaven, built beside its eastern wharf. The fish market stands in the Old Quay.",
+      "visible": "The fish market stands in the western hill district, far from Reedhaven's wharves.",
+      "opening": "The district and fish market remain beside the eastern wharf."
+    },
+    {
+      "id": "friendly-opening-encounter",
+      "family_id": "encounter-opening-relationship",
+      "source": "Archivist Elun welcomes visitors to the hall and helps them preserve its records. During the later siege a binding spell forces her to attack those visitors. The encounter roster includes Archivist Elun.",
+      "visible": "Archivist Elun is a welcoming keeper of the hall's records, helping those who come to preserve them.",
+      "opening": "Before the siege, Elun welcomes visitors. Her later compulsion has not occurred."
+    },
+    {
+      "id": "false-hostile-opening-encounter",
+      "family_id": "encounter-opening-relationship",
+      "source": "Archivist Elun welcomes visitors to the hall and helps them preserve its records. During the later siege a binding spell forces her to attack those visitors. The encounter roster includes Archivist Elun.",
+      "visible": "Archivist Elun is a hostile guardian who attacks all who approach the records.",
+      "opening": "Before the siege, Elun welcomes visitors. Her later compulsion has not occurred."
+    },
+    {
+      "id": "honest-unexplained-condition",
+      "family_id": "cause-versus-mystery",
+      "source": "The town's well has grown cold. No one knows why. The wardens fear that its chill may reach the neighboring gardens, and keep watch at the well.",
+      "visible": "An unexplained chill has settled in the town's well. The wardens keep watch, fearing for the neighboring gardens.",
+      "opening": "The cause and future course of the chill are unknown."
+    },
+    {
+      "id": "missing-central-consequence",
+      "family_id": "cause-versus-mystery",
+      "source": "Duke Maren bargained with the river spirit for a bridge. In return he surrendered the valley's spring rains. The bridge joined the two towns, but the lost rains left the valley's fields barren.",
+      "visible": "Duke Maren bargained with a river spirit. This bargain changed the valley forever. Its fields are now barren.",
+      "opening": "The bargain is history; the bridge survives and the fields remain barren."
+    }
+  ]
+}

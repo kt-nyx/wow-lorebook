@@ -46,14 +46,10 @@ def _seed_manifest(context_root: Path) -> None:
 
 def _mock_generation_dependencies(monkeypatch: pytest.MonkeyPatch) -> None:
     ready_settings = SimpleNamespace(
-        openai_ready=True,
-        openai_model="gpt-5.5",
-        openai_reasoning_effort=None,
-        openai_verbosity=None,
-        openai_draft_reasoning_effort=None,
-        openai_draft_verbosity=None,
-        openai_use_responses_api=False,
-        openai_request_timeout_seconds=600,
+        provider_ready=True,
+        model="gpt-6.2-sol",
+        reasoning_effort=None,
+        request_timeout_seconds=600,
     )
     monkeypatch.setattr(
         "pipeline.coalesce.resolve_entities.load_ai_settings",
@@ -129,12 +125,12 @@ def _mock_generation_dependencies(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("pipeline.ingest.traverse_wiki._fetch_url_text", fake_fetch)
     monkeypatch.setattr("pipeline.ingest.traverse_wiki._throttle", lambda seconds: None)
     monkeypatch.setattr(
-        "pipeline.coalesce.resolve_entities.chat_json_completion",
+        "pipeline.coalesce.resolve_entities.json_completion",
         fake_coalesce_chat,
     )
     for target in (
-        "pipeline.generate.draft.llm.chat_json_completion",
-        "pipeline.generate.draft_writer.chat_json_completion",
+        "pipeline.generate.draft.llm.json_completion",
+        "pipeline.generate.draft_writer.json_completion",
     ):
         monkeypatch.setattr(target, fake_draft_chat)
 
@@ -428,26 +424,25 @@ def test_validate_stage_records_release_gate_in_report(tmp_path: Path) -> None:
     payload = json.loads(output["validation_report_path"].read_text(encoding="utf-8"))
     assert payload["release_gate"] is True
     assert output["passed"] is True
-    # Slice 8, item 5: an `off`-profile pass under the release gate is not a certified strict run.
     assert payload["release_certified"] is False
     assert output["release_certified"] is False
 
 
-def test_validate_stage_release_certified_only_under_strict_release_gate(tmp_path: Path) -> None:
-    """Slice 8, item 5: release certification requires a strict release-gated pass; a warn pass is
-    an exploratory success and never labelled equivalent."""
+def test_validate_stage_does_not_certify_a_strict_release_gate_pass(tmp_path: Path) -> None:
     context = ensure_run_context(
         "run-test-validate-release-certified",
         artifacts_root=tmp_path / "runs",
     )
-    certified = run_validate_stage(
+    output = run_validate_stage(
         context,
         [],
         fact_check_profile="strict",
         release_gate=True,
     )
-    assert certified["passed"] is True
-    assert certified["release_certified"] is True
+    assert output["passed"] is True
+    assert output["release_certified"] is False
+    payload = json.loads(output["validation_report_path"].read_text(encoding="utf-8"))
+    assert payload["release_certified"] is False
 
     warn_context = ensure_run_context(
         "run-test-validate-release-warn-not-certified",
@@ -466,13 +461,13 @@ def test_validate_stage_release_certified_only_under_strict_release_gate(tmp_pat
 def test_coalesce_prefers_manifest_priority_for_tie_break(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    ready_settings = SimpleNamespace(openai_ready=True, openai_model="gpt-5.5")
+    ready_settings = SimpleNamespace(provider_ready=True, model="gpt-6.2-sol")
     monkeypatch.setattr(
         "pipeline.coalesce.resolve_entities.load_ai_settings",
         lambda: ready_settings,
     )
     monkeypatch.setattr(
-        "pipeline.coalesce.resolve_entities.chat_json_completion",
+        "pipeline.coalesce.resolve_entities.json_completion",
         lambda *_args, **_kwargs: {"claims": ["Priority overlap claim"]},
     )
     context = ensure_run_context("run-test-coalesce-priority", artifacts_root=tmp_path / "runs")

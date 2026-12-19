@@ -34,7 +34,6 @@ from pipeline.generate.draft.pages.cards import (
     prepare_history_synthesis_pool,
 )
 from pipeline.generate.draft.pages.questlines import (
-    _MAX_CHAIN_REFS,
     _MAX_CLUSTER_CARDS,
     _append_questline_card,
     _cluster_lore_pool,
@@ -515,61 +514,15 @@ def build_zone_page(
         )
         emitted_cards += 1
         if overflow_refs:
-            overflow_pool = _cluster_lore_pool(pools, cluster_id)
-            overflow_pool = _faction_scoped_lore_pool(overflow_pool, quests, faction)
-            overflow_anchor = str(
-                next(
-                    (
-                        row.get("title", start_anchor)
-                        for row in quests[len(primary_refs) :]
-                        if isinstance(row, dict)
-                    ),
-                    start_anchor,
-                )
+            questline_overflow_decisions.append(
+                {
+                    "entity_id": zone_id,
+                    "entity_type": "questline_cluster",
+                    "cluster_id": cluster_id,
+                    "reason": "questline_chain_refs_cap",
+                    "overflow_chain_refs": overflow_refs,
+                }
             )
-            overflow_cta, overflow_used = synthesize_questline_cta_hook(
-                overflow_pool,
-                arc_title=f"{cluster_title} (continued)",
-                start_anchor=overflow_anchor,
-                faction=faction,
-                chain_refs=overflow_refs[:_MAX_CHAIN_REFS],
-                quest_descriptions=quest_descriptions_by_node,
-                setup_evidence=cta_setup_evidence,
-                excluded_outcome_phrases=excluded_outcome_phrases,
-                max_words=35,
-            )
-            if emitted_cards < _MAX_CLUSTER_CARDS and overflow_pool:
-                overflow_wiki = wiki_refs[len(primary_refs) :] if wiki_refs else []
-                _append_questline_card(
-                    major_questlines=major_questlines,
-                    questline_provenance_by_bucket=questline_provenance_by_bucket,
-                    cluster_id=cluster_id,
-                    cluster_title=f"{cluster_title} (continued)",
-                    faction=faction,
-                    start_anchor=overflow_anchor,
-                    chain_refs=overflow_refs[:_MAX_CHAIN_REFS],
-                    wiki_refs=overflow_wiki or wiki_refs[-1:],
-                    cta=overflow_cta,
-                    scoped_pool=overflow_pool,
-                    cta_used=overflow_used,
-                    revision_map=revision_map,
-                    questline_decision=questline_decision,
-                    used_source_ids=used_source_ids,
-                    card_suffix="-segment-2",
-                    cluster_decision=None,
-                    pack_sink=card_evidence_packs,
-                )
-                emitted_cards += 1
-            else:
-                questline_overflow_decisions.append(
-                    {
-                        "entity_id": zone_id,
-                        "entity_type": "questline_cluster",
-                        "cluster_id": cluster_id,
-                        "reason": "questline_chain_refs_cap",
-                        "overflow_chain_refs": overflow_refs,
-                    }
-                )
 
     location_cards, landmark_provenance_map = build_location_cards(
         zone_id=zone_id,

@@ -256,7 +256,7 @@ def test_conservative_merge_does_not_join_same_org_without_bridge() -> None:
     assert len(merged) == 2
 
 
-def test_cluster_size_cap_splits_long_chain() -> None:
+def test_long_connected_chain_stays_one_story_arc() -> None:
     count = _MAX_CLUSTER_QUESTS + 2
     roster = [_quest_row(f"q{i}", f"Quest {i}", i) for i in range(1, count + 1)]
     records = []
@@ -272,8 +272,8 @@ def test_cluster_size_cap_splits_long_chain() -> None:
         quest_records=records,
     )
     sizes = [summary["quest_count"] for summary in summaries]
-    assert max(sizes) <= _MAX_CLUSTER_QUESTS
-    assert len(summaries) >= 2
+    assert sizes == [count]
+    assert len(rows) == count
 
 
 def test_distinct_chains_sharing_rep_org_do_not_collapse() -> None:
@@ -331,8 +331,9 @@ def test_materialize_variant_beats_splits_stranded_shared_node() -> None:
     by_id = {row["node_id"]: row for row in new_roster}
     assert by_id["quest-combat-training-alliance"]["faction_binding"] == "alliance"
     assert by_id["quest-combat-training-horde"]["title"] == "Combat Training (Horde)"
+    assert by_id["quest-combat-training-alliance"]["source_variant_lead"] is True
     variant_records = {r["node_id"] for r in new_records if r.get("has_questbox")}
-    assert {"quest-combat-training-alliance", "quest-combat-training-horde"} <= variant_records
+    assert {"quest-combat-training-alliance", "quest-combat-training-horde"}.isdisjoint(variant_records)
 
 
 def test_materialize_variant_beats_leaves_genuine_shared_quest_untouched() -> None:

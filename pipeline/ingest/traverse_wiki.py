@@ -12,8 +12,10 @@ from typing import Any
 
 from pipeline.common import wiki_html
 from pipeline.common.io import write_json
+from pipeline.common.request_capture import source_limit_reached
 from pipeline.common.retail import is_classic_categorized, is_non_retail_title
 from pipeline.common.run_context import RunContext
+from pipeline.common.section_registry import section_narrative_kind
 from pipeline.common.text_normalize import clean_wiki_snippet
 from pipeline.common.wiki_category_registry import classify_page_categories
 from pipeline.contracts.models import (
@@ -28,6 +30,7 @@ from pipeline.discovery.entity_typing import (
     canonical_path_for_link,
     decide_entity_kind,
     is_bogus_traversal_link,
+    is_instance_list_block,
     is_valid_quest_graph_link,
     location_is_offzone,
     location_subzone_zone_slugs,
@@ -44,6 +47,7 @@ from pipeline.discovery.location_discovery import (
     LOCATION_PROBE_CAP,
     LOCATION_PROFILE_CAP,
     location_coverage_status,
+    location_probe_order,
     profile_establishes_zone_record,
     profile_evidence_count,
     select_profiled_locations,
@@ -57,6 +61,7 @@ from pipeline.discovery.quest_lore import build_quest_lore_record
 from pipeline.discovery.quest_record import build_quest_record
 from pipeline.discovery.storyline_parser import _to_entity_id, _wiki_title
 from pipeline.discovery.workflow import _MAX_FACTION_PROFILE_TARGETS
+from pipeline.discovery.world_registry import entry_kinds
 from pipeline.ingest.fetch_wiki import (
     _category_lookup_key,
     _fetch_url_text,
@@ -81,6 +86,7 @@ _MAX_LOCATION = 8
 _MAX_CHARACTER = 8
 _MAX_PARENT_LORE = 1
 _MAX_RELATED_LORE = 3
+_MAX_RELATED_INSTANCES = 3
 # Politeness throttle between quest page fetches (seconds), env-overridable.
 _QUEST_FETCH_SLEEP_SECONDS = float(os.environ.get("WOWLORE_QUEST_FETCH_SLEEP", "0.35"))
 
@@ -502,6 +508,20 @@ def _fetch_and_append(
     wiki_links = fetched.wiki_links
     structured_from_fetch = fetched.structured_links
     raw_html = fetched.html
+    infobox = wiki_html.parse_infobox(raw_html)
+    if auxiliary_role == "related_instance" and infobox.get("Type", "").strip().lower() not in {
+        "dungeon",
+        "raid",
+    }:
+        report_rows.append(
+            {
+                "status": "skipped",
+                "link": link,
+                "reason": "related_instance_type_unconfirmed",
+                "role": auxiliary_role,
+            }
+        )
+        return None
     parse_tree = fetched.parse_tree
     parse_html = ""
     parse_html_truncated = False
@@ -542,7 +562,7 @@ def _fetch_and_append(
         structured_links=structured_links,
         captured_at=captured_at,
         categories=fetched.categories,
-        infobox=wiki_html.parse_infobox(raw_html),
+        infobox=infobox,
         parse_html=parse_html,
         parse_html_truncated=parse_html_truncated,
         quest_lore_blocks=quest_lore_blocks if isinstance(quest_lore_blocks, list) else None,
@@ -681,6 +701,39 @@ def _instance_participant_candidates(snapshot: dict[str, Any]) -> list[BossCandi
         instance_name=instance_name,
     )
     return pool
+
+
+def _location_story_support(zone: dict[str, Any], snapshots: list[dict[str, Any]]) -> set[str]:
+    """Find places linked from both the zone's prose and its captured storyline."""
+
+    def link_keys(block: dict[str, Any]) -> set[str]:
+        return {
+            canonical_path_for_link(
+                str(link.get("canonical_path") or link.get("href", ""))
+            ).casefold()
+            for link in block.get("links", [])
+            if isinstance(link, dict)
+        }
+
+    narrative: set[str] = set()
+    for block in zone.get("section_blocks", []):
+        if section_narrative_kind(
+            str(block.get("section_role", "")), str(block.get("parent_section_role", ""))
+        ) in {"identity", "history", "background"}:
+            narrative.update(link_keys(block))
+    story: set[str] = set()
+    for capture in snapshots:
+        if (
+            capture.get("entity_id") == zone.get("entity_id")
+            and capture.get("auxiliary_role") == "storyline"
+        ):
+            for block in capture.get("section_blocks", []):
+                role = str(block.get("parent_section_role") or block.get("section_role", ""))
+                if not any(
+                    marker in role for marker in ("reference", "gallery", "patch", "external_link")
+                ):
+                    story.update(link_keys(block))
+    return (narrative & story) - {""}
 
 
 def _record_instance_participant_evidence(
@@ -1047,8 +1100,40 @@ def _zone_name_by_id(snapshots: list[dict[str, Any]]) -> dict[str, str]:
     }
 
 
-def run_traverse_seed(context: RunContext) -> dict[str, Path]:
-    """Fetch storyline, faction, and location auxiliary pages (no quest pages)."""
+def _related_instance_links(
+    zone_snapshot: dict[str, Any], seeded_paths: set[str], seeded_titles: frozenset[str]
+) -> list[str]:
+    seen_paths = set(seeded_paths)
+    excluded_titles = {title.casefold() for title in seeded_titles}
+    candidates: list[str] = []
+    for block in zone_snapshot.get("section_blocks", []):
+        if not isinstance(block, dict) or not is_instance_list_block(block):
+            continue
+        for row in block.get("links", []):
+            if not isinstance(row, dict):
+                continue
+            link = str(row.get("href", ""))
+            if not link.startswith(("/wiki/", f"{_WARCRAFT_WIKI_ORIGIN}/wiki/")):
+                continue
+            if is_bogus_traversal_link(link):
+                continue
+            path = canonical_path_for_link(link).casefold()
+            title = _wiki_title(link)
+            if path in seen_paths or title.casefold() in excluded_titles:
+                continue
+            if is_non_retail_title(title) or "instance" not in entry_kinds(title):
+                continue
+            candidates.append(link)
+            seen_paths.add(path)
+            if len(candidates) >= _MAX_RELATED_INSTANCES:
+                return candidates
+    return candidates
+
+
+def run_traverse_seed(
+    context: RunContext, *, include_related_instances: bool = False
+) -> dict[str, Path]:
+    """Fetch auxiliary pages needed before quest traversal."""
     (
         snapshots,
         manifest_rows,
@@ -1092,19 +1177,15 @@ def run_traverse_seed(context: RunContext) -> dict[str, Path]:
             zone_snap = _zone_seed_snapshot(snapshots, zone_id)
             if zone_snap is None:
                 continue
-            preferred = link
-            if "_storyline" not in link.lower():
-                zone_name = str(zone_snap.get("name", ""))
-                preferred = f"/wiki/{zone_name.replace(' ', '_')}_storyline"
             snapshot = _fetch_and_append(
                 zone_snapshot=zone_snap,
-                link=preferred,
+                link=link,
                 auxiliary_role="storyline",
                 auxiliary_target_id=str(
                     target.get("storyline_id", _to_entity_id("storyline", title))
                 ),
                 traversal_origin="storyline_traversal_targets",
-                page_title=title or _wiki_title(preferred),
+                page_title=title or _wiki_title(link),
                 snapshots=snapshots,
                 manifest_rows=manifest_rows,
                 existing_source_ids=existing_source_ids,
@@ -1118,8 +1199,42 @@ def run_traverse_seed(context: RunContext) -> dict[str, Path]:
             seen_storyline_by_zone.add(zone_id)
             _increment(zone_id, "storyline")
 
+    if include_related_instances:
+        captured_paths = {canonical_path_for_link(url).casefold() for url in existing_urls}
+        for zone_id in zone_names:
+            zone_snap = _zone_seed_snapshot(snapshots, zone_id)
+            if zone_snap is None:
+                continue
+            for link in _related_instance_links(zone_snap, captured_paths, allowed_instance_titles):
+                title = _wiki_title(link)
+                snapshot = _fetch_and_append(
+                    zone_snapshot=zone_snap,
+                    link=link,
+                    auxiliary_role="related_instance",
+                    auxiliary_target_id=_to_entity_id("instance", title),
+                    traversal_origin="zone_instance_list",
+                    page_title=title,
+                    snapshots=snapshots,
+                    manifest_rows=manifest_rows,
+                    existing_source_ids=existing_source_ids,
+                    existing_urls=existing_urls,
+                    captured_at=captured_at,
+                    report_rows=report_rows,
+                    allowed_instance_titles=allowed_instance_titles,
+                )
+                if snapshot is not None:
+                    captured_paths.add(canonical_path_for_link(link).casefold())
+
     if isinstance(faction_targets, list):
         seen_faction: set[tuple[str, str]] = set()
+        names_to_probe = sorted({
+            str(target.get("name", "")) for target in faction_targets
+            if isinstance(target, dict) and target.get("requires_organization_probe")
+        } - {""})
+        faction_categories = (
+            _fetch_category_map(names_to_probe, report_rows=report_rows, role="faction_probe")
+            if names_to_probe else {}
+        )
         for target in faction_targets:
             if not isinstance(target, dict):
                 continue
@@ -1134,6 +1249,22 @@ def run_traverse_seed(context: RunContext) -> dict[str, Path]:
             zone_snap = _zone_seed_snapshot(snapshots, zone_id)
             if zone_snap is None:
                 continue
+            if target.get("requires_organization_probe"):
+                name = str(target.get("name", ""))
+                faction_kind = decide_entity_kind(
+                    candidate_id=faction_id,
+                    canonical_title=name,
+                    canonical_path=canonical_path_for_link(link),
+                    source_snapshot={"categories": faction_categories.get(_category_lookup_key(name), [])},
+                    source_relation=str(target.get("source_section_role", "")),
+                )
+                if faction_kind.kind is not EntityKind.ORGANIZATION:
+                    report_rows.append({
+                        "status": "skipped", "link": link, "role": "faction_probe",
+                        "reason": "faction_probe_not_affirmative_organization",
+                    })
+                    continue
+                target["organization_confirmed"] = True
             if _fetch_and_append(
                 zone_snapshot=zone_snap,
                 link=link,
@@ -1151,6 +1282,8 @@ def run_traverse_seed(context: RunContext) -> dict[str, Path]:
             ):
                 seen_faction.add(key)
                 _increment(zone_id, "faction_profile")
+        if names_to_probe:
+            write_json(discovery_dir / "faction_profile_targets.json", faction_targets)
 
     # Slice 2: location retrieval is intentionally two-stage.  A cheap category probe first
     # resolves target-page kind; only affirmative places are allowed to spend profile-fetch budget.
@@ -1174,19 +1307,24 @@ def run_traverse_seed(context: RunContext) -> dict[str, Path]:
                 for row in zone_decisions
             )
             continue
-        pending = sorted(
-            (
-                row
-                for row in zone_decisions
-                if row.state is LocationSelectionState.CANDIDATE
-            ),
-            key=lambda row: (row.candidate_rank, row.name.casefold()),
-        )
-        completed = [row for row in zone_decisions if row not in pending]
+        pending = location_probe_order(zone_decisions)
+        story_support = _location_story_support(zone_snap, snapshots)
+        preferred = []
+        fallback = []
+        for row in pending:
+            if canonical_path_for_link(row.source_link).casefold() in story_support:
+                preferred.append(
+                    row.model_copy(update={"reason_codes": [*row.reason_codes, "zone_and_story_links"]})
+                )
+            else:
+                fallback.append(row)
+        pending = preferred + fallback
+        completed = [row for row in zone_decisions if row.state is not LocationSelectionState.CANDIDATE]
         probes_attempted = 0
         profiles_attempted = 0
-        for start in range(0, min(len(pending), LOCATION_PROBE_CAP), LOCATION_PROBE_BATCH_SIZE):
-            batch = pending[start : start + LOCATION_PROBE_BATCH_SIZE]
+        probe_limit = min(len(pending), LOCATION_PROBE_CAP)
+        for start in range(0, probe_limit, LOCATION_PROBE_BATCH_SIZE):
+            batch = pending[start : min(start + LOCATION_PROBE_BATCH_SIZE, probe_limit)]
             category_map = _fetch_category_map(
                 [row.name for row in batch], report_rows=report_rows, role="location_probe"
             )
@@ -1370,12 +1508,17 @@ def run_traverse_seed(context: RunContext) -> dict[str, Path]:
             if sum(row.state is LocationSelectionState.SELECTED for row in selected_so_far) >= LOCATION_DESIRED_CARD_COUNT:
                 completed = selected_so_far
                 break
-        unprobed = pending[min(len(pending), LOCATION_PROBE_CAP) :]
+        unprobed = pending[probes_attempted:]
+        probe_stop_reason = (
+            "probe_cap_reached"
+            if probes_attempted >= LOCATION_PROBE_CAP
+            else "probe_target_met"
+        )
         completed.extend(
             row.model_copy(
                 update={
                     "state": LocationSelectionState.DEFERRED,
-                    "reason_codes": [*row.reason_codes, "probe_cap_reached"],
+                    "reason_codes": [*row.reason_codes, probe_stop_reason],
                 }
             )
             for row in unprobed
@@ -1386,6 +1529,7 @@ def run_traverse_seed(context: RunContext) -> dict[str, Path]:
             location_coverage_status(
                 zone_id=zone_id,
                 decisions=selected,
+                attempted_candidate_ids=[row.location_id for row in pending[:probes_attempted]],
                 probes_attempted=probes_attempted,
                 profiles_attempted=profiles_attempted,
             )
@@ -1396,6 +1540,7 @@ def run_traverse_seed(context: RunContext) -> dict[str, Path]:
             location_coverage_status(
                 zone_id=zone_id,
                 decisions=[],
+                attempted_candidate_ids=[],
                 probes_attempted=0,
                 profiles_attempted=0,
             )
@@ -1619,6 +1764,9 @@ def run_traverse_quests(context: RunContext) -> dict[str, Path]:
         return []
 
     for node in _ordered_v3_quest_nodes(v3_blob):
+        if source_limit_reached():
+            report_rows.append({"status": "deferred", "role": "quest", "reason": "source_attempt_limit_reached"})
+            break
         zone_id = str(node.get("zone_id", "")).strip()
         quest_link = str(node.get("source_link", "")).strip()
         if not zone_id or not quest_link:
@@ -1654,7 +1802,7 @@ def run_traverse_quests(context: RunContext) -> dict[str, Path]:
         _increment(zone_id, "quest")
         variant_links = _process_record(snapshot)
         for variant_link in variant_links:
-            if not _within_cap(zone_id, "quest", _MAX_QUEST):
+            if source_limit_reached() or not _within_cap(zone_id, "quest", _MAX_QUEST):
                 break
             variant_path = _wiki_path_from_link_or_title(variant_link)
             if not variant_path:
@@ -1692,7 +1840,7 @@ def run_traverse_quests(context: RunContext) -> dict[str, Path]:
             zone_name=zone_name,
         )
         for child_link in child_links:
-            if not _within_cap(zone_id, "quest", _MAX_QUEST):
+            if source_limit_reached() or not _within_cap(zone_id, "quest", _MAX_QUEST):
                 break
             child_snapshot = _fetch_and_append(
                 zone_snapshot=zone_snap,

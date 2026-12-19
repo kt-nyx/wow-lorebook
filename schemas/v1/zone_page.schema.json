@@ -128,9 +128,17 @@
           "type": "string"
         },
         "summary": {
-          "minLength": 1,
-          "title": "Summary",
-          "type": "string"
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
         },
         "thumbnail_asset_id": {
           "anyOf": [
@@ -143,12 +151,23 @@
           ],
           "default": null,
           "title": "Thumbnail Asset Id"
+        },
+        "wiki_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wiki Url"
         }
       },
       "required": [
         "id",
-        "name",
-        "summary"
+        "name"
       ],
       "title": "InstanceLinkCard",
       "type": "object"
@@ -250,6 +269,22 @@
           "minLength": 1,
           "title": "Cta Hook",
           "type": "string"
+        },
+        "entry_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "starter",
+                "join"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Kind"
         },
         "faction": {
           "$ref": "#/$defs/Faction"
@@ -363,6 +398,29 @@
       "title": "SourcePointer",
       "type": "object"
     },
+    "StoryActivity": {
+      "properties": {
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourcePointer"
+          },
+          "minItems": 1,
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "source_refs"
+      ],
+      "title": "StoryActivity",
+      "type": "object"
+    },
     "ZoneProvenance": {
       "properties": {
         "at_a_glance": {
@@ -474,19 +532,42 @@
   "additionalProperties": false,
   "properties": {
     "at_a_glance": {
-      "minLength": 1,
-      "title": "At A Glance",
-      "type": "string"
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "At A Glance"
     },
     "currently": {
-      "minLength": 1,
-      "title": "Currently",
-      "type": "string"
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Currently"
     },
     "expansion_context": {
       "minLength": 1,
       "title": "Expansion Context",
       "type": "string"
+    },
+    "field_status": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Field Status",
+      "type": "object"
     },
     "glossary_refs": {
       "items": {
@@ -550,6 +631,13 @@
       "title": "Sources",
       "type": "array"
     },
+    "story_activities": {
+      "items": {
+        "$ref": "#/$defs/StoryActivity"
+      },
+      "title": "Story Activities",
+      "type": "array"
+    },
     "wiki_url": {
       "minLength": 1,
       "title": "Wiki Url",
@@ -567,8 +655,6 @@
     "wiki_url",
     "parent_continent",
     "expansion_context",
-    "at_a_glance",
-    "currently",
     "provenance"
   ],
   "title": "ZonePage",

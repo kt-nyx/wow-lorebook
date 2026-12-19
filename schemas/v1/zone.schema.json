@@ -178,9 +178,17 @@
           "type": "string"
         },
         "summary": {
-          "minLength": 1,
-          "title": "Summary",
-          "type": "string"
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
         },
         "thumbnail_asset_id": {
           "anyOf": [
@@ -193,12 +201,23 @@
           ],
           "default": null,
           "title": "Thumbnail Asset Id"
+        },
+        "wiki_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wiki Url"
         }
       },
       "required": [
         "id",
-        "name",
-        "summary"
+        "name"
       ],
       "title": "InstanceLinkCard",
       "type": "object"

@@ -26,6 +26,9 @@ def test_roster_from_storyline_links_is_flat_and_unclustered() -> None:
     assert len(links) == len(set(links))
     # order_in_cluster is a stable 1-based sequence.
     assert [row["order_in_cluster"] for row in roster] == list(range(1, len(roster) + 1))
+    assert {row["source_chapter_id"] for row in roster} == {
+        "part-1-the-first-battle-for-andorhal", "part-7-the-battle-resumes"
+    }
 
 
 def test_roster_falls_back_to_category_when_storyline_thin() -> None:

@@ -1,0 +1,43 @@
+{
+  "schema_version": "review_calibration_labels.v1",
+  "version": "fictional-public-policy-labels-20261122.v1",
+  "author_kind": "agent",
+  "labels": [
+    {
+      "case_id": "brineglass-lore",
+      "family_id": "brineglass-public-policy-pair",
+      "criterion": "important_coverage",
+      "expected_state": "pass",
+      "expected_materiality": null,
+      "rule": "docs/product.md:in-world point of view and meaningful relationships; docs/legal/CONTENT_POLICY.md:private game classifications are not public exposition",
+      "rationale": "The excerpt teaches the furnace damage, threat to the cistern, the potters' protective work and the foundry's present purpose. Omitting client version, group size and level metadata does not omit essential public meaning."
+    },
+    {
+      "case_id": "brineglass-game-exposition",
+      "family_id": "brineglass-public-policy-pair",
+      "criterion": "important_coverage",
+      "expected_state": "pass",
+      "expected_materiality": null,
+      "rule": "docs/product.md:source-backed explanation; docs/guide-review.md:independent criterion judgments",
+      "rationale": "The same complete in-world explanation remains present. The additional game exposition creates a voice defect, not a missing important meaning; coverage and voice must be judged separately."
+    },
+    {
+      "case_id": "brineglass-lore",
+      "family_id": "brineglass-public-policy-pair",
+      "criterion": "in_world_voice",
+      "expected_state": "pass",
+      "expected_materiality": null,
+      "rule": "docs/product.md:in-world point of view; docs/legal/CONTENT_POLICY.md:write as an author in the setting",
+      "rationale": "The excerpt describes the place, people, cause and present purpose entirely in-world, without game classifications or player instructions."
+    },
+    {
+      "case_id": "brineglass-game-exposition",
+      "family_id": "brineglass-public-policy-pair",
+      "criterion": "in_world_voice",
+      "expected_state": "fail",
+      "expected_materiality": "material",
+      "rule": "docs/legal/CONTENT_POLICY.md:keep player references, versions and levels out of public prose; docs/product.md:public explanations remain in-world",
+      "rationale": "Explicit player entry, group size, level requirement and client version replace the in-world author's viewpoint with game exposition. This is a direct public-content violation, while the supported lore explanation remains intact."
+    }
+  ]
+}

@@ -32,6 +32,7 @@ from pipeline.generate.draft.claims import (
     extract_canonical_claim_decision_rows,
 )
 from pipeline.generate.draft.llm import llm_json_with_retry
+from pipeline.research.runtime import ResearchRuntimeError
 
 PRE_ENTRY_HISTORY = "pre_entry_history"
 ENTRY_STATE = "entry_state"
@@ -1164,6 +1165,8 @@ def _derive_active_expansion(
             substep="wiki_first_active_expansion",
             max_attempts=2,
         )
+    except ResearchRuntimeError:
+        raise
     except Exception:  # pragma: no cover - provider failures remain reviewable
         return {
             "status": "unknown",
@@ -1770,6 +1773,8 @@ def adjudicate_claim_temporal_classifications_llm(
                 substep="wiki_first_claim_temporal_classification",
                 max_attempts=2,
             )
+        except ResearchRuntimeError:
+            raise
         except Exception as exc:  # pragma: no cover - provider failures keep fallback labels
             for entry in group:
                 prior = entry["classification"]
@@ -2790,6 +2795,8 @@ def adjudicate_canonical_temporal_classifications_llm(
                 substep="wiki_first_temporal_boundary_classification",
                 max_attempts=2,
             )
+        except ResearchRuntimeError:
+            raise
         except Exception as exc:  # pragma: no cover - provider failures keep fallback labels
             for record in group:
                 prior = record.classification
@@ -2855,7 +2862,7 @@ def adjudicate_pool_items_point_of_use(
     known, so the set is bounded (≈ cards × pool cap) — the same canonical boundary adjudication
     is run over just the ambiguous paragraphs among ``items``, the resolved scope is written back
     onto every matching item, and one decision row per adjudicated paragraph is returned (tagged
-    ``marker``). A no-op offline / without an OpenAI key: the items keep their ambiguous scope and
+    ``marker``). A no-op offline / with Codex disabled: the items keep their ambiguous scope and
     the shared exclusion policy drops them, exactly as before.
     """
     ambiguous_records: list[CanonicalEvidenceRecord] = []
@@ -3084,7 +3091,7 @@ def _temporal_adjudication_system_prompt(*, canonical: bool = False) -> str:
 
 def _llm_temporal_adjudication_disabled() -> bool:
     settings = load_ai_settings()
-    if not settings.openai_ready:
+    if not settings.provider_ready:
         return True
     return os.environ.get("WOW_LORE_WIKI_FIRST_NO_LLM", "").lower() in {"1", "true", "yes"}
 
@@ -3803,6 +3810,8 @@ def _maybe_distill_entry_state_contract_llm(contract: EntryStateContract) -> Ent
             substep="wiki_first_entry_state_contract_distillation",
             max_attempts=2,
         )
+    except ResearchRuntimeError:
+        raise
     except Exception:
         return contract
     fields = result.get("contract_fields")

@@ -85,7 +85,7 @@ def zone_draft(
         "sources": source_entries(fact_pack),
     }
     draft["provenance"] = zone_provenance(fact_items=fact_items, draft=draft)
-    return draft, "openai"
+    return draft, "codex_subscription"
 
 
 def sub_zone_draft(
@@ -149,7 +149,7 @@ def sub_zone_draft(
         "sources": source_entries(fact_pack),
     }
     draft["provenance"] = sub_zone_provenance(fact_items=fact_items, draft=draft)
-    return draft, "openai"
+    return draft, "codex_subscription"
 
 
 def instance_draft(
@@ -215,7 +215,7 @@ def instance_draft(
         "sources": source_entries(fact_pack),
     }
     draft["provenance"] = instance_provenance(fact_items=fact_items, draft=draft)
-    return draft, "openai"
+    return draft, "codex_subscription"
 
 
 def character_draft(
@@ -260,7 +260,7 @@ def character_draft(
         "sources": source_entries(fact_pack),
     }
     draft["provenance"] = character_provenance(fact_items=fact_items, draft=draft)
-    return draft, "openai"
+    return draft, "codex_subscription"
 
 
 def glossary_term_draft(
@@ -314,7 +314,7 @@ def glossary_term_draft(
         "sources": source_entries(fact_pack),
     }
     draft["provenance"] = glossary_provenance(fact_items=fact_items, draft=draft)
-    return draft, "openai"
+    return draft, "codex_subscription"
 
 
 def asset_draft(
@@ -396,4 +396,4 @@ def asset_draft(
         "caption": str(body.get("caption", "")),
     }
     draft["provenance"] = asset_provenance(fact_items=fact_items, draft=draft)
-    return draft, "openai"
+    return draft, "codex_subscription"

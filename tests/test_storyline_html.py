@@ -120,3 +120,28 @@ def test_parse_storyline_html_empty_when_no_questlink_rows() -> None:
         zone_name="Western Plaguelands",
     )
     assert rows == []
+
+
+def test_definition_chapter_and_nested_requirement_are_preserved() -> None:
+    def quest(title: str) -> str:
+        return (
+            '<span class="questlink"><span class="questlong-prefix">[10-20]</span>'
+            f'<a href="/wiki/{title}">{title}</a></span>'
+        )
+
+    html = f"""
+<dl><dt>Part 1 - Defend the coast</dt></dl>
+<p>Optional breadcrumbs: {quest('Messenger')}</p>
+<ol><li>Both of the following, in either order:
+<ul><li>{quest('Eastgate')}</li><li>{quest('Westgate')}</li></ul></li></ol>
+<dl><dt>Chapter 2 - Return home</dt></dl>
+<ul><li>{quest('Return')}</li></ul>
+"""
+    rows = parse_storyline_html(html, zone_id="zone-example")
+    assert rows[0]["source_optional"] is True
+    assert rows[1]["source_chapter_title"] == "Part 1 - Defend the coast"
+    assert rows[1]["source_group_mode"] == rows[2]["source_group_mode"] == "all_of"
+    assert rows[1]["source_group_index"] == rows[2]["source_group_index"]
+    assert rows[1]["source_list_path"] != rows[2]["source_list_path"]
+    assert rows[3]["source_chapter_title"] == "Chapter 2 - Return home"
+    assert "source_group_mode" not in rows[3]

@@ -175,7 +175,7 @@ def test_synthesize_cta_retries_once_then_records_the_validated_rewrite(monkeypa
             {"summary": "Rally the wardens and secure the signal fires.", "used_evidence_ids": ["p1"]},
         ]
     )
-    monkeypatch.setattr(prose_synthesis, "load_ai_settings", lambda: SimpleNamespace(openai_ready=True))
+    monkeypatch.setattr(prose_synthesis, "load_ai_settings", lambda: SimpleNamespace(provider_ready=True))
     monkeypatch.setattr(prose_synthesis, "llm_json_with_retry", lambda **_: next(responses))
     finalize_trace.begin("zone-synthetic")
     hook, used = synthesize_questline_cta_hook(
@@ -199,7 +199,7 @@ def test_synthesize_cta_uses_validated_fallback_after_two_generation_failures(mo
 
     import pipeline.generate.draft.prose_synthesis as prose_synthesis
 
-    monkeypatch.setattr(prose_synthesis, "load_ai_settings", lambda: SimpleNamespace(openai_ready=True))
+    monkeypatch.setattr(prose_synthesis, "load_ai_settings", lambda: SimpleNamespace(provider_ready=True))
     monkeypatch.setattr(
         prose_synthesis,
         "llm_json_with_retry",
@@ -221,3 +221,26 @@ def test_synthesize_cta_uses_validated_fallback_after_two_generation_failures(mo
     assert records[0]["initial_lint_issues"] == ["synthesis_error:RuntimeError"]
     assert records[0]["retry_lint_issues"] == ["rewrite_error:RuntimeError"]
     assert records[0]["final_lint_issues"] == []
+
+
+def test_unknown_transport_outcome_does_not_trigger_cta_rewrite_or_fallback(monkeypatch) -> None:
+    from types import SimpleNamespace
+
+    import pipeline.generate.draft.prose_synthesis as prose_synthesis
+    from pipeline.research.runtime import OutcomeUnknown
+
+    calls = []
+    monkeypatch.setattr(prose_synthesis, "load_ai_settings", lambda: SimpleNamespace(provider_ready=True))
+
+    def uncertain(**kwargs):
+        calls.append(kwargs)
+        raise OutcomeUnknown("Native execution may have completed")
+
+    monkeypatch.setattr(prose_synthesis, "llm_json_with_retry", uncertain)
+    with pytest.raises(OutcomeUnknown):
+        synthesize_questline_cta_hook(
+            [], arc_title="The Lantern Accord", start_anchor="First Light", faction="shared",
+            chain_refs=["entry"],
+            setup_evidence=[{"quest_ref": "entry", "source_id": "entry", "snippet": "Signal fires need aid."}],
+        )
+    assert len(calls) == 1

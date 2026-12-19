@@ -9,6 +9,8 @@ from pipeline.common.run_context import ensure_run_context
 from pipeline.discovery.enrich import run_discovery_enrich
 from pipeline.discovery.storyline_html import parse_storyline_html
 from pipeline.discovery.workflow import run_discovery_workflow
+from pipeline.generate.outline_inputs import collect_inputs
+from pipeline.generate.saved_evidence import SavedEvidence
 from pipeline.ingest.fetch_wiki import FetchedSource
 from pipeline.ingest.traverse_wiki import (
     _build_link_category_cache,
@@ -176,6 +178,173 @@ def _write_location_candidates(context, rows: list[dict[str, object]]) -> None:
         json.dumps({"schema_version": "entity_kind_decision.v1", "decisions": entity_decisions}),
         encoding="utf-8",
     )
+
+
+@pytest.mark.parametrize("include_related_instances", [False, True])
+def test_traverse_only_captures_bounded_typed_instance_list_links(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, include_related_instances: bool
+) -> None:
+    context = ensure_run_context("run-test-related-instances", artifacts_root=tmp_path / "runs")
+    ingest_dir = context.stage_dir("ingest")
+    _write_ingest_fixtures(context, ingest_dir)
+    snapshot_path = ingest_dir / "source_snapshots.json"
+    manifest_path = ingest_dir / "source_manifest.json"
+    zone = json.loads(snapshot_path.read_text(encoding="utf-8"))[0]
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    def block(role: str, titles: list[str], **extra: str) -> dict[str, object]:
+        return {
+            "section_role": role,
+            "text": ", ".join(titles),
+            "links": [
+                {"href": f"/wiki/{title.replace(' ', '_')}", "label": title}
+                for title in titles
+            ],
+            **extra,
+        }
+
+    zone["section_blocks"] = [
+        block("history_edit", ["Historical Stronghold", "First Vault", "Original Vault"]),
+        block("history_edit", ["Original Vault was visited by an expedition.", "Original Vault"]),
+        block("history_edit", ["Original Vault changed hands a second time.", "Original Vault"]),
+        block("geography_edit", ["First Vault"]),
+        block("dungeons_edit", ["Original Vault", "Unregistered Venue"]),
+        block("north_edit", ["First Vault"], parent_section_role="instances_edit"),
+        block("dungeons_edit", ["First Vault", "Unconfirmed Entry"]),
+        block("raids_edit", ["Second Vault", "Over Budget"]),
+    ]
+    seeded_instance = {
+        "entity_id": "instance-original-vault",
+        "entity_type": "instance",
+        "slug": "original-vault",
+        "name": "Original Vault",
+        "source_id": "src-original-vault",
+        "parent_zone_id": ZONE_ID,
+    }
+    seeded_url = "https://warcraft.wiki.gg/wiki/Original_Vault"
+    snapshot_path.write_text(
+        json.dumps([zone, {**zone, **seeded_instance, "url": seeded_url, "section_blocks": []}]),
+        encoding="utf-8",
+    )
+    expected_pages_path = context.root_dir / "source_manifest.json"
+    seeds = [*manifest, {**manifest[0], **seeded_instance, "source_url": seeded_url}]
+    for path in (manifest_path, expected_pages_path):
+        path.write_text(json.dumps(seeds), encoding="utf-8")
+
+    unseeded = {
+        "First Vault": "Dungeon",
+        "Unconfirmed Entry": "Place",
+        "Second Vault": "Raid",
+        "Over Budget": "Raid",
+        "Historical Stronghold": "Dungeon",
+    }
+    monkeypatch.setattr(
+        "pipeline.ingest.traverse_wiki.entry_kinds",
+        lambda title: frozenset({"instance"}) if title in unseeded else frozenset(),
+    )
+    requests: list[str] = []
+
+    def fetch(url: str, source_class: str, *, include_parsetree: bool = False) -> FetchedSource:
+        title = url.rsplit("/", maxsplit=1)[-1].replace("_", " ")
+        requests.append(title)
+        lead = f"{title} is an encounter venue that overlooks the Example Zone."
+        return FetchedSource(
+            lead,
+            "mw:2",
+            "section:lead paragraph:1",
+            [{"section_role": "lead", "text": lead}],
+            [],
+            [],
+            f'<table class="infobox"><tr><th>Type</th><td>{unseeded[title]}</td></tr></table>',
+        )
+
+    monkeypatch.setattr("pipeline.ingest.traverse_wiki._fetch_url_text", fetch)
+    outputs = run_traverse_seed(context, include_related_instances=include_related_instances)
+    merged = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    related = [row for row in merged if row.get("auxiliary_role") == "related_instance"]
+    assert json.loads(expected_pages_path.read_text(encoding="utf-8")) == seeds
+    if not include_related_instances:
+        assert requests == []
+        assert related == []
+        return
+
+    assert requests == ["First Vault", "Unconfirmed Entry", "Second Vault"]
+    assert [(row["entity_type"], row["entity_id"], row["infobox"]["Type"]) for row in related] == [
+        ("zone", ZONE_ID, "Dungeon"),
+        ("zone", ZONE_ID, "Raid"),
+    ]
+    report = json.loads(outputs["traversal_report"].read_text(encoding="utf-8"))
+    assert any(row.get("reason") == "related_instance_type_unconfirmed" for row in report["entries"])
+    evidence = SavedEvidence(merged)
+    inputs = collect_inputs(context, evidence, evidence.captures[0])
+    assert set(inputs.targets) == {
+        "instance-original-vault", "instance-first-vault", "instance-second-vault"
+    }
+    target = inputs.targets["instance-first-vault"]
+    assert target["url"] == "https://warcraft.wiki.gg/wiki/First_Vault"
+    assert target["instance_type"] == "dungeon"
+    assert {inputs.sources[alias].text for alias in target["direct_anchors"]} == {
+        "First Vault", "First Vault, Unconfirmed Entry"
+    }
+    assert any(
+        inputs.sources[alias].source_role == "related_instance"
+        and inputs.sources[alias].text == "Dungeon"
+        for alias in target["anchors"]
+    )
+    seeded = inputs.targets["instance-original-vault"]
+    assert seeded["direct_anchors"][0] == seeded["listed_anchors"][0]
+    assert inputs.sources[seeded["listed_anchors"][0]].text == "Original Vault, Unregistered Venue"
+
+
+def test_traverse_keeps_unprobed_locations_when_target_is_met(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    context = ensure_run_context("run-test-location-coverage", artifacts_root=tmp_path / "runs")
+    _write_ingest_fixtures(context, context.stage_dir("ingest"))
+    _write_location_candidates(
+        context,
+        [
+            {
+                "location_id": f"location-venue-{index}",
+                "name": f"Venue {index}",
+                "source_link": f"/wiki/Venue_{index}",
+            }
+            for index in range(10)
+        ],
+    )
+    monkeypatch.setattr(
+        "pipeline.ingest.traverse_wiki.fetch_categories_for_titles",
+        lambda titles, **_kwargs: {
+            title.casefold(): ["Example subzones", "Locations"] for title in titles
+        },
+    )
+    monkeypatch.setattr(
+        "pipeline.ingest.traverse_wiki._fetch_url_text",
+        lambda *_args, **_kwargs: FetchedSource(
+            f"This is a landmark in {ZONE_NAME}.",
+            "mw:2",
+            "section:lead paragraph:1",
+            [{"section_role": "lead", "text": f"A landmark in {ZONE_NAME}."}],
+            [],
+            [],
+            "",
+            categories=["Example subzones", "Locations"],
+        ),
+    )
+    run_traverse_seed(context)
+    decisions_path = context.data_dir / "decisions" / "location_selection_decisions.json"
+    result = json.loads(decisions_path.read_text(encoding="utf-8"))
+    coverage = result["coverage"][0]
+    assert coverage["probes_attempted"] == coverage["selected_count"] == 8
+    assert set(coverage["attempted_candidate_ids"]) == {
+        f"location-venue-{index}" for index in range(8)
+    }
+    assert len(result["decisions"]) == 10
+    assert {
+        row["location_id"]
+        for row in result["decisions"]
+        if row["state"] == "deferred" and "probe_target_met" in row["reason_codes"]
+    } == {"location-venue-8", "location-venue-9"}
 
 
 def test_build_link_category_cache_classifies_seed_outbound_links(
@@ -519,7 +688,7 @@ def test_traverse_skips_defer_location_targets(
     assert not any("Abstract_Principle" in url for url in fetched_urls)
 
 
-def test_traverse_ranks_history_relationship_before_geography(
+def test_traverse_probes_direct_geography_before_generic_history_links(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -610,8 +779,8 @@ def test_traverse_ranks_history_relationship_before_geography(
     monkeypatch.setattr("pipeline.ingest.traverse_wiki._throttle", lambda seconds: None)
     run_traverse_seed(context)
 
-    assert "Zzz_Tomb" in fetched_urls[0]
-    assert any("Aaa_Farm" in url for url in fetched_urls)
+    assert "Aaa_Farm" in fetched_urls[0]
+    assert any("Zzz_Tomb" in url for url in fetched_urls)
 
 
 def test_traverse_fetches_linked_lore_page_not_instance_page_source(

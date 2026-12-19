@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from pipeline.discovery.questline_anchor import resolve_cluster_start_anchor
+from pipeline.discovery.questline_anchor import (
+    resolve_cluster_start_anchor,
+    resolve_cluster_start_anchor_ref,
+)
 
 
 def test_resolve_cluster_start_anchor_prefers_graph_head() -> None:
@@ -15,3 +18,11 @@ def test_resolve_cluster_start_anchor_prefers_graph_head() -> None:
     assert resolve_cluster_start_anchor(
         cluster_id="example", ordered_quest_rows=rows, records_by_node=records
     ) == "A Call to Action"
+
+
+def test_unresolved_external_predecessor_does_not_make_a_quest_the_starter() -> None:
+    assert not resolve_cluster_start_anchor_ref(
+        cluster_id="example",
+        ordered_quest_rows=[{"node_id": "quest-followup", "title": "Followup"}],
+        records_by_node={"quest-followup": {"previous": ["External quest"]}},
+    )

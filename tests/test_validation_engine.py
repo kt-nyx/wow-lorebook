@@ -826,11 +826,11 @@ def test_zone_page_questline_inclusion_threshold_enforced() -> None:
     assert "structure.zone_page_questline_inclusion_threshold" in codes
 
 
-def _ready_openai_settings() -> SimpleNamespace:
+def _ready_codex_settings() -> SimpleNamespace:
     return SimpleNamespace(
-        openai_ready=True,
+        provider_ready=True,
         google_ready=False,
-        openai_model="gpt-5.5",
+        model="gpt-6.2-sol",
         google_api_key="",
         google_cse_id="",
     )
@@ -849,7 +849,7 @@ def _mock_fact_check_llm(
     supply one.
     """
     monkeypatch.setattr(
-        "pipeline.validate.rules.fact_check.load_ai_settings", lambda: _ready_openai_settings()
+        "pipeline.validate.rules.fact_check.load_ai_settings", lambda: _ready_codex_settings()
     )
     calls = {"count": 0}
 
@@ -857,7 +857,7 @@ def _mock_fact_check_llm(
         calls["count"] += 1
         return {"status": status, "confidence": confidence, "reason": "adjudicated for test."}
 
-    monkeypatch.setattr("pipeline.validate.rules.fact_check.chat_json_completion", fake_chat)
+    monkeypatch.setattr("pipeline.validate.rules.fact_check.json_completion", fake_chat)
     return calls
 
 
@@ -1087,9 +1087,9 @@ def test_fact_check_warn_profile_runs_llm_adjudication_for_targeted_entity(
     payload = _validation_ready_zone_page_payload()
     source_ids = [entry["source_id"] for entry in payload["sources"]]
     settings = SimpleNamespace(
-        openai_ready=True,
+        provider_ready=True,
         google_ready=False,
-        openai_model="gpt-5.5",
+        model="gpt-6.2-sol",
         google_api_key="",
         google_cse_id="",
     )
@@ -1104,7 +1104,7 @@ def test_fact_check_warn_profile_runs_llm_adjudication_for_targeted_entity(
             "reason": "Evidence supports the claim.",
         }
 
-    monkeypatch.setattr("pipeline.validate.rules.fact_check.chat_json_completion", fake_chat)
+    monkeypatch.setattr("pipeline.validate.rules.fact_check.json_completion", fake_chat)
     report = validate_payload(
         "zone_page",
         payload,
@@ -1137,9 +1137,9 @@ def test_fact_check_warn_profile_adjudicates_non_risk_flagged_entity(
     (no manual-link / coalescing flag) is still adjudicated; the risk set only records reasons."""
     payload = _validation_ready_zone_page_payload()
     settings = SimpleNamespace(
-        openai_ready=True,
+        provider_ready=True,
         google_ready=False,
-        openai_model="gpt-5.5",
+        model="gpt-6.2-sol",
         google_api_key="",
         google_cse_id="",
     )
@@ -1154,7 +1154,7 @@ def test_fact_check_warn_profile_adjudicates_non_risk_flagged_entity(
             "reason": "Evidence supports the claim.",
         }
 
-    monkeypatch.setattr("pipeline.validate.rules.fact_check.chat_json_completion", fake_chat)
+    monkeypatch.setattr("pipeline.validate.rules.fact_check.json_completion", fake_chat)
     report = validate_payload(
         "zone_page",
         payload,
@@ -1889,6 +1889,23 @@ def test_zone_page_generic_instance_link_hard_fails() -> None:
     report = validate_payload("zone_page", payload)
     assert report.passed is False
     assert any(issue.code == "structure.zone_page_generic_instance_link" for issue in report.issues)
+
+
+def test_zone_page_navigation_only_instance_link_does_not_crash_validation() -> None:
+    payload = _validation_ready_zone_page_payload()
+    payload["instance_links"] = [
+        {
+            "id": "instance-example",
+            "name": "Example Instance",
+            "summary": None,
+            "thumbnail_asset_id": None,
+        }
+    ]
+    report = validate_payload("zone_page", payload)
+    assert not any(
+        issue.code in {"budget.instance_link_card", "structure.zone_page_generic_instance_link"}
+        for issue in report.issues
+    )
 
 
 def test_zone_page_pointer_cap_hard_fails_under_release_gate() -> None:

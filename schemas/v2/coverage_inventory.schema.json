@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "CoverageItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "section": {
+          "enum": [
+            "history",
+            "landmarks",
+            "story_invitations",
+            "characters"
+          ],
+          "title": "Section",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourcePointer"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "selected",
+            "not_applicable",
+            "missing_evidence",
+            "excluded"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "required",
+        "status",
+        "reason"
+      ],
+      "title": "CoverageItem",
+      "type": "object"
+    },
+    "FieldEvidence": {
+      "additionalProperties": false,
+      "description": "Private original-source proof for an exact public JSON-pointer field.",
+      "properties": {
+        "field_path": {
+          "pattern": "^/",
+          "title": "Field Path",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "identity",
+            "type",
+            "local_role",
+            "chronology",
+            "disclosure",
+            "map",
+            "text"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourcePointer"
+          },
+          "minItems": 1,
+          "title": "Source Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "field_path",
+        "source_refs",
+        "purpose"
+      ],
+      "title": "FieldEvidence",
+      "type": "object"
+    },
+    "SourcePointer": {
+      "description": "Strict-four source pointer required for provenance.",
+      "properties": {
+        "excerpt_hash": {
+          "minLength": 1,
+          "title": "Excerpt Hash",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "revision_id": {
+          "minLength": 1,
+          "title": "Revision Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "locator",
+        "revision_id",
+        "excerpt_hash"
+      ],
+      "title": "SourcePointer",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "depiction_key": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Depiction Key",
+      "type": "string"
+    },
+    "field_evidence": {
+      "items": {
+        "$ref": "#/$defs/FieldEvidence"
+      },
+      "title": "Field Evidence",
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/CoverageItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "page_id": {
+      "pattern": "^(?:zone|instance)-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Page Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "coverage_inventory.v2",
+      "default": "coverage_inventory.v2",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "page_id",
+    "depiction_key",
+    "items"
+  ],
+  "title": "CoverageInventory",
+  "type": "object"
+}

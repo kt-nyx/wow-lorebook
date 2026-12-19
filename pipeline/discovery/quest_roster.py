@@ -68,21 +68,27 @@ def build_quest_roster(
     roster: list[dict[str, Any]] = []
     seen_links: set[str] = set()
 
-    def _add(title: str, source_link: str, faction_binding: str, level_range: str | None) -> None:
+    def _add(
+        title: str,
+        source_link: str,
+        faction_binding: str,
+        level_range: str | None,
+        source_row: dict[str, Any] | None = None,
+    ) -> None:
         link_key = _normalized_link(source_link)
         if not title or not link_key or link_key in seen_links:
             return
         seen_links.add(link_key)
-        roster.append(
-            _flat_row(
-                zone_id=zone_id,
-                title=title,
-                source_link=source_link,
-                faction_binding=faction_binding,
-                level_range=level_range,
-                order=len(roster) + 1,
-            )
+        row = _flat_row(
+            zone_id=zone_id,
+            title=title,
+            source_link=source_link,
+            faction_binding=faction_binding,
+            level_range=level_range,
+            order=len(roster) + 1,
         )
+        row.update({key: value for key, value in (source_row or {}).items() if key.startswith("source_")})
+        roster.append(row)
 
     for row in parse_storyline_html(storyline_html, zone_id=zone_id, zone_name=zone_name):
         if str(row.get("node_type", "")) != "quest":
@@ -92,6 +98,7 @@ def build_quest_roster(
             str(row.get("source_link", "")),
             str(row.get("faction_binding", "shared")),
             row.get("level_range"),
+            row,
         )
 
     if len(roster) >= min_storyline_quests or not zone_name:

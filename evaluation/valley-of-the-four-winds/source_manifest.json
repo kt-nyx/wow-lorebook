@@ -1,0 +1,43 @@
+[
+  {
+    "entity_id": "zone-valley-of-the-four-winds",
+    "entity_type": "zone",
+    "slug": "valley-of-the-four-winds",
+    "name": "Valley of the Four Winds",
+    "source_id": "src-valley-of-the-four-winds-warcraft-overview",
+    "source_url": "https://warcraft.wiki.gg/wiki/Valley_of_the_Four_Winds",
+    "source_class": "warcraft_wiki",
+    "priority": 1,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-valley-of-the-four-winds-v1"
+  },
+  {
+    "entity_id": "zone-valley-of-the-four-winds",
+    "entity_type": "zone",
+    "slug": "valley-of-the-four-winds",
+    "name": "Valley of the Four Winds",
+    "source_id": "src-valley-of-the-four-winds-warcraft-storyline",
+    "source_url": "https://warcraft.wiki.gg/wiki/Valley_of_the_Four_Winds_storyline",
+    "source_class": "warcraft_wiki",
+    "priority": 2,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-valley-of-the-four-winds-v1",
+    "auxiliary_role": "storyline"
+  },
+  {
+    "entity_id": "instance-stormstout-brewery",
+    "entity_type": "instance",
+    "slug": "stormstout-brewery",
+    "name": "Stormstout Brewery",
+    "source_id": "src-stormstout-brewery-warcraft-overview",
+    "source_url": "https://warcraft.wiki.gg/wiki/Stormstout_Brewery",
+    "source_class": "warcraft_wiki",
+    "priority": 1,
+    "selection_version": "outline-eval-v1",
+    "policy_version": "policy-v1",
+    "manifest_run_id": "manifest-eval-valley-of-the-four-winds-v1",
+    "parent_zone_id": "zone-valley-of-the-four-winds"
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "schema_version": "outline_evaluation.v1",
+  "cases": [
+    {
+      "id": "westfall",
+      "group": "regression",
+      "manifest": "evaluation/westfall/source_manifest.json",
+      "pages": [
+        "zone-westfall",
+        "instance-deadmines"
+      ]
+    },
+    {
+      "id": "desolace",
+      "group": "regression",
+      "manifest": "evaluation/desolace/source_manifest.json",
+      "pages": [
+        "zone-desolace",
+        "instance-maraudon"
+      ]
+    },
+    {
+      "id": "western-plaguelands",
+      "group": "regression",
+      "manifest": "tests/fixtures/pilot/source_manifest.json",
+      "pages": [
+        "zone-western-plaguelands",
+        "instance-scholomance"
+      ]
+    },
+    {
+      "id": "suramar",
+      "group": "breadth",
+      "manifest": "evaluation/suramar/source_manifest.json",
+      "pages": [
+        "zone-suramar",
+        "instance-arcway",
+        "instance-court-of-stars",
+        "instance-nighthold"
+      ]
+    },
+    {
+      "id": "emerald-dream",
+      "group": "breadth",
+      "manifest": "evaluation/emerald-dream/source_manifest.json",
+      "pages": [
+        "zone-emerald-dream",
+        "instance-amirdrassil"
+      ]
+    },
+    {
+      "id": "valley-of-the-four-winds",
+      "group": "breadth",
+      "manifest": "evaluation/valley-of-the-four-winds/source_manifest.json",
+      "pages": [
+        "zone-valley-of-the-four-winds",
+        "instance-stormstout-brewery"
+      ]
+    },
+    {
+      "id": "sholazar-basin",
+      "group": "reserved",
+      "manifest": "evaluation/sholazar-basin/source_manifest.json",
+      "pages": [
+        "zone-sholazar-basin"
+      ]
+    },
+    {
+      "id": "gorgrond",
+      "group": "reserved",
+      "manifest": "evaluation/gorgrond/source_manifest.json",
+      "pages": [
+        "zone-gorgrond",
+        "instance-iron-docks",
+        "instance-everbloom",
+        "instance-blackrock-foundry"
+      ]
+    },
+    {
+      "id": "isle-of-dorn",
+      "group": "reserved",
+      "manifest": "evaluation/isle-of-dorn/source_manifest.json",
+      "pages": [
+        "zone-isle-of-dorn",
+        "instance-rookery",
+        "instance-cinderbrew-meadery"
+      ]
+    },
+    {
+      "id": "eversong-woods",
+      "group": "reserved",
+      "manifest": "evaluation/eversong-woods/source_manifest.json",
+      "pages": [
+        "zone-eversong-woods",
+        "instance-windrunner-spire"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "instance_guide.v2",
+  "instance_id": "instance-root-hollow",
+  "name": "The Hollow",
+  "parent_zone_id": "zone-greenwood",
+  "wiki_url": "https://warcraft.wiki.gg/wiki/Root_Hollow",
+  "at_a_glance": {
+    "text": "The oldest roots shelter a deep cavern.",
+    "segments": []
+  },
+  "overview": {
+    "text": "The roots have long sheltered the river’s source. The wardens once gathered here to renew their covenant.",
+    "segments": []
+  },
+  "history_sections": [
+    {
+      "id": "source",
+      "heading": "Beneath the roots",
+      "body": {
+        "text": "The river wardens, guardians of the woodland, tended this hidden spring.",
+        "segments": []
+      }
+    }
+  ],
+  "characters": [],
+  "references": []
+}

@@ -388,7 +388,7 @@ def build_entity_validation_context(
     fact_check_web_search: bool = False,
     fact_check_max_web_results: int = 3,
     fact_check_enable_llm: bool = False,
-    fact_check_llm_model: str = "gpt-5.5",
+    fact_check_llm_model: str = "gpt-6.2-sol",
 ) -> dict[str, Any]:
     normalized_profile = fact_check_profile.strip().lower()
     return {

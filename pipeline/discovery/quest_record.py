@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import re
 import xml.etree.ElementTree as ET
-from typing import Any
+from typing import Any, Literal
 
 from pipeline.common.discovery_vocab import (
     quest_alliance_binding_tokens,
@@ -35,6 +35,7 @@ _FACTION_DISAMBIG_HINT = re.compile(r"faction\s*disambig", re.IGNORECASE)
 
 # [[Target]] or [[Target|label]] (drop the section anchor and label).
 _LINK_RE = re.compile(r"\[\[\s*([^\]\|#]+?)\s*(?:\||#|\]\])")
+_FULL_LINK_RE = re.compile(r"\[\[[^\[\]]+\]\]")
 # {{Co|x|y|zone}} coordinate template (zone arg optional).
 _CO_RE = re.compile(
     r"\{\{\s*[Cc]o\s*\|\s*([0-9.]+)\s*\|\s*([0-9.]+)\s*(?:\|\s*([^}|]+?)\s*)?(?:\||\}\})"
@@ -98,6 +99,18 @@ def _all_links(wikitext: str) -> list[str]:
         if title:
             links.append(title)
     return links
+
+
+def _link_mode(wikitext: str, links: list[str]) -> Literal["unknown", "single", "any_of", "all_of"]:
+    """Recognize explicit conjunctions and preserve an unknown mode for unlabeled lists."""
+    if len(links) < 2:
+        return "single" if links else "unknown"
+    expression = _FULL_LINK_RE.sub("@", wikitext.casefold()).strip()
+    if re.fullmatch(r"(?:either\s+)?@(?:\s+or\s+@)+", expression):
+        return "any_of"
+    if re.fullmatch(r"(?:both\s+)?@(?:\s+and\s+@)+", expression):
+        return "all_of"
+    return "unknown"
 
 
 def _first_link(wikitext: str) -> str:
@@ -263,6 +276,10 @@ def build_quest_record(
     faction = _infer_faction(params)
     if faction == "shared" and faction_binding in {"alliance", "horde"}:
         faction = faction_binding
+    previous = params.get("previous", "")
+    following = params.get("next", "")
+    previous_links = _all_links(previous)
+    following_links = _all_links(following)
 
     return {
         "zone_id": zone_id,
@@ -277,8 +294,10 @@ def build_quest_record(
         "category": category,
         "reputation_org": reputation_org,
         "faction": faction,
-        "previous": _all_links(params.get("previous", "")),
-        "next": _all_links(params.get("next", "")),
+        "previous": previous_links,
+        "previous_mode": _link_mode(previous, previous_links),
+        "next": following_links,
+        "next_mode": _link_mode(following, following_links),
         "faction_mirror": [],
         "description": _description(section_blocks),
     }
