@@ -100,4 +100,4 @@ Use the [section guide](aag-development.md) to inspect a request offline, select
 
 ## Branches and release
 
-Use `main` for integration and as the target of pull requests. GitHub checks formatting rules, Python types and tests. Administrators may push directly. Other contributors need a review and resolved discussions. A merge does not grant editorial approval or publish an addon. Follow the [runtime packaging instructions](../build/lua/README.md) for a reviewed build.
+Develop on `main`. Run the relevant checks from [Local setup](#local-setup) before pushing. A push updates the source code only. Follow the [runtime packaging instructions](../build/lua/README.md) for a reviewed build.

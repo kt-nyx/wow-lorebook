@@ -1,10 +1,8 @@
 """Tests for the NLP grammar substrate (generalization refactor Slice 4).
 
-These run the **real** pinned model — no fixture, no fallback. A model-load failure must be
-a hard test failure, not a skip: the model is a standard dev/CI dependency, and a skip here
-would let the rest of the suite silently exercise degraded behaviour once downstream slices
-delegate to this wrapper. Monkeypatching the wrapper is reserved for targeted downstream
-unit tests that pin a specific feature shape; the default is real analysis.
+These tests run the pinned model. A load failure must fail the test because other tests
+also rely on the model's analysis. Only targeted downstream unit tests that require a
+specific feature shape should replace this wrapper.
 
 The tense-profile cases snapshot the substrate's behaviour on the regression phrases named
 in the plan (Slice 4 test list), including known small-model weaknesses (see the "labors"

@@ -21,12 +21,12 @@ dependencies = [
   "networkx>=3.3",
   "rapidfuzz>=3.9",
   # NLP substrate (generalization refactor Slice 4): deliberately exact-pinned — grammar
-  # feature output must be reproducible across dev/CI, and the trained model below must
+  # feature output must be reproducible across machines, and the trained model below must
   # match this spaCy minor version. Bump both together, deliberately.
   "spacy==3.8.13",
   # The trained English pipeline is not published on PyPI; pin the GitHub release wheel
-  # matching the pinned spaCy minor version. Standard dev/CI dependency: tests run real
-  # segmentation/tagging, never a fallback.
+  # matching the pinned spaCy minor version. Tests use this model for segmentation
+  # and tagging.
   "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
   "tiktoken==0.14.0",
   "mwparserfromhell==0.7.2",

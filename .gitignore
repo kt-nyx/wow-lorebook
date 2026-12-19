@@ -2,10 +2,6 @@
 .agents/
 .claude/
 .codex/
-/.github/*
-!/.github/workflows/
-/.github/workflows/*
-!/.github/workflows/pr-fast.yml
 Reference/
 
 # Keep the private workflow out of this repository under all checkout names.

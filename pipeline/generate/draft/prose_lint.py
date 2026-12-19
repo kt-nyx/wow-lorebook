@@ -63,9 +63,9 @@ def split_sentences(text: str) -> list[str]:
     Single source of truth for sentence splitting in lint/trim paths (Slice 8): delegates to
     the NLP substrate (:func:`pipeline.common.linguistics.sentence_spans`), which handles
     abbreviations ("St. Albus") and ADP-date periods the old ``(?<=[.?!])\\s+`` regex split
-    apart. There is deliberately **no punctuation fallback** — the model is a standard dev/CI
-    dependency, and a load failure must surface as ``LinguisticsModelError``, not as silently
-    different sentence boundaries. This convenience API returns texts only; paths that need
+    apart. A model load failure must raise ``LinguisticsModelError``. Falling back to
+    punctuation would silently change the sentence boundaries. This convenience API
+    returns texts only. Paths that need
     positions (claim extraction, claim-view excerpts, provenance sidecars) must call
     ``linguistics.sentence_spans`` directly for its offsets.
     """

@@ -12,8 +12,8 @@ Design constraints (the Slice 4 contract):
   location type, temporal scope, support/contradiction, or spoiler safety — those are domain
   judgments and live with wiki structure, the world registry, or LLM calls.
 - **No fallback.** Failing to load the pinned model raises :class:`LinguisticsModelError`.
-  The model is a standard dev/CI dependency; silently degrading to regex behaviour would let
-  production and tests diverge invisibly.
+  Both development and tests require the model. A silent fallback to regular
+  expressions could hide differences between tests and generated output.
 - **Conservative with names.** Proper nouns and wiki identifiers stay as surface text unless
   the caller explicitly asks for lemmas (:func:`lemmatized_content_tokens` is that explicit
   ask, for retrieval/fallback scoring only — never for IDs, titles, or provenance strings).
